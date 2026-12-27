@@ -1,3 +1,6 @@
 .daily.lock
 __pycache__/
 node_modules/
+site/media/
+storyboard/
+
