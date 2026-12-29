@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#efe9dd" id="themeColor">
-<title>story</title>
+<title>故事</title>
 <meta name="description" content="故事。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe9dd'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23c4572a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,8 +160,7 @@ img,video{display:block;max-width:100%;}
 }
 .brand{display:flex;align-items:center;gap:10px;letter-spacing:.18em;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default;}
 .brand-sq{width:9px;height:9px;background:var(--accent);display:inline-block;flex:none;}
-.brand-zh{font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:.2em;color:var(--ink);}
-.brand-en{font-size:11px;letter-spacing:.22em;color:var(--mute);}
+.brand-zh{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.22em;color:var(--ink);}
 .nav-right{display:flex;align-items:center;gap:8px;}
 .lock-btn{
   padding:6px 12px;border-radius:999px;font-size:12px;letter-spacing:.12em;
@@ -527,7 +526,6 @@ pre.script-pre{
 }
 @media (max-width: 600px){
   .topbar{padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;}
-  .brand-en{display:none;}
   #viewScreening{padding:20px 14px calc(env(safe-area-inset-bottom) + 32px);}
   #viewStudio{padding:20px 14px calc(env(safe-area-inset-bottom) + 56px);}
   .shot-grid,.grid-4,.color-strip{grid-template-columns:1fr;}
@@ -555,8 +553,7 @@ pre.script-pre{
   <header class="topbar">
     <button class="brand" id="goHomeBtn" type="button">
       <span class="brand-sq" aria-hidden="true"></span>
-      <span class="brand-zh">story</span>
-      <span class="brand-en">故事</span>
+      <span class="brand-zh">故事</span>
     </button>
     <div class="nav-right">
       <button class="lock-btn studio-exit-btn" id="exitStudioBtn" type="button" hidden>返回放映厅</button>
