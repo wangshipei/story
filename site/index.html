@@ -218,6 +218,20 @@ img,video{display:block;max-width:100%;}
 .placard-quote{margin:10px 0 0;font-size:13px;letter-spacing:.2em;color:var(--ink-soft);}
 .placard-right{text-align:right;}
 .placard-spec{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute);}
+.bgm-switch{
+  display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:3px;
+  border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--rule);
+}
+.bgm-opt{
+  border:0;background:transparent;color:var(--mute);cursor:pointer;
+  padding:4px 11px;border-radius:999px;font-size:11px;letter-spacing:.12em;
+  transition:all .2s ease;
+}
+.bgm-opt:hover{color:var(--ink-soft);}
+.bgm-opt.active{
+  background:var(--accent-dim);color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent-border);
+}
 .placard-badge{
   display:inline-flex;align-items:center;gap:7px;margin-top:10px;
   padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.14em;
@@ -580,6 +594,7 @@ pre.script-pre{
         </div>
         <div class="placard-right">
           <div class="placard-spec" id="filmSpec">01:40 · 16:9</div>
+          <div class="bgm-switch" id="bgmSwitch" role="group" aria-label="配乐版本切换"></div>
         </div>
       </div>
     </div>
@@ -643,7 +658,7 @@ pre.script-pre{
 <div id="toast"></div>
 
 <script type="module">
-import { filmData } from './film-data.js';
+import { filmData } from './film-data.js?v=20261230';
 import { book, stories } from './stories.js';
 
 const $ = id => document.getElementById(id);
@@ -711,12 +726,17 @@ async function copyText(text, label = '已复制') {
 }
 
 // ══ 媒体延迟绑定：仅在解锁后才挂载视频资源 ══
+function currentVideoUrl() {
+  const vars = filmData.project.videoVariants || [];
+  const found = vars.find(x => x.id === ui.bgmId);
+  return found ? found.url : filmData.project.videoUrl;
+}
 function ensureMediaLoaded() {
   if (ui.mediaBound) return;
   ui.mediaBound = true;
   const v = $('mainVideo');
   v.poster = filmData.project.posterUrl;
-  v.src = filmData.project.videoUrl;
+  v.src = currentVideoUrl();
 }
 
 // ══ 前台放映厅渲染 ══
@@ -728,6 +748,42 @@ function initScreening() {
 
   const v = $('mainVideo');
   const veil = $('playVeil');
+  const sw = $('bgmSwitch');
+  const vars = p.videoVariants || [];
+  if (!ui.bgmId && vars.length) ui.bgmId = vars[0].id;
+  if (sw && vars.length > 1) {
+    sw.innerHTML = vars.map(it =>
+      `<button type="button" class="bgm-opt${it.id === ui.bgmId ? ' active' : ''}" data-bgm="${it.id}">${esc(it.label)}</button>`
+    ).join('');
+    sw.addEventListener('click', e => {
+      const btn = e.target.closest('[data-bgm]');
+      if (!btn) return;
+      const nextId = btn.dataset.bgm;
+      if (nextId === ui.bgmId) return;
+      ui.bgmId = nextId;
+      sw.querySelectorAll('.bgm-opt').forEach(b => b.classList.toggle('active', b.dataset.bgm === nextId));
+      const wasPlaying = !v.paused && !v.ended;
+      const curT = v.currentTime || 0;
+      ui.mediaBound = true;
+      v.poster = p.posterUrl;
+      v.src = currentVideoUrl();
+      v.load();
+      const onMeta = () => {
+        if (curT > 0.2 && curT < (v.duration || 99)) {
+          try { v.currentTime = curT; } catch {}
+        }
+        if (wasPlaying) {
+          veil.classList.add('hidden');
+          v.play().catch(() => {});
+        }
+      };
+      v.addEventListener('loadedmetadata', onMeta, { once: true });
+      toast(`已切换配乐：${btn.textContent}`);
+    });
+  } else if (sw) {
+    sw.hidden = true;
+  }
+
   veil.addEventListener('click', () => {
     ensureMediaLoaded();
     veil.classList.add('hidden');
@@ -1204,6 +1260,7 @@ function renderPhaseDelivery() {
             </div>
             <div>
               ${d.action === 'screening' ? `<button class="btn-sm btn-accent" style="width:100%;" data-go-screen="1">前往前台放映厅观看 →</button>` : ''}
+              ${d.action === 'link' ? `<a class="btn-sm btn-accent" style="width:100%;display:block;text-align:center;" href="${esc(d.url)}" target="_blank" rel="noopener">打开公网分享页 →</a>` : ''}
               ${d.action === 'prod' ? `<button class="btn-sm" style="width:100%;" data-phase="prod">前往第四阶段生成镜头 →</button>` : ''}
               ${!d.action ? `<span style="font-size:12px;color:var(--mute);">等待完整母版定剪后派生</span>` : ''}
             </div>

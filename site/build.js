@@ -109,16 +109,16 @@ for (const block of srtRaw.trim().split(/\n\s*\n/)) {
 }
 
 const SHOT_META = [
-  { num: '01', act: 1, title: '寒夜暴雨幼苗', dur: 4.6, motion: '极缓推近', subtitle: '一开始，其实并不容易。', chapter: '01 · 起风的时候', pair: null },
-  { num: '02', act: 1, title: '寒夜双手捧苗', dur: 5.0, motion: '温柔微推', subtitle: '还好那场雨里，', chapter: null, pair: null },
-  { num: '03', act: 1, title: '避雨棚共披大衣', dur: 5.4, motion: '缓慢微拉', subtitle: '我们一直靠在一起。', chapter: null, pair: null },
+  { num: '01', act: 1, title: '寒夜暴雨幼苗', dur: 4.6, motion: '极缓推近', subtitle: '突然来了一场暴风雨，让我们措手不及。', chapter: '01 · 起风的时候', pair: null },
+  { num: '02', act: 1, title: '寒夜双手捧苗', dur: 5.0, motion: '温柔微推', subtitle: '还好那场风暴里，', chapter: null, pair: null },
+  { num: '03', act: 1, title: '避雨棚共披大衣', dur: 5.4, motion: '缓慢微拉', subtitle: '我们一直互相鼓励，互相安慰，互相支持。', chapter: null, pair: null },
 
   { num: '04', act: 2, title: '关窗移栽暖灯', dur: 4.8, motion: '柔和推近', subtitle: '后来，有了只属于我们的小角落。', chapter: '02 · 慢热', pair: null },
-  { num: '05', act: 2, title: '细水浇花擦叶放茶', dur: 5.0, motion: '右向微移', subtitle: '一起照料生活，也一点点了解彼此。', chapter: null, pair: null },
+  { num: '05', act: 2, title: '细水浇花擦叶放茶', dur: 5.0, motion: '右向微移', subtitle: '一起努力前行，也一点点了解彼此。', chapter: null, pair: null },
   { num: '06', act: 2, title: '雾窗隔枝试探', dur: 5.0, motion: '轻缓推近', subtitle: '靠近的时候，心跳比话语先一步。', chapter: null, pair: null },
   { num: '07', act: 2, title: '花苞初裂微距', dur: 4.6, motion: '微延时推近', subtitle: '一点点确认——原来是你。', chapter: null, pair: null },
 
-  { num: '08', act: 3, title: '九月二十一盛放牵手', dur: 5.6, motion: '低角斜推', subtitle: '九月二十一日，我们牵起了手。', chapter: '03 · 九月二十一', pair: null },
+  { num: '08', act: 3, title: '九月二十一盛放牵手', dur: 5.6, motion: '低角斜推', subtitle: '九月二十一日，在焦糖山的日落里，我们牵起了手。', chapter: '03 · 九月二十一 · 西班牙焦糖山', pair: null },
   { num: '09', act: 3, title: '白纱微风共享蛋糕', dur: 4.6, motion: '左向微移', subtitle: '从那一刻起，整朵花和整个世界，', chapter: null, pair: null },
   { num: '10', act: 3, title: '逆光透光花瓣微距', dur: 4.6, motion: '极近呼吸', subtitle: '一下子就热了起来。', chapter: null, pair: null },
 
@@ -171,6 +171,10 @@ const filmData = {
     aspect: '16:9',
     endingCard: '从九月二十一，到往后每一年',
     videoUrl: './media/yizhizhinian/animatic-web.mp4',
+    videoVariants: [
+      { id: 'score', label: '原声配乐', url: './media/yizhizhinian/animatic-web.mp4' },
+      { id: 'geqian', label: '搁浅', url: './media/yizhizhinian/animatic-web-geqian.mp4?v=20261230' },
+    ],
     posterUrl: './media/yizhizhinian/poster.jpg',
     srtUrl: './media/yizhizhinian/subtitles.srt',
     rules: [
@@ -243,9 +247,9 @@ const filmData = {
     },
   ],
   acts: [
-    { num: 1, title: '寒夜・共渡', chapter: '01 · 起风的时候', time: '0:00 – 0:25', emotion: '患难相依', palette: ['#0f1b24', '#1d3240', '#3a4b52', '#c88d4b'], colorDesc: '湿冷暗青＋深灰雨夜，唯一暖点是远处孤灯柔晕' },
-    { num: 2, title: '玻璃窗内・试探', chapter: '02 · 慢热', time: '0:25 – 0:55', emotion: '私密慢热', palette: ['#4b3c31', '#8e7760', '#c8ae8d', '#ebe3d5'], colorDesc: '低饱和暖琥珀＋起雾玻璃珠白，温柔透气' },
-    { num: 3, title: '九月二十一・盛放', chapter: '03 · 九月二十一', time: '0:55 – 1:25', emotion: '热恋升温', palette: ['#7a4b2a', '#c98845', '#e8b97c', '#faf1df'], colorDesc: '高通透蜜桃暖金逆光＋胶片光晕与金色微尘' },
+    { num: 1, title: '寒夜・共渡', chapter: '01 · 起风的时候', time: '0:00 – 0:25', emotion: '风暴相扶', palette: ['#0f1b24', '#1d3240', '#3a4b52', '#c88d4b'], colorDesc: '湿冷暗青＋深灰雨夜，唯一暖点是远处孤灯柔晕' },
+    { num: 2, title: '玻璃窗内・试探', chapter: '02 · 慢热', time: '0:25 – 0:55', emotion: '努力前行', palette: ['#4b3c31', '#8e7760', '#c8ae8d', '#ebe3d5'], colorDesc: '低饱和暖琥珀＋起雾玻璃珠白，温柔透气' },
+    { num: 3, title: '九月二十一・盛放', chapter: '03 · 九月二十一 · 西班牙焦糖山', time: '0:55 – 1:25', emotion: '热恋升温', palette: ['#7a4b2a', '#c98845', '#e8b97c', '#faf1df'], colorDesc: '高通透蜜桃暖金逆光＋焦糖山日落柔焦余晖' },
     { num: 4, title: '骤风・摇摆', chapter: '04 · 起伏', time: '1:25 – 1:50', emotion: '拉扯摇摆', palette: ['#1f262e', '#4c5761', '#8b8375', '#d9d3c7'], colorDesc: '冷青乌云阴影与残余斜阳的高反差硬光切割' },
     { num: 5, title: '冰谷・凝滞', chapter: '05 · 冰谷', time: '1:50 – 2:10', emotion: '失温疏离', palette: ['#0b1017', '#1c2836', '#697e91', '#cfdce6'], colorDesc: '抽干全部暖色，极冷冰蓝、惨白霜花与死寂深黑' },
     { num: 6, title: '修剪・解冻', chapter: '06 · 解冻', time: '2:10 – 2:25', emotion: '破冰修复', palette: ['#1f2933', '#49545c', '#a9997c', '#f0dfa9'], colorDesc: '冬日冷影暗部渗出第一缕极淡鹅黄破晓微光' },
@@ -284,12 +288,13 @@ const filmData = {
       action: 'prod',
     },
     {
-      name: '《一枝之年》60 秒社交精剪版 / 9:16 竖屏版',
-      tag: '衍生发行',
-      status: 'planned',
-      spec: '1080 × 1920 · 9:16 · 01:00',
-      desc: '完整母版定剪后，抽取 7 幕核心高光镜精剪为 60 秒快节奏版，适配微信视频号与小红书。',
-      action: null,
+      name: '《一枝之年》官方先导预告片（公网分享版）',
+      tag: '公网可直链分享',
+      status: 'live',
+      spec: '1920 × 1080 · 2.00:1 · 30fps · 00:57 · 立体声配乐＋拟音',
+      desc: '浓缩七幕情感弧线的 57 秒电影先导预告片，含原创毛毡钢琴与大提琴配乐、精准环境拟音与 2.2s 冰谷寂静，已发布免心锁公网分享页。',
+      action: 'link',
+      url: './yizhizhinian/',
     },
   ],
   shots,
