@@ -16,6 +16,7 @@ from scipy import signal as sg
 args = argparse.ArgumentParser(description=__doc__)
 args.add_argument("folder", type=Path)
 args.add_argument("--stems", action="store_true", help="write pre-master mix stems")
+args.add_argument("--seated", action="store_true", help="V5: both bottles stay together in his lap")
 opt = args.parse_args()
 folder = opt.folder
 S = 48000
@@ -32,7 +33,8 @@ def db(x):
 tracks = defaultdict(lambda: np.zeros((n(71), 2)))
 src = {}
 v3 = Path(__file__).resolve().parents[2] / "storyboard/hudie/v3/audio"
-for f in [*v3.glob("*.flac"), *(folder / "audio").glob("*.flac")]:
+music_dir = v3.parents[1] / "v4/audio" if opt.seated else folder / "audio"
+for f in [*v3.glob("*.flac"), *music_dir.glob("*.flac")]:
     data, sr = sf.read(f)
     if sr != S or data.ndim != 2 or data.shape[1] != 2:
         raise ValueError(f"{f} must be stereo 48 kHz")
@@ -261,7 +263,8 @@ put("card", "card", 50.04, 0.03, 2.34, 17, 0.02, 0.95, echo=True)
 put("card", "card", 52.1, 4.55, 5.21, 8, 0.05, 0.91, echo=True)
 put("card", "palm", 52.97, 4.36, 4.97, 6, 0.16, 0.77, lp=3100, echo=True)
 put("hands", "palm", 56.28, 2.5, 3.25, 13, 0.04, 0.65)
-put("hands", "palm", 59.66, 0.14, 0.78, 12, -0.1, 0.6)
+if not opt.seated:
+    put("hands", "palm", 59.66, 0.14, 0.78, 12, -0.1, 0.6)
 
 
 # Damped contact of two small full bottles
@@ -301,10 +304,14 @@ def clink(at, a, p, g=0, rate=1):
 clink(17.73, 0.56, 0.13, 0, 0.99)
 clink(17.92, 1.56, 0.14, -5, 1.024)
 clink(19.22, 4.96, 0.17, -4, 0.98)
-clink(57.04, 3.25, 0.07, 1, 1.012)
-clink(57.19, 1.56, 0.08, -5, 0.993)
-clink(60.58, 4.96, -0.05, -2, 0.984)
-clink(60.77, 0.56, 0.05, -9, 0.996)
+if opt.seated:
+    # One muted contact when both bottles are resting together on his lap.
+    clink(57.04, 3.25, 0.02, -3.5, 1.012)
+else:
+    clink(57.04, 3.25, 0.07, 1, 1.012)
+    clink(57.19, 1.56, 0.08, -5, 0.993)
+    clink(60.58, 4.96, -0.05, -2, 0.984)
+    clink(60.77, 0.56, 0.05, -9, 0.996)
 # Allow soft notes, card stock, and the few close hand gestures to surface.
 for name in ("street", "rain"):
     tracks[name] *= db(

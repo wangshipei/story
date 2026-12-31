@@ -1060,7 +1060,7 @@ export const filmData = {
     {
       "project": {
         "id": "hudie",
-        "revision": "v4",
+        "revision": "v5",
         "title": "蝴蝶",
         "code": "PROJECT #02",
         "stageBadge": "Phase 3 · 已完成",
@@ -1078,25 +1078,25 @@ export const filmData = {
         "endingCard": "整条街，只有她是亮的。",
         "variantLabel": "字幕",
         "screeningLabel": "有声分镜预演",
-        "videoUrl": "./media/hudie/v4/sub.mp4?v=20261231v4",
-        "posterUrl": "./media/hudie/v4/poster.jpg?v=20261231v4",
-        "srtUrl": "./media/hudie/v4/subtitles.srt?v=20261231v4",
+        "videoUrl": "./media/hudie/v5/sub.mp4?v=20261231v5",
+        "posterUrl": "./media/hudie/v5/poster.jpg?v=20261231v5",
+        "srtUrl": "./media/hudie/v5/subtitles.srt?v=20261231v5",
         "videoVariants": [
           {
             "id": "sub",
             "label": "中文字幕",
-            "url": "./media/hudie/v4/sub.mp4?v=20261231v4"
+            "url": "./media/hudie/v5/sub.mp4?v=20261231v5"
           },
           {
             "id": "clean",
             "label": "无字幕",
-            "url": "./media/hudie/v4/clean.mp4?v=20261231v4"
+            "url": "./media/hudie/v5/clean.mp4?v=20261231v5"
           }
         ],
         "rules": [
           {
             "title": "手",
-            "desc": "第一次她捂着他，最后他把一瓶奶递向身边。"
+            "desc": "她的手覆上来。切回街上，有人按着他的手腕，把他的手搭在两瓶牛奶上。"
           },
           {
             "title": "街",
@@ -1108,7 +1108,7 @@ export const filmData = {
           },
           {
             "title": "声音",
-            "desc": "檐下的琴声只在家里重现。最后一瓶递出去，音乐停在雨里。"
+            "desc": "玻璃轻轻碰一下。回到屋檐，琴声停在雨里。"
           }
         ]
       },
@@ -1159,7 +1159,7 @@ export const filmData = {
           "num": 4,
           "title": "还是温的",
           "time": "00:50 – 01:11",
-          "chapter": "掌心",
+          "chapter": "手背",
           "emotion": "余温",
           "colorDesc": "窗光照着她的侧脸。切回屋檐，伞下那点暖光留在街对面。",
           "palette": [
@@ -1185,8 +1185,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "Under the awning their foreheads meet. She warms his hand in hers and holds still for a breath. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/01.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/01.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/01.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/01.jpg?v=20261231v5"
         },
         {
           "num": "02",
@@ -1202,8 +1202,8 @@ export const filmData = {
           "subtitle": "去对面买两瓶热牛奶，你在这儿等我。",
           "mode": "单帧参考",
           "prompt": "She raises her eyes to meet his. Keep the intimacy of the over-shoulder framing. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/02.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/02.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/02.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/02.jpg?v=20261231v5"
         },
         {
           "num": "03",
@@ -1219,8 +1219,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "The woman glances back from beneath the umbrella. Hold this composition with his shoulder in the foreground for the later empty frame. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/03.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/03.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/03.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/03.jpg?v=20261231v5"
         },
         {
           "num": "04",
@@ -1236,8 +1236,8 @@ export const filmData = {
           "subtitle": "整条街，只有她是亮的。",
           "mode": "单帧参考",
           "prompt": "The woman steps down from the kerb into the crosswalk, walking away from the awning towards the shop. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/04.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/04.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/04.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/04.jpg?v=20261231v5"
         },
         {
           "num": "05",
@@ -1253,8 +1253,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "A shopkeeper lifts two capped glass milk bottles out of a shallow warm water bath. Water streams off the glass. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/05.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/05.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/05.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/05.jpg?v=20261231v5"
         },
         {
           "num": "06",
@@ -1270,8 +1270,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "The woman under the umbrella is still looking towards the shop as she reaches the middle of the road. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/06.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/06.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/06.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/06.jpg?v=20261231v5"
         },
         {
           "num": "07",
@@ -1287,8 +1287,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "Headlights sweep across the man’s face. He leans out from under the awning, caught in the light. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/07.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/07.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/07.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/07.jpg?v=20261231v5"
         },
         {
           "num": "08",
@@ -1304,8 +1304,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "An unattended ivory umbrella flips inside out in the air above a wet road. Keep the collision outside frame. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/08.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/08.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/08.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/08.jpg?v=20261231v5"
         },
         {
           "num": "09",
@@ -1321,8 +1321,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "A warm golden reflection breaks into fragments under raindrops on the road. Do not reveal the source of the reflection. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/09.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/09.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/09.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/09.jpg?v=20261231v5"
         },
         {
           "num": "10",
@@ -1338,8 +1338,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "Raindrops break the red signal reflected in a roadside puddle. Locked low angle. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/10.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/10.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/10.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/10.jpg?v=20261231v5"
         },
         {
           "num": "11",
@@ -1355,8 +1355,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "The same reflected signal turns green. A man’s shoe steps carefully into the puddle. Keep camera locked. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/11.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/11.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/11.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/11.jpg?v=20261231v5"
         },
         {
           "num": "12",
@@ -1372,8 +1372,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "He bends and picks up the fallen ivory umbrella by its handle. Water spills from its edge. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/12.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/12.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/12.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/12.jpg?v=20261231v5"
         },
         {
           "num": "13",
@@ -1389,8 +1389,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "单帧参考",
           "prompt": "His thumb guides the small fastening strap around the collapsed wet umbrella and presses it shut. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/13.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/13.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/13.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/13.jpg?v=20261231v5"
         },
         {
           "num": "14",
@@ -1406,8 +1406,8 @@ export const filmData = {
           "subtitle": "请帖上周刚印好，日期是下个月十六。",
           "mode": "单帧参考",
           "prompt": "In a remembered moment at home they lean into one another as he counts the stack of wedding invitations on the table. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/14.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/14.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/14.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/14.jpg?v=20261231v5"
         },
         {
           "num": "15",
@@ -1423,42 +1423,42 @@ export const filmData = {
           "subtitle": "我原本每天都数一遍。",
           "mode": "单帧参考",
           "prompt": "His fingers count red wedding invitations. Her hand reaches over and softly stops his. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/15.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/15.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/15.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/15.jpg?v=20261231v5"
         },
         {
           "num": "16",
           "act": 4,
-          "title": "两瓶",
+          "title": "路边",
           "start": 56,
           "dur": 4,
-          "camera": "双人近景",
-          "visual": "同一只手空出来。店员把两瓶牛奶递给他。",
-          "audioScript": "雨声回到身边，两只玻璃瓶碰响。",
-          "motion": "双人近景",
+          "camera": "侧面中景",
+          "visual": "他坐在路缘，左手攥着伞柄。两瓶牛奶斜靠在腿上。画外一只手按着他的右腕，把他的手带到瓶身上。他还望着马路中间。",
+          "audioScript": "雨声回到近处。两只瓶子轻轻碰了一下。",
+          "motion": "侧面中景",
           "chapter": "还是温的",
           "subtitle": "现在不数了。",
           "mode": "单帧参考",
-          "prompt": "Match cut to his hand in the rain. The shopkeeper passes him two warm capped glass milk bottles. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/16.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/16.jpg?v=20261231v4"
+          "prompt": "The man remains seated low at the curb, staring across the wet street. His left fist stays tightly closed around the folded umbrella. Two bottles lie sideways on his thighs. An unseen helper gently guides his slack right wrist onto the bottles. He does not look down. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v5/raw/16.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/16.jpg?v=20261231v5"
         },
         {
           "num": "17",
           "act": 4,
-          "title": "身边",
+          "title": "手背",
           "start": 60,
           "dur": 4,
-          "camera": "主观近景",
-          "visual": "他一手一瓶，往身边递出一点。",
-          "audioScript": "手指擦过瓶壁，雨声留着。",
-          "motion": "主观近景",
+          "camera": "膝上特写",
+          "visual": "那只手撤走了。他的右手松松地搭在两瓶牛奶上。左手还攥着伞柄。",
+          "audioScript": "雨点打在手背和瓶盖上。琴声停住。",
+          "motion": "膝上特写",
           "chapter": "还是温的",
           "subtitle": "",
           "mode": "单帧参考",
-          "prompt": "With a glass bottle in each hand he instinctively offers one to the empty space beside him, then stops. No one takes it. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/17.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/17.jpg?v=20261231v4"
+          "prompt": "Cut in to the same lap after the helper withdraws. His right hand hangs palm down over both bottles on his thigh. His left fist still grips the umbrella handle. The bottles touch. Rain beads on the knuckles. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v5/raw/17.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/17.jpg?v=20261231v5"
         },
         {
           "num": "18",
@@ -1474,8 +1474,8 @@ export const filmData = {
           "subtitle": "还是温的。",
           "mode": "单帧参考",
           "prompt": "Hold the exact framing of shot 03. His shoulder stays at frame left. No person or umbrella enters the empty space. Only rain. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
-          "rawImg": "./media/hudie/v4/raw/18.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/18.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/18.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/18.jpg?v=20261231v5"
         },
         {
           "num": "19",
@@ -1491,8 +1491,8 @@ export const filmData = {
           "subtitle": "",
           "mode": "剪辑生成",
           "prompt": "Cut to black for 48 frames in the edit.",
-          "rawImg": "./media/hudie/v4/raw/19.jpg?v=20261231v4",
-          "subImg": "./media/hudie/v4/sub/19.jpg?v=20261231v4"
+          "rawImg": "./media/hudie/v5/raw/19.jpg?v=20261231v5",
+          "subImg": "./media/hudie/v5/sub/19.jpg?v=20261231v5"
         }
       ],
       "srtEntries": [
@@ -1533,7 +1533,7 @@ export const filmData = {
           "text": "还是温的。"
         }
       ],
-      "scriptRaw": "# 蝴蝶\n\n《照常》001　｜　有声分镜预演　｜　71 秒　｜　2.39∶1　｜　24 帧／秒\n\n她回头看了他五秒。\n最后，在同一个地方，再等五秒。\n\n## 第一幕　等我　00:00 — 00:17\n\n01　00:00 — 00:04　额头　双人近景\n旧屋檐下。她把他的手捂在自己脸侧。他低下头，两个人的额头挨在一块儿。\n白伞靠着卷帘门。袖口轻轻一擦，钢琴声进来。\n\n02　00:04 — 00:08　等我　过肩特写\n他挡住左边一小片光。她抬眼看他，眼睛里有一点金色。\n字幕「去对面买两瓶热牛奶，你在这儿等我。」\n\n03　00:08 — 00:13　回头　固定近景\n撑杆一响。隔着他左边虚焦的肩膀，看她在伞底下回头。\n右边那盏灯透过伞面，照着沿伞骨往下淌的水。把这个机位留到结尾。\n\n04　00:13 — 00:17　路缘　固定全景\n一排卷帘门都关着，右边有间小店。她朝那边走，鞋跟提起来，裙摆轻轻扫过小腿。\n鞋底的水声近了，琴声退去。\n字幕「整条街，只有她是亮的。」\n\n## 第二幕　蝴蝶　00:17 — 00:34\n\n05　00:17 — 00:20　热水槽　店内插镜\n穿白围裙的女人从热水里拎起两瓶牛奶。瓶底淌下两道水，玻璃轻轻一碰。\n隔着雨花的窗子，白伞还在街上。\n\n06　00:20 — 00:24　隔着街　侧面近景\n她望着右边的店门。左后方的光照亮了耳边的碎发。\n雨敲在伞布上。贴着路面传来一阵车轮压水的声音。\n\n07　00:24 — 00:27　车灯　近景反打\n檐下。他往外探了半步。白光从眼睛上扫过，嘴唇刚刚分开。\n车留在画外。刹车声越过他。\n\n08　00:27 — 00:31　蝴蝶　仰角\n木柄朝下，白伞翻起来。两边的伞骨一高一低，托着两片薄薄的光。\n水珠从伞尖甩出去。街声退远。\n\n09　00:31 — 00:34　金黄　贴水近景\n积水里有一小片鹅黄。一滴雨落进去，碎成一圈。\n\n## 第三幕　照常　00:34 — 00:50\n\n10　00:34 — 00:39　红　贴地静镜\n镜头停在水边。红灯的倒影一次次被雨点打断，又连起来。\n\n11　00:39 — 00:43　绿　同机位\n灯影转绿。他的黑皮鞋从左边踩进来。水花往外一散。\n\n12　00:43 — 00:47　捡起　低机位\n深灰色袖口浸透了。他的手指伸到水里，攥住木柄。湿伞擦过路面。\n\n13　00:47 — 00:50　搭扣　手部特写\n左手拢住伞布，右手把带子拉平。拇指对准那颗小小的搭扣。\n咔哒。切在手指按下去的地方。\n\n## 第四幕　还是温的　00:50 — 01:11\n\n14　00:50 — 00:53　靠在一起　暖光插叙\n日光穿过窗子，照着桌上的一叠红请帖。他正一张张点过去，她从后面靠上来，下巴搁在他肩头。\n雨隔在窗外。檐下那段琴声又响起来。\n字幕「请帖上周刚印好，日期是下个月十六。」\n\n15　00:53 — 00:56　十六　手部特写\n他的食指落在烫金的囍字旁。一截鹅黄袖口伸进来，她的手盖住他的。\n硬纸轻轻擦了一下。\n字幕「我原本每天都数一遍。」最后几个字带回雨里。\n\n16　00:56 — 01:00　两瓶　双人近景\n同一只手，掌心朝上。收好的白伞夹在他臂弯。对面伸来的手，袖口是深蓝的。\n白围裙的女人把两瓶奶塞给他。玻璃又碰了一声。\n字幕「现在不数了。」\n\n17　01:00 — 01:04　身边　主观近景\n低头。一手一瓶。右手照旧往身边递出一点。\n停住。琴声到这里。\n\n18　01:04 — 01:09　檐下　回到镜三\n左边还是他的肩膀。右边那盏灯还亮着。\n她回过头的地方，雨一直往下落。\n字幕「还是温的。」\n字退尽。再留一秒雨。\n\n19　01:09 — 01:11　切黑\n四十八帧。收声。\n",
+      "scriptRaw": "# 蝴蝶\n\n《照常》001　｜　有声分镜预演　｜　71 秒　｜　2.39∶1　｜　24 帧／秒\n\n她回头看了他五秒。\n最后，在同一个地方，再等五秒。\n\n## 第一幕　等我　00:00 — 00:17\n\n01　00:00 — 00:04　额头　双人近景\n旧屋檐下。她把他的手捂在自己脸侧。他低下头，两个人的额头挨在一块儿。\n白伞靠着卷帘门。袖口轻轻一擦，钢琴声进来。\n\n02　00:04 — 00:08　等我　过肩特写\n他挡住左边一小片光。她抬眼看他，眼睛里有一点金色。\n字幕「去对面买两瓶热牛奶，你在这儿等我。」\n\n03　00:08 — 00:13　回头　固定近景\n撑杆一响。隔着他左边虚焦的肩膀，看她在伞底下回头。\n右边那盏灯透过伞面，照着沿伞骨往下淌的水。把这个机位留到结尾。\n\n04　00:13 — 00:17　路缘　固定全景\n一排卷帘门都关着，右边有间小店。她朝那边走，鞋跟提起来，裙摆轻轻扫过小腿。\n鞋底的水声近了，琴声退去。\n字幕「整条街，只有她是亮的。」\n\n## 第二幕　蝴蝶　00:17 — 00:34\n\n05　00:17 — 00:20　热水槽　店内插镜\n穿白围裙的女人从热水里拎起两瓶牛奶。瓶底淌下两道水，玻璃轻轻一碰。\n隔着雨花的窗子，白伞还在街上。\n\n06　00:20 — 00:24　隔着街　侧面近景\n她望着右边的店门。左后方的光照亮了耳边的碎发。\n雨敲在伞布上。贴着路面传来一阵车轮压水的声音。\n\n07　00:24 — 00:27　车灯　近景反打\n檐下。他往外探了半步。白光从眼睛上扫过，嘴唇刚刚分开。\n车留在画外。刹车声越过他。\n\n08　00:27 — 00:31　蝴蝶　仰角\n木柄朝下，白伞翻起来。两边的伞骨一高一低，托着两片薄薄的光。\n水珠从伞尖甩出去。街声退远。\n\n09　00:31 — 00:34　金黄　贴水近景\n积水里有一小片鹅黄。一滴雨落进去，碎成一圈。\n\n## 第三幕　照常　00:34 — 00:50\n\n10　00:34 — 00:39　红　贴地静镜\n镜头停在水边。红灯的倒影一次次被雨点打断，又连起来。\n\n11　00:39 — 00:43　绿　同机位\n灯影转绿。他的黑皮鞋从左边踩进来。水花往外一散。\n\n12　00:43 — 00:47　捡起　低机位\n深灰色袖口浸透了。他的手指伸到水里，攥住木柄。湿伞擦过路面。\n\n13　00:47 — 00:50　搭扣　手部特写\n左手拢住伞布，右手把带子拉平。拇指对准那颗小小的搭扣。\n咔哒。切在手指按下去的地方。\n\n## 第四幕　还是温的　00:50 — 01:11\n\n14　00:50 — 00:53　靠在一起　暖光插叙\n日光穿过窗子，照着桌上的一叠红请帖。他正一张张点过去，她从后面靠上来，下巴搁在他肩头。\n雨隔在窗外。檐下那段琴声又响起来。\n字幕「请帖上周刚印好，日期是下个月十六。」\n\n15　00:53 — 00:56　十六　手部特写\n他的食指落在烫金的囍字旁。一截鹅黄袖口伸进来，她的手盖住他的。\n硬纸轻轻擦了一下。\n字幕「我原本每天都数一遍。」最后几个字带回雨里。\n\n16　00:56 — 01:00　路边　侧面中景\n他弓着背坐在路缘。雨水里一红一蓝两点光。他还望着马路中间。\n两瓶牛奶斜斜地塞在他腿上。深蓝袖口伸进来，一只手把他的右手按在瓶身上。\n字幕「现在不数了。」\n\n17　01:00 — 01:04　手背　膝上特写\n那只手撤走了。他的右手松松搭在两瓶奶上，指尖垂着。\n左手还攥着白伞的木柄。雨点落在手背上。琴声到这里。\n\n18　01:04 — 01:09　檐下　回到镜三\n左边还是他的肩膀。右边那盏灯还亮着。\n她回过头的地方，雨一直往下落。\n字幕「还是温的。」\n字退尽。再留一秒雨。\n\n19　01:09 — 01:11　切黑\n四十八帧。收声。\n",
       "cues": [
         {
           "num": "01",
@@ -1627,14 +1627,14 @@ export const filmData = {
         },
         {
           "num": "16",
-          "title": "两瓶",
+          "title": "路边",
           "sub": "现在不数了。",
           "tc": 56
         },
         {
           "num": "17",
-          "title": "身边",
-          "sub": "他一手一瓶，往身边递出一点。",
+          "title": "手背",
+          "sub": "那只手撤走了。他的右手松松地搭在两瓶牛奶上。左手还攥着伞柄。",
           "tc": 60
         },
         {
@@ -1669,7 +1669,7 @@ export const filmData = {
           "status": "done",
           "statusLabel": "19 镜",
           "userMentioned": "雨夜街口",
-          "lesson": "三次手部动作连在一起。檐下暖手、数请帖、递牛奶。"
+          "lesson": "她捂住他的手，后来又盖住他数请帖的手。回到雨里，是另一只手按住他的手腕。"
         },
         {
           "id": "previs",
@@ -1689,7 +1689,7 @@ export const filmData = {
           "status": "pending",
           "statusLabel": "未启动",
           "userMentioned": "表演与动作",
-          "lesson": "重点试拍她松手的速度和他递出牛奶后停住的那一刻。最后两秒在剪辑中切黑。"
+          "lesson": "他坐在路边，视线始终停在事发的地方。最后两秒在剪辑中切黑。"
         },
         {
           "id": "post",
@@ -1717,25 +1717,25 @@ export const filmData = {
           "name": "额头",
           "role": "双人近景",
           "desc": "她把他的手捂在掌心，两个人额头挨着。",
-          "img": "./media/hudie/v4/raw/01.jpg?v=20261231v4"
+          "img": "./media/hudie/v5/raw/01.jpg?v=20261231v5"
         },
         {
           "name": "回头",
           "role": "固定近景",
           "desc": "他在左边。她撑着伞回头，伞沿的水一滴滴往下落。",
-          "img": "./media/hudie/v4/raw/03.jpg?v=20261231v4"
+          "img": "./media/hudie/v5/raw/03.jpg?v=20261231v5"
         },
         {
           "name": "靠在一起",
           "role": "暖光插叙",
           "desc": "那时两个人挨在桌边，一起数着请帖。",
-          "img": "./media/hudie/v4/raw/14.jpg?v=20261231v4"
+          "img": "./media/hudie/v5/raw/14.jpg?v=20261231v5"
         },
         {
           "name": "檐下",
           "role": "回到镜三",
           "desc": "他还在画面左边。她回过头的地方，雨从屋檐上落下来。",
-          "img": "./media/hudie/v4/raw/18.jpg?v=20261231v4"
+          "img": "./media/hudie/v5/raw/18.jpg?v=20261231v5"
         }
       ],
       "soundNote": "原创配乐《等我》。钢琴与低弦只出现两次。回到镜三的机位，听雨。",
@@ -1762,7 +1762,7 @@ export const filmData = {
           "act": "还是温的",
           "foley": "翻纸、玻璃瓶、雨声",
           "music": "琴声重现，64 秒停",
-          "note": "他把手伸出去，雨还在原来的地方。"
+          "note": "两只玻璃瓶在他膝上挨着，只碰响一次。"
         }
       ],
       "deliverables": [

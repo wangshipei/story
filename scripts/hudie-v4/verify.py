@@ -9,12 +9,14 @@ from pathlib import Path
 import numpy as np
 
 site = Path(__file__).resolve().parents[2] / "site"
-src = site / "media/hudie/v4"
+
 data = json.loads(
     (site / "film-data.js").read_text().split(" = ", 1)[1].strip().removesuffix(";")
 )
 p = next(x for x in data["projects"] if x["project"]["id"] == "hudie")
-assert p["project"]["revision"] == "v4" and p["project"]["durationAnimatic"] == "01:11"
+revision = p["project"]["revision"]
+src = site / "media/hudie" / revision
+assert revision in ("v4", "v5") and p["project"]["durationAnimatic"] == "01:11"
 assert [s["tc"] for s in p["cues"]] == [
     0,
     4,
@@ -46,7 +48,7 @@ assert srt == "\n\n".join(
 for shot in p["shots"]:
     for key in ("rawImg", "subImg"):
         url, version = shot[key].split("?")
-        assert version == "v=20261231v4" and (site / url).stat().st_size > 0
+        assert version == "v=20261231" + revision and (site / url).stat().st_size > 0
 variants = {}
 for f in ("sub", "clean"):
     path = src / (f + ".mp4")

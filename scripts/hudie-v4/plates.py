@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 V3 = HERE.parent / "hudie-v3"
 args = argparse.ArgumentParser(description=__doc__)
 args.add_argument("folder", type=Path)
+args.add_argument("--timeline", type=Path, default=HERE / "timeline.json")
 args.add_argument(
     "ids", nargs="*", help="optionally render specific two-digit shot IDs"
 )
@@ -24,7 +25,7 @@ def prepare(shot, tmp):
     if board == "black":
         return
     page, strip = board
-    sheet = opt.folder if page in "EF" else HERE.parents[1] / "storyboard/hudie/v3"
+    sheet = opt.folder if page in "EFH" else HERE.parents[1] / "storyboard/hudie/v3"
     src = sheet / (page + ".png")
     w, h = map(
         int,
@@ -42,8 +43,9 @@ def prepare(shot, tmp):
         ).split(b","),
     )
     row = int(strip) - 1
-    y = round(row * h / 4) + 3
-    height = round((row + 1) * h / 4) - 3 - y
+    rows = 2 if page == "H" else 4
+    y = round(row * h / rows) + 3
+    height = round((row + 1) * h / rows) - 3 - y
     width = min(w, round(height * 1920 / 804))
     still = frames / (shot["id"] + ".png")
     subprocess.run(
@@ -62,7 +64,7 @@ def prepare(shot, tmp):
     if shot["src"].endswith(".png"):
         return
     # The holdout masks and lighting are indexed by original board position.
-    plate = "ABCDEF".index(page) * 4 + row + 1
+    plate = "ABCDEFGH".index(page) * 4 + row + 1
     program = "puddle" if board in ("C1", "C2", "F2") else "rain"
     rgb = subprocess.check_output(
         ff
@@ -130,7 +132,7 @@ with tempfile.TemporaryDirectory() as d:
             ["clang++", "-std=c++17", "-O3", V3 / (name + ".cpp"), "-o", tmp / name],
             check=True,
         )
-    for shot in json.loads((HERE / "timeline.json").read_text())["shots"]:
+    for shot in json.loads(opt.timeline.read_text())["shots"]:
         if opt.ids and shot["id"] not in opt.ids:
             continue
         print(shot["id"], shot["board"], flush=True)

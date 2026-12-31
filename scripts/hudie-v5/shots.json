@@ -1,0 +1,20 @@
+[
+  {
+    "id": "16",
+    "board": "H1",
+    "title": "路边",
+    "camera": "侧面中景",
+    "visual": "他坐在路缘，左手攥着伞柄。两瓶牛奶斜靠在腿上。画外一只手按着他的右腕，把他的手带到瓶身上。他还望着马路中间。",
+    "audioScript": "雨声回到近处。两只瓶子轻轻碰了一下。",
+    "prompt": "The man remains seated low at the curb, staring across the wet street. His left fist stays tightly closed around the folded umbrella. Two bottles lie sideways on his thighs. An unseen helper gently guides his slack right wrist onto the bottles. He does not look down."
+  },
+  {
+    "id": "17",
+    "board": "H2",
+    "title": "手背",
+    "camera": "膝上特写",
+    "visual": "那只手撤走了。他的右手松松地搭在两瓶牛奶上。左手还攥着伞柄。",
+    "audioScript": "雨点打在手背和瓶盖上。琴声停住。",
+    "prompt": "Cut in to the same lap after the helper withdraws. His right hand hangs palm down over both bottles on his thigh. His left fist still grips the umbrella handle. The bottles touch. Rain beads on the knuckles."
+  }
+]

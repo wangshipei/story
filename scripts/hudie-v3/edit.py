@@ -100,7 +100,8 @@ def assemble(data, base, tmp, args):
         filters.append("[0:v]split[clean][c0]")
         for index, (a, b, path) in enumerate(captions):
             cmd += ["-framerate", str(FPS), "-i", str(path)]
-            filters.append(f"[c{index}][{index+2}:v]overlay=0:H-h-35:"
+            margin = int(data["cues"][index].get("margin", 35))
+            filters.append(f"[c{index}][{index+2}:v]overlay=0:H-h-{margin}:"
                            f"enable='between(n,{a},{b-1})'[c{index+1}]")
         outputs.append((f"c{len(captions)}", "sub.mp4"))
     else:

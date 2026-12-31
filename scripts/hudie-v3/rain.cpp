@@ -36,6 +36,8 @@ float mask(int shot,float x,float y){
         case 20:return ramp(.18f,.26f,x-.16f*max(0.f,y-.62f))
                     *(.94f+.47f*ramp(.67f,.90f,x));
         case 21:return .85f;
+        case 29:return .12f+.84f*ramp(.49f,.63f,x-.08f*y);
+        case 30:return .09f+.59f*ramp(.76f,.89f,x-.13f*y);
         default:return 0;
     }
 }
