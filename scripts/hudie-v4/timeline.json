@@ -1,0 +1,266 @@
+{
+  "audio": "mix.wav",
+  "grain": 4,
+  "shots": [
+    {
+      "id": "01",
+      "src": "frames/01.mp4",
+      "duration": 4,
+      "act": 1,
+      "title": "额头",
+      "camera": "双人近景",
+      "visual": "她把他的手捂在掌心，两个人额头挨着。",
+      "audioScript": "檐外的雨，袖口摩擦。钢琴在近处响起。",
+      "prompt": "Under the awning their foreheads meet. She warms his hand in hers and holds still for a breath.",
+      "board": "E1"
+    },
+    {
+      "id": "02",
+      "src": "frames/02.mp4",
+      "duration": 4,
+      "act": 1,
+      "title": "等我",
+      "camera": "过肩特写",
+      "visual": "她抬起眼，看着他。",
+      "audioScript": "隔着屋檐，雨声稍远。",
+      "prompt": "She raises her eyes to meet his. Keep the intimacy of the over-shoulder framing.",
+      "board": "E2"
+    },
+    {
+      "id": "03",
+      "src": "frames/03.mp4",
+      "duration": 5,
+      "act": 1,
+      "title": "回头",
+      "camera": "固定近景",
+      "visual": "他在左边。她撑着伞回头，伞沿的水一滴滴往下落。",
+      "audioScript": "雨点落上伞面，撑杆扣紧。",
+      "prompt": "The woman glances back from beneath the umbrella. Hold this composition with his shoulder in the foreground for the later empty frame.",
+      "board": "E3"
+    },
+    {
+      "id": "04",
+      "src": "frames/04.mp4",
+      "duration": 4,
+      "act": 1,
+      "title": "路缘",
+      "camera": "固定全景",
+      "visual": "鹅黄裙摆下了路缘，白伞朝街对面走去。",
+      "audioScript": "鞋底踏过一层浅水。",
+      "prompt": "The woman steps down from the kerb into the crosswalk, walking away from the awning towards the shop.",
+      "board": "A4"
+    },
+    {
+      "id": "05",
+      "src": "frames/05.png",
+      "duration": 3,
+      "act": 2,
+      "title": "热水槽",
+      "camera": "店内插镜",
+      "visual": "店员从热水槽里拎起两瓶牛奶。瓶底滴着水。",
+      "audioScript": "水声近了，玻璃轻轻一碰。",
+      "prompt": "A shopkeeper lifts two capped glass milk bottles out of a shallow warm water bath. Water streams off the glass.",
+      "board": "B1"
+    },
+    {
+      "id": "06",
+      "src": "frames/06.mp4",
+      "duration": 4,
+      "act": 2,
+      "title": "隔着街",
+      "camera": "侧面近景",
+      "visual": "她走到马路中间，还在看店里的光。",
+      "audioScript": "伞布上的雨点渐密，轮胎声从远处靠近。",
+      "prompt": "The woman under the umbrella is still looking towards the shop as she reaches the middle of the road.",
+      "board": "B2"
+    },
+    {
+      "id": "07",
+      "src": "frames/07.mp4",
+      "duration": 3,
+      "act": 2,
+      "title": "车灯",
+      "camera": "近景反打",
+      "visual": "一束白光从他眼前扫过。他往檐外探了半步。",
+      "audioScript": "车轮压过湿路，刹车声骤起。",
+      "prompt": "Headlights sweep across the man’s face. He leans out from under the awning, caught in the light.",
+      "board": "B3"
+    },
+    {
+      "id": "08",
+      "src": "frames/08.mp4",
+      "duration": 4,
+      "act": 2,
+      "title": "蝴蝶",
+      "camera": "仰角",
+      "visual": "白伞翻起，伞骨撑出两片薄薄的翅膀。",
+      "audioScript": "伞布翻折，街上的声音退下去。",
+      "prompt": "An unattended ivory umbrella flips inside out in the air above a wet road. Keep the collision outside frame.",
+      "board": "F1"
+    },
+    {
+      "id": "09",
+      "src": "frames/09.mp4",
+      "duration": 3,
+      "act": 2,
+      "title": "金黄",
+      "camera": "贴水近景",
+      "visual": "水里的一点鹅黄，被雨打散。",
+      "audioScript": "伞布翻过去，雨点重新清晰起来。",
+      "prompt": "A warm golden reflection breaks into fragments under raindrops on the road. Do not reveal the source of the reflection.",
+      "board": "F2"
+    },
+    {
+      "id": "10",
+      "src": "frames/10.mp4",
+      "duration": 5,
+      "act": 3,
+      "title": "红",
+      "camera": "贴地静镜",
+      "visual": "红灯的倒影一次次被雨点打断，又连起来。绿光亮了。",
+      "audioScript": "雨点重新落进水洼。",
+      "prompt": "Raindrops break the red signal reflected in a roadside puddle. Locked low angle.",
+      "board": "C1"
+    },
+    {
+      "id": "11",
+      "src": "frames/11.mp4",
+      "duration": 4,
+      "act": 3,
+      "title": "绿",
+      "camera": "同机位",
+      "visual": "一只黑皮鞋从左边踩进绿光里。",
+      "audioScript": "一脚踏水，余波往外散。",
+      "prompt": "The same reflected signal turns green. A man’s shoe steps carefully into the puddle. Keep camera locked.",
+      "board": "C2"
+    },
+    {
+      "id": "12",
+      "src": "frames/12.mp4",
+      "duration": 4,
+      "act": 3,
+      "title": "捡起",
+      "camera": "低机位",
+      "visual": "他俯身伸出手，从路上捡起那把白伞。",
+      "audioScript": "湿伞骨擦过地面，水从布边淌下来。",
+      "prompt": "He bends and picks up the fallen ivory umbrella by its handle. Water spills from its edge.",
+      "board": "C3"
+    },
+    {
+      "id": "13",
+      "src": "frames/13.mp4",
+      "duration": 3,
+      "act": 3,
+      "title": "搭扣",
+      "camera": "手部特写",
+      "visual": "他理顺湿伞布，拇指压住搭扣。",
+      "audioScript": "伞带咔哒一声。",
+      "prompt": "His thumb guides the small fastening strap around the collapsed wet umbrella and presses it shut.",
+      "board": "C4"
+    },
+    {
+      "id": "14",
+      "src": "frames/14.png",
+      "duration": 3,
+      "act": 4,
+      "title": "靠在一起",
+      "camera": "暖光插叙",
+      "visual": "那时两个人挨在桌边，一起数着请帖。",
+      "audioScript": "雨声退远，第一段琴声又响起来。",
+      "prompt": "In a remembered moment at home they lean into one another as he counts the stack of wedding invitations on the table.",
+      "board": "F3"
+    },
+    {
+      "id": "15",
+      "src": "frames/15.png",
+      "duration": 3,
+      "act": 4,
+      "title": "十六",
+      "camera": "手部特写",
+      "visual": "他还在往下数。她的手从旁边覆上来。",
+      "audioScript": "落下一页硬纸。",
+      "prompt": "His fingers count red wedding invitations. Her hand reaches over and softly stops his.",
+      "board": "D1"
+    },
+    {
+      "id": "16",
+      "src": "frames/16.mp4",
+      "duration": 4,
+      "act": 4,
+      "title": "两瓶",
+      "camera": "双人近景",
+      "visual": "同一只手空出来。店员把两瓶牛奶递给他。",
+      "audioScript": "雨声回到身边，两只玻璃瓶碰响。",
+      "prompt": "Match cut to his hand in the rain. The shopkeeper passes him two warm capped glass milk bottles.",
+      "board": "D2"
+    },
+    {
+      "id": "17",
+      "src": "frames/17.mp4",
+      "duration": 4,
+      "act": 4,
+      "title": "身边",
+      "camera": "主观近景",
+      "visual": "他一手一瓶，往身边递出一点。",
+      "audioScript": "手指擦过瓶壁，雨声留着。",
+      "prompt": "With a glass bottle in each hand he instinctively offers one to the empty space beside him, then stops. No one takes it.",
+      "board": "D3"
+    },
+    {
+      "id": "18",
+      "src": "frames/18.mp4",
+      "duration": 5,
+      "act": 4,
+      "title": "檐下",
+      "camera": "回到镜三",
+      "visual": "他还在画面左边。她回过头的地方，雨从屋檐上落下来。",
+      "audioScript": "琴声停住。只剩雨声。",
+      "prompt": "Hold the exact framing of shot 03. His shoulder stays at frame left. No person or umbrella enters the empty space. Only rain.",
+      "board": "E4"
+    },
+    {
+      "id": "19",
+      "src": "black",
+      "duration": 2,
+      "act": 4,
+      "title": "切黑",
+      "camera": "硬切",
+      "visual": "全黑两秒。",
+      "audioScript": "尾音收尽。",
+      "prompt": "Cut to black for 48 frames in the edit.",
+      "board": "black"
+    }
+  ],
+  "cues": [
+    {
+      "start": 4.25,
+      "end": 7.875,
+      "text": "去对面买两瓶热牛奶，你在这儿等我。"
+    },
+    {
+      "start": 13.75,
+      "end": 16.625,
+      "text": "整条街，只有她是亮的。"
+    },
+    {
+      "start": 50,
+      "end": 53.8,
+      "text": "请帖上周刚印好，日期是下个月十六。"
+    },
+    {
+      "start": 54,
+      "end": 56.6,
+      "text": "我原本每天都数一遍。"
+    },
+    {
+      "start": 57.5,
+      "end": 59.5,
+      "text": "现在不数了。"
+    },
+    {
+      "start": 64.8,
+      "end": 68,
+      "text": "还是温的。"
+    }
+  ]
+}

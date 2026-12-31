@@ -572,9 +572,11 @@ function buildHudie() {
 }
 
 const yizhizhinian = buildYizhizhinian();
-// V2 的脚本与片源保留在原处。HUDIE_VERSION=v2 可整体切回上版。
-const hudie = process.env.HUDIE_VERSION === 'v2' ? buildHudie() : require('./hudie-v3')(
-  readIfExists(path.join(root, 'storyboard/hudie/v3/蝴蝶-有声分镜预演.md'))
+// 保留前两次剪辑。通过 HUDIE_VERSION=v3 或 v2 可恢复对应的镜表和片源。
+const hudieVersion = process.env.HUDIE_VERSION || 'v4';
+if (!['v2', 'v3', 'v4'].includes(hudieVersion)) throw new Error('未知的《蝴蝶》剪辑版本');
+const hudie = hudieVersion === 'v2' ? buildHudie() : require('./hudie-' + hudieVersion)(
+  readIfExists(path.join(root, 'storyboard/hudie', hudieVersion, '蝴蝶-有声分镜预演.md'))
 );
 
 const filmData = {

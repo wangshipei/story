@@ -61,6 +61,9 @@ int main(int argc, char **argv) {
     auto *q = base.data() + 3 * i;
     float r = q[0], g = q[1], b = q[2];
     p.light = max(0.f, shot == 9 ? r - max(g, b) : g - max(r, .79f * b));
+    // F2 carries a warm reflection. Dissolve it with the ripples, without a signal change.
+    if (shot == 22)
+      p.light = 0;
     p.light *= smooth(590, 940, x) * (1 - smooth(1280, 1650, x));
     p.b[0] = r - (shot == 9 ? p.light : 0);
     p.b[1] = g - (shot == 10 ? p.light : 0);
@@ -75,6 +78,7 @@ int main(int argc, char **argv) {
     float time = frame / 24.f;
     float red = shot == 9 ? 1 - smooth(3.20f, 3.29f, time) : 0;
     float green = shot == 10 ? 1 : smooth(3.34f, 3.45f, time);
+    float fade = shot == 22 ? smooth(.35f, 2.93f, time) : 0;
     fill(slope.begin(), slope.end(), 0);
     fill(glint.begin(), glint.end(), 0);
     for (auto d : drops) {
@@ -138,6 +142,11 @@ int main(int argc, char **argv) {
       for (int c = 0; c < 3; c++) {
         float v =
             p.b[c] * (1 + w * .33f) + light * rgb[c] + sky * (.82f + .09f * c);
+        if (shot == 22) {
+          float gold = max(0.f, p.b[0] - p.b[2]);
+          float scatter = clamp(fade * (.90f + .45f * w), 0.f, 1.f);
+          v -= gold * scatter * (c == 0 ? 1.f : c == 1 ? .57f : 0.f);
+        }
         result[3 * i + c] = clamp(v + .5f, 0.f, 255.f);
       }
     }

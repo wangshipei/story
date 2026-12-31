@@ -28,6 +28,14 @@ float mask(int shot,float x,float y){
         case 12:return .3f*ramp(.40f,.48f,x)*(1-ramp(.05f,.17f,y));
         case 14:return .52f*(1-ramp(.05f,.17f,x)+ramp(.88f,.97f,x));
         case 15:return .47f*(1-ramp(.12f,.23f,x)+ramp(.4f,.46f,x)*(1-ramp(.50f,.54f,x))+ramp(.81f,.95f,x));
+        case 17:return 1-ramp(.15f,.24f,x+.29f*y);
+        case 18:return .45f*ramp(.94f,.99f,x);
+        case 19:return ramp(.20f,.27f,x)*((1-ramp(.29f,.36f,x))
+                    +ramp(.33f,.39f,x)*(1-ramp(.52f,.57f,x))*ramp(.37f,.44f,y)
+                    +ramp(.86f,.93f,x)*ramp(.23f,.29f,y));
+        case 20:return ramp(.18f,.26f,x-.16f*max(0.f,y-.62f))
+                    *(.94f+.47f*ramp(.67f,.90f,x));
+        case 21:return .85f;
         default:return 0;
     }
 }
@@ -48,7 +56,7 @@ int main(int argc,char** argv){
     }
     for(int d=0;d<3;d++) {
         float velocity=950*(1<<d);
-        int count=900/(1<<(2*d));
+        int count=(shot==20?1500:900)/(1<<(2*d));
         for(int j=0;j<count;j++){
             drops.push_back({rand01(rng)*(W+300),rand01(rng)*(H+300),
                 velocity*(.85f+.3f*rand01(rng)),
@@ -73,12 +81,15 @@ int main(int argc,char** argv){
                 }
             }
         }
+        float breath=1.f+.015f*sinf(1.91f*t)+.009f*sinf(3.77f*t);
         float sweep=-.33f+.49f*t;
         float flash=ramp(2.73f,2.965f,t);
         for(int i=0;i<N;i++){
             float opacity=rain[i]*area[i];
             float light=1.f,fog=0.f;
-            if(shot==7){
+            if(shot==20){
+                light=1.f+area[i]*(breath-1.f);
+            }else if(shot==7){
                 float beam=ramp(-.38f,.04f,sweep-axis[i]);
                 light=.38f+beam*.68f+.43f*ramp(1.88f,2.95f,t);
                 fog=.025f*beam+.8f*flash;
