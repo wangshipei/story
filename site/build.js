@@ -111,7 +111,8 @@ function parseSrt(raw) {
   return entries;
 }
 
-function buildShots(metaList, scriptMap, promptMap, mediaId) {
+function buildShots(metaList, scriptMap, promptMap, mediaId, ver = '') {
+  const qs = ver ? `?v=${ver}` : '';
   return metaList.map(m => {
     const sc = scriptMap[m.num] || { visual: '', camera: '', audioScript: '' };
     const pr = promptMap[m.num] || { mode: '单图生视频', prompt: '' };
@@ -122,8 +123,8 @@ function buildShots(metaList, scriptMap, promptMap, mediaId) {
       audioScript: sc.audioScript,
       mode: pr.mode,
       prompt: pr.prompt,
-      rawImg: `./media/${mediaId}/raw/${m.num}.jpg`,
-      subImg: `./media/${mediaId}/sub/${m.num}.jpg`,
+      rawImg: `./media/${mediaId}/raw/${m.num}.jpg${qs}`,
+      subImg: `./media/${mediaId}/sub/${m.num}.jpg${qs}`,
     };
   });
 }
@@ -370,8 +371,10 @@ function buildYizhizhinian() {
   };
 }
 
-// ── 4. PROJECT #02：《蝴蝶》（《照常》第 001 篇，做到 Phase 3 动态预演）──
+// ── 4. PROJECT #02：《蝴蝶》（《照常》第 001 篇，v2 完整首尾闭环 · 连续剧情版）──
 function buildHudie() {
+  const HUDIE_VER = '20261231v2';
+  const qs = `?v=${HUDIE_VER}`;
   const scriptRaw = readIfExists(path.join(root, '蝴蝶-分镜脚本.md'));
   const promptRaw = readIfExists(path.join(root, 'storyboard/hudie/视频生成Prompt清单.md'));
   const srtRaw = readIfExists(path.join(__dirname, 'media/hudie/subtitles.srt'));
@@ -380,35 +383,37 @@ function buildHudie() {
   const promptShotMap = parsePromptShots(promptRaw);
   const srtEntries = parseSrt(srtRaw);
 
-  // 严格对齐 78.0s Animatic 时间轴
+  // 严格对齐 build_animatic_hudie.py 86.0s（01:26）时间轴（5 幕 18 镜 + 2.6s 彻底留白黑屏）
   const SHOT_META = [
-    { num: '01', act: 1, title: '黑夜坏路灯雨街', start: 3.00, dur: 4.4, motion: '固定极慢微推', subtitle: '夜很黑，路灯坏了两盏，雨把剩下的光也淋得很暗。', chapter: '01 · 雨夜', pair: null },
-    { num: '02', act: 1, title: '屋檐下鹅黄裙白伞', start: 7.40, dur: 4.0, motion: '浅景深微推', subtitle: '她穿了件鹅黄色的裙子，伞是白的。', chapter: null, pair: null },
-    { num: '03', act: 1, title: '屋檐滴水目送入雨', start: 11.40, dur: 4.4, motion: '主观柔和微移', subtitle: '她说去对面买两瓶热牛奶，让我在屋檐下等。', chapter: null, pair: null },
+    { num: '01', act: 1, title: '暖灯木桌共数请帖', start: 3.00, dur: 4.8, motion: '暖灯平稳微推', subtitle: '请帖上周刚印好，日期是下个月十六。', chapter: '01 · 下个月十六', pair: '首尾闭环首尾帧 · 01 → 16 同空间暖暗巨变' },
+    { num: '02', act: 1, title: '玄关鹅黄裙回眸理发', start: 7.80, dur: 4.4, motion: '柔和侧移跟拍', subtitle: '她穿了件鹅黄色的裙子，伞是白的。', chapter: null, pair: null },
+    { num: '03', act: 1, title: '夜雨骤至共躲旧檐', start: 12.20, dur: 4.6, motion: '固定极慢微推', subtitle: '夜很黑，路灯坏了两盏，雨把剩下的光也淋得很暗。', chapter: null, pair: null },
 
-    { num: '04', act: 2, title: '雨街鹅黄倒影', start: 15.80, dur: 3.4, motion: '低角贴地缓移', subtitle: '整条街，', chapter: '02 · 唯一的光', pair: '首尾帧 · 04 → 05 独行入夜' },
-    { num: '05', act: 2, title: '漆黑长街唯一亮色', start: 19.20, dur: 4.8, motion: '固定极缓拉远', subtitle: '只有她是亮的。', chapter: null, pair: '首尾帧 · 04 → 05 独行入夜' },
-    { num: '06', act: 2, title: '马路中央雨打白伞', start: 24.00, dur: 3.6, motion: '缓慢侧移跟拍', subtitle: '她走到马路中间。', chapter: null, pair: null },
+    { num: '04', act: 2, title: '檐下指路对面暖店', start: 16.80, dur: 4.6, motion: '过肩纵深移焦', subtitle: '她说去对面买两瓶热牛奶，让我在屋檐下等。', chapter: '02 · 屋檐下', pair: null },
+    { num: '05', act: 2, title: '撑开白伞回头浅笑', start: 21.40, dur: 3.6, motion: '浅景深平稳微推', subtitle: '整条街，', chapter: null, pair: '首尾帧 · 05 → 06 撑伞入夜' },
+    { num: '06', act: 2, title: '漆黑斑马线唯一亮色', start: 25.00, dur: 4.6, motion: '主观极缓拉远', subtitle: '只有她是亮的。', chapter: null, pair: '首尾帧 · 05 → 06 撑伞入夜' },
+    { num: '07', act: 2, title: '提着热奶重踏马路中央', start: 29.60, dur: 4.2, motion: '平稳侧移跟拍', subtitle: '她走到马路中间。', chapter: null, pair: null },
 
-    { num: '07', act: 3, title: '刺目车灯撕裂雨幕', start: 27.60, dur: 3.6, motion: '急促推近微晃', subtitle: '一道车灯从黑里冲出来，很快，比她还亮。', chapter: '03 · 蝴蝶', pair: null },
-    { num: '08', act: 3, title: '雨夜急刹惨白水痕', start: 31.20, dur: 3.4, motion: '低机位高速慢放', subtitle: '刹车声没能停在她前面。', chapter: null, pair: null },
-    { num: '09', act: 3, title: '白伞上翻鹅黄如蝶', start: 34.60, dur: 5.2, motion: '低仰角升格切黑', subtitle: '伞向上一翻，那一点亮跟着轻了一下，像一只蝴蝶，飞进黑里，', chapter: null, pair: '核心留白 · 09 → 2.6s 纯黑留白' },
+    { num: '08', act: 3, title: '黑暗拐角车灯骤冲', start: 33.80, dur: 3.8, motion: '手持急促推近', subtitle: '一道车灯从黑里冲出来，很快，比她还亮。', chapter: '03 · 蝴蝶', pair: null },
+    { num: '09', act: 3, title: '檐下骤僵扑出半步', start: 37.60, dur: 2.4, motion: '短促手持急拉', subtitle: '（无字幕 · 2.4 秒纯反应镜头）', chapter: null, pair: null },
+    { num: '10', act: 3, title: '雨夜急刹惨白水痕', start: 40.00, dur: 3.4, motion: '低机位高速横扫', subtitle: '刹车声没能停在她前面。', chapter: null, pair: null },
+    { num: '11', act: 3, title: '白伞上翻鹅黄如蝶', start: 43.40, dur: 5.2, motion: '低仰角升格切黑', subtitle: '伞向上一翻，那一点亮跟着轻了一下，像一只蝴蝶，飞进黑里，', chapter: null, pair: '高光升格 · 11 接 2.6s 纯黑留白' },
 
-    { num: '10', act: 4, title: '雨夜红绿灯照常变色', start: 42.40, dur: 4.4, motion: '绝对静止仰拍', subtitle: '红绿灯照常在变，雨没有停。', chapter: '04 · 照常', pair: null },
-    { num: '11', act: 4, title: '湿路翻折白伞孤卧', start: 46.80, dur: 3.6, motion: '低机位缓推', subtitle: '我走过去，', chapter: null, pair: null },
-    { num: '12', act: 4, title: '双手平静收好白伞', start: 50.40, dur: 4.4, motion: '固定浅景深特写', subtitle: '把伞捡起来，收好。', chapter: null, pair: null },
+    { num: '12', act: 4, title: '雨夜红绿灯照常变绿', start: 51.20, dur: 4.2, motion: '绝对静止仰拍', subtitle: '红绿灯照常在变，雨没有停。', chapter: '04 · 照常', pair: null },
+    { num: '13', act: 4, title: '淋雨走向倒地白伞', start: 55.40, dur: 3.6, motion: '低机位缓推跟拍', subtitle: '我走过去，', chapter: null, pair: null },
+    { num: '14', act: 4, title: '蹲身平静收好白伞', start: 59.00, dur: 4.4, motion: '固定浅景深特写', subtitle: '把伞捡起来，收好。', chapter: null, pair: null },
+    { num: '15', act: 4, title: '街头有人塞来两瓶热奶', start: 63.40, dur: 4.4, motion: '暗部平稳近景', subtitle: '那两瓶牛奶，后来有人塞到我手里。', chapter: null, pair: '首尾帧 · 15 → 18 掌心温热' },
 
-    { num: '13', act: 5, title: '暗室桌上红请帖十六', start: 54.80, dur: 5.2, motion: '极缓俯拍微推', subtitle: '请帖上周刚印好，日期是下个月十六。我原本每天都数一遍。', chapter: '05 · 温热', pair: '首尾帧 · 13 → 14 合上请帖' },
-    { num: '14', act: 5, title: '轻手合上婚礼请帖', start: 60.00, dur: 3.8, motion: '固定桌面特写', subtitle: '现在不数了。', chapter: null, pair: '首尾帧 · 13 → 14 合上请帖' },
-    { num: '15', act: 5, title: '暗处递来两瓶牛奶', start: 63.80, dur: 4.2, motion: '暗部近景特写', subtitle: '那两瓶牛奶，后来有人塞到我手里。', chapter: null, pair: '首尾帧 · 15 → 16 掌心温热' },
-    { num: '16', act: 5, title: '双手捧牛奶暖雾特写', start: 68.00, dur: 5.2, motion: '极慢微推定格', subtitle: '还是温的。', chapter: null, pair: '首尾帧 · 15 → 16 掌心温热' },
+    { num: '16', act: 5, title: '暗室归家伞奶置请帖旁', start: 67.80, dur: 5.0, motion: '同构固定微推', subtitle: '我原本每天都数一遍。', chapter: '05 · 温热', pair: '首尾闭环 · 01 → 16 & 16 → 17' },
+    { num: '17', act: 5, title: '暗光轻手合上请帖十六', start: 72.80, dur: 3.6, motion: '固定俯拍特写', subtitle: '现在不数了。', chapter: null, pair: '首尾帧 · 16 → 17 归家合请帖' },
+    { num: '18', act: 5, title: '暗夜掌心捧住温热牛奶', start: 76.40, dur: 5.0, motion: '极慢微推定格', subtitle: '还是温的。', chapter: null, pair: '首尾帧 · 15 → 18 掌心温热' },
   ];
 
-  const shots = buildShots(SHOT_META, scriptShotMap, promptShotMap, 'hudie');
+  const shots = buildShots(SHOT_META, scriptShotMap, promptShotMap, 'hudie', HUDIE_VER);
   const cues = buildCues(shots, [
     {
-      afterNum: '09',
-      tc: 39.80,
+      afterNum: '11',
+      tc: 48.60,
       title: '★ 蝴蝶飞逝 · 彻底留白黑屏（2.6 秒）',
       sub: '不肯再落回来了。',
     },
@@ -422,24 +427,24 @@ function buildHudie() {
       title: '蝴蝶',
       sourceStoryNum: '001',
       altTitles: ['整条街，只有她是亮的', '还是温的'],
-      logline: '漆黑雨夜里，穿鹅黄裙、撑素白伞的她去对面买两瓶热牛奶，成为整条街唯一的光；刺目车灯过后，白伞翻进黑夜如蝴蝶不再落下，红绿灯照常在变，后来塞进掌心的那两瓶牛奶还是温的。',
-      flower: '鹅黄棉麻裙 + 素白长柄伞 + 两瓶温热玻璃瓶牛奶',
-      perspective: '第一人称克制旁观 · 全程不露正脸（仅背影、鹅黄裙摆、白伞、湿鞋尖与双手）',
-      durationAnimatic: '01:18',
-      durationTarget: '01:20',
+      logline: '暖灯木桌前一起数着下个月十六的婚礼请帖，出门遇大雨共躲骑楼屋檐；她撑着白伞穿过漆黑斑马线去对面亮灯小店买两瓶热牛奶，在提着牛奶走回马路中央的那一刻被车灯吞没，伞翻进黑夜如蝴蝶不再落下；红绿灯照常变绿，他收好白伞、在街头接过温热的牛奶回到熄灯的同一个家，轻轻合上那叠请帖。',
+      flower: '鹅黄棉麻裙 + 素白长柄伞 + 暗红请帖「十六」 + 两瓶温热玻璃瓶牛奶',
+      perspective: '连续剧情叙事 · 自然侧脸与逆光神态互动（先立住暖灯小家与烟火气，再落冷雨夜形成极致冷暖反差，全程零哭嚎零血腥）',
+      durationAnimatic: '01:26',
+      durationTarget: '01:30',
       aspect: '16:9',
       endingCard: '天塌下来的那天，红绿灯照常在变。',
-      videoUrl: './media/hudie/animatic-web.mp4',
+      videoUrl: `./media/hudie/animatic-web.mp4${qs}`,
       videoVariants: [
-        { id: 'animatic', label: '动态预演 · Animatic', url: './media/hudie/animatic-web.mp4' },
+        { id: 'animatic', label: '动态预演 · Animatic v2', url: `./media/hudie/animatic-web.mp4${qs}` },
       ],
-      posterUrl: './media/hudie/poster.jpg',
-      srtUrl: './media/hudie/subtitles.srt',
+      posterUrl: `./media/hudie/poster.jpg${qs}`,
+      srtUrl: `./media/hudie/subtitles.srt${qs}`,
       rules: [
-        { title: '全程不露正脸', desc: '她只出现鹅黄裙摆、黑发背影与素白长柄伞；「我」只以屋檐主观视角、深炭灰湿袖口、湿鞋尖与一双克制的手出镜，绝不出现表情特写、眼泪或哭喊。' },
-        { title: '撞击瞬间绝对留白', desc: '绝不拍车祸躯体、倒地或任何血腥。用刺目惨白远光灯 → 湿路急刹水痕 → 低仰角白伞上翻如蝴蝶飞进黑夜，紧接 2.6 秒纯黑停顿完成全片最高情绪冲击。' },
-        { title: '红绿灯照常运转的冷感', desc: '事故发生后，路口红绿灯照常由红转绿、大雨毫无停歇，与「我」走入雨中平静掰正伞骨、合拢扣好白伞形成刀锋般的冷热对置。' },
-        { title: '结尾掌心体温反刺', desc: '冷暗屋里合上「十六」请帖后，两瓶挂着细密白雾的热牛奶塞进湿冷掌心，微弱真实的暖白微光与开篇「整条街，只有她是亮的」形成闭环。' },
+        { title: '首尾同一个家空间闭环', desc: '镜 01 暖灯木桌与镜 16 熄灯暗室严格同构——同一张木餐桌、同一扇窗与同一叠暗红烫金请帖「十六」，暖琥珀光抽干成灰蓝雨光，空间本身替人物说出全部失去。' },
+        { title: '物理因果与时空严丝合缝', desc: '镜 04 檐下指向对面暖灯便利店 → 镜 07 买好两瓶热奶提袋返程走到马路中央 → 镜 15 仍在雨夜街头当场递来温热牛奶 → 镜 16 归家将湿白伞与热奶置请帖旁，杜绝一切跳戏与凭空出现。' },
+        { title: '先暖后冷的情感势能与正反打', desc: '允许自然侧脸笑意、玄关理发微光与檐下回眸互动，再以镜 08 远光压迫反打镜 09 2.4s 无字幕骤僵反应，彻底告别静态背影 PPT，让观众先替他们欢喜一秒再被一刀割中。' },
+        { title: '严守《照常》克制红线', desc: '零撞击血腥、零眼泪哭嚎，镜 11 白伞上翻如蝶后硬切 2.6 秒彻底纯黑静音，全部情绪压进淋雨掰正伞骨的动作、冷绿信号灯与暗夜掌心两瓶牛奶的余温里。' },
       ],
     },
     pipeline: [
@@ -449,9 +454,9 @@ function buildHudie() {
         en: 'DEVELOPMENT',
         name: '文学开发',
         status: 'done',
-        statusLabel: '已完成 · 5幕16镜剧本',
-        userMentioned: '改编自《照常》第 001 篇《蝴蝶》（189 字原文全量保留）',
-        lesson: '微小说改编电影最忌讳“加戏扩写”。《蝴蝶》189 字本身已经是极高密度的镜头脚本：把整篇拆成「黑雨夜 → 唯一的亮 → 飞进黑里 → 照常 → 还是温的」五幕 16 镜，原文一字不改落入字幕，让画面只做克制的明暗与物件放大。',
+        statusLabel: '已完成 · 5幕18镜连续剧本',
+        userMentioned: '改编自《照常》第 001 篇《蝴蝶》（v2 首尾闭环连续剧情版）',
+        lesson: 'v2 剧本彻底告别逐句配图 PPT：先用暖灯木桌共数请帖「十六」与玄关理发建立烟火气，再把对面便利店买热奶、提袋返程、街头塞奶与归家暗室闭环焊成一条无断层的电影时空因果链，原著 189 字自然落入字幕。',
       },
       {
         id: 'preprod',
@@ -459,9 +464,9 @@ function buildHudie() {
         en: 'PRE-PRODUCTION',
         name: '美术定调与分镜',
         status: 'done',
-        statusLabel: '已完成 · 16镜原画与锚点',
-        userMentioned: '35mm 雨夜极高反差冷暖美学 + 4 组防串戏核心锚点',
-        lesson: '《蝴蝶》成败取决于全片只允许出现两处真正有温度的光：开篇漆黑长街里的鹅黄裙＋素白伞，以及结尾湿冷掌心里两瓶挂雾热牛奶。锁定坏路灯雨街、鹅黄裙白伞、暗红烫金「十六」请帖与玻璃瓶牛奶四组视觉锚点，16 镜原画才能一气呵成。',
+        statusLabel: '已完成 · 18镜连戏原画',
+        userMentioned: '暖灯烟火 → 冷雨高反差 → 暗室余温 + 4 组连戏视觉锚点',
+        lesson: 'v2 全套 18 镜原画严格锁定同一对男女主角、同一张原木餐桌（镜 01 暖灯 ↔ 镜 16 熄灯严格同构）、同一条带对面暖灯便利店的老街路口，以及两瓶挂雾玻璃瓶热牛奶，先立住自然侧脸互动的温度，再让冷雨夜一刀切下。',
       },
       {
         id: 'previs',
@@ -469,9 +474,9 @@ function buildHudie() {
         en: 'PREVIS / ANIMATIC',
         name: '动态预演',
         status: 'done',
-        statusLabel: '已完成 · 78s动态预演',
-        userMentioned: '当前验收节点 · 重点校验 2.6 秒纯黑留白呼吸感',
-        lesson: '这版 78 秒 Animatic 的核心审片任务不是看炫技特效，而是验证三个生死节拍：① 镜 05「只有她是亮的」是否留足屏息空间；② 镜 09 白伞上翻后硬切 2.6 秒彻底纯黑黑屏，情绪下坠够不够深；③ 镜 16「还是温的」落款能否一刀戳中胸口。',
+        statusLabel: '已完成 · 86s动态预演 v2',
+        userMentioned: '当前验收节点 · 校验正反打骤僵与 2.6s 纯黑留白呼吸',
+        lesson: '这版 86 秒（01:26）v2 动态预演重点检验四处生死节拍：① 镜 01–03 暖室到骤雨的冷暖落差；② 镜 08 远光冲出接镜 09 2.4 秒无字幕骤僵反打的窒息感；③ 镜 11 翻伞后硬切 2.6 秒彻底纯黑静音；④ 镜 16 回到同构熄灯木桌与镜 18「还是温的」终极闭环。',
       },
       {
         id: 'prod',
@@ -479,9 +484,9 @@ function buildHudie() {
         en: 'PRODUCTION',
         name: '拍摄与镜头生成',
         status: 'active',
-        statusLabel: '待开机 · Prompt已备妥',
-        userMentioned: '16 镜图生视频 Prompt 与 3 组首尾帧组合已全部就绪',
-        lesson: '开机试水建议先跑 4 条高光镜：04→05 倒影拉起独行、镜 09 单图升格白伞翻飞（后期硬切 2.6s 纯黑，严防 AI 自行补出落地画面）、13→14 平静合上红请帖、15→16 递牛奶到掌心热雾。四条定调稳住后再全量跑完 16 镜。',
+        statusLabel: '待开机 · 18镜Prompt已备妥',
+        userMentioned: '18 镜图生视频 Prompt 与 4 组王炸首尾帧已全量就绪',
+        lesson: '开机试水优先跑 4 组首尾帧 + 1 条高光单图：01→16 首尾同空间暖暗巨变、05→06 撑伞回眸步入漆黑斑马线、16→17 暗光轻手合请帖、15→18 街头接奶到暗夜捧温，再配镜 11 单图升格硬切 2.6s 纯黑静音。',
       },
       {
         id: 'post',
@@ -490,8 +495,8 @@ function buildHudie() {
         name: '后期与声音设计',
         status: 'pending',
         statusLabel: '待启动 · 拟音与配乐',
-        userMentioned: '声音占 50% 情绪 · 暴雨拟音与 2.6 秒彻底抽空',
-        lesson: '《蝴蝶》的声音纪律是“克制配乐＋高颗粒度雨夜拟音”。尤其镜 09 后那 2.6 秒必须连暴雨声一起彻底切黑归零，镜 10 红绿灯亮起时暴雨才毫无温度地重新涌回；随后伞骨掰正「咔哒」、合请帖「沙」、玻璃瓶轻碰「叮」，每一声都是刀锋。',
+        userMentioned: '声音占 50% 情绪 · 暖室翻纸、骤僵留白与 2.6s 彻底抽空',
+        lesson: 'v2 的声音弧线与光影同步呼吸：开场暖室纸页轻翻与稀疏毛毡钢琴，镜 03 暴雨骤砸，镜 08–09 截断配乐仅留吸气与急刹前奏，镜 11 翻伞「扑啦」后连雨声归零 2.6 秒；红绿灯继电器轻响、伞骨「咔哒」、玻璃瓶「叮」与合请帖「沙」步步收紧。',
       },
       {
         id: 'delivery',
@@ -500,63 +505,63 @@ function buildHudie() {
         name: '成品母版与放映',
         status: 'pending',
         statusLabel: '待启动 · AI母版交付',
-        userMentioned: '当前已可推入放映厅检验 78s Animatic 预演版',
-        lesson: '待第四阶段完成 16 镜 AI 流动镜头生成、第五阶段完成雨夜拟音与极稀疏钢琴/大提琴混音后，即可导出 16:9 完整电影母版，并作为《照常》微电影系列第 001 号正式成片交付放映。',
+        userMentioned: '当前已可推入放映厅检验 86s Animatic v2 连续剧情版',
+        lesson: '待第四阶段完成 18 镜 AI 流动镜头生成、第五阶段完成暖室/雨夜高颗粒度拟音与极稀疏钢琴大提琴终混后，即可导出 16:9 完整电影母版，作为《照常》微电影系列第 001 号正式交付放映。',
       },
     ],
     acts: [
-      { num: 1, title: '黑雨夜', chapter: '01 · 雨夜', time: '0:00–0:16', emotion: '雨夜暂别', palette: ['#090d12', '#17222d', '#4a555e', '#d9c27a'], colorDesc: '墨黑＋湿冷暗青灰与坏掉的路灯残黄，屋檐下浮出第一点鹅黄与素白' },
-      { num: 2, title: '唯一的亮', chapter: '02 · 唯一的光', time: '0:16–0:28', emotion: '独行微光', palette: ['#080c14', '#162030', '#e6cf7e', '#f7f5ee'], colorDesc: '压暗整条街道成浓重黑蓝，仅保留鹅黄裙摆、素白伞面与湿黑水洼里的柔和倒影' },
-      { num: 3, title: '飞进黑里', chapter: '03 · 蝴蝶', time: '0:28–0:42', emotion: '骤裂留白', palette: ['#06080c', '#202b36', '#d8e6f2', '#ffffff'], colorDesc: '刺目惨白远光灯与过曝水雾瞬间撕裂雨幕，随后急坠入漆黑夜空与 2.6 秒纯黑死寂' },
-      { num: 4, title: '照常', chapter: '04 · 照常', time: '0:42–0:55', emotion: '冷漠照常', palette: ['#0b1015', '#1b262d', '#b83b36', '#4a9e6d'], colorDesc: '抽干全部鹅黄暖色，只剩湿黑沥青、信号灯机械的冷红冷绿反光与失温素白湿伞' },
-      { num: 5, title: '还是温的', chapter: '05 · 温热', time: '0:55–1:18', emotion: '掌心余温', palette: ['#121820', '#5e2324', '#c59d5f', '#f4ebd9'], colorDesc: '冷暗静室灰蓝底色压入暗红烫金请帖，最后两镜由两瓶热牛奶透出克制真实的暖白微光' },
+      { num: 1, title: '下个月十六', chapter: '01 · 下个月十六', time: '0:00–0:17', emotion: '暖室与骤雨', palette: ['#c47d3b', '#8d362d', '#e8cf7a', '#16212c'], colorDesc: '暖琥珀家灯 + 暗红请帖 + 鹅黄棉麻裙，镜 03 骤转湿冷暗青雨夜' },
+      { num: 2, title: '屋檐下', chapter: '02 · 屋檐下', time: '0:17–0:34', emotion: '独行微光', palette: ['#0c121a', '#1a2735', '#e4b863', '#f5f1e4'], colorDesc: '湿黑旧骑楼 + 对面米黄暖店 + 漆黑斑马线上唯一鹅黄白伞' },
+      { num: 3, title: '飞进黑里', chapter: '03 · 蝴蝶', time: '0:34–0:51', emotion: '骤裂留白', palette: ['#06080c', '#202b36', '#d8e6f2', '#ffffff'], colorDesc: '惨白远光撕裂雨夜 + 骤僵反打 + 白伞化蝶 + 2.6s 纯黑' },
+      { num: 4, title: '照常', chapter: '04 · 照常', time: '0:51–1:08', emotion: '冷漠照常', palette: ['#0b1015', '#1b262d', '#b83b36', '#4a9e6d'], colorDesc: '机械冷绿信号灯 + 湿透收伞 + 街头温热牛奶' },
+      { num: 5, title: '还是温的', chapter: '05 · 温热', time: '1:08–1:26', emotion: '暗室余温', palette: ['#121820', '#5e2324', '#c59d5f', '#f4ebd9'], colorDesc: '熄灯冷蓝暗室 + 同构木桌合请帖 + 掌心最后体温' },
     ],
     anchors: [
-      { name: '漆黑坏路灯旧城雨街', role: '空间锚点', desc: '湿黑老街一排老旧钠灯，近处两盏漆黑熄灭，仅余远处昏暗残灯与路口冷硬跳变的红绿灯，建立「世界照常运转」的冷色调底盘。', img: './media/hudie/raw/01.jpg' },
-      { name: '鹅黄棉麻裙与素白长柄伞', role: '人物与光点锚点', desc: '「她」的唯一视觉代指——温润鹅黄及膝棉麻裙、乌黑长发背影与竹节原木柄素白直伞，从屋檐撑开、雨街独行到翻折如蝶、被平静收好。', img: './media/hudie/raw/05.jpg' },
-      { name: '暗红哑光烫金婚礼请帖「十六」', role: '时间与失去锚点', desc: '粗纹暗红特种纸请帖，暗金细楷烫印着「十六」日期，在冷暗木桌上被微湿的深炭灰袖口平静合上，无声交代原本将至的婚期。', img: './media/hudie/raw/13.jpg' },
-      { name: '掌心两瓶挂雾玻璃瓶热牛奶', role: '体温闭环锚点', desc: '复古圆身透明玻璃瓶、素白瓶盖、瓶壁凝着细密温润白雾与淡淡暖气，在湿冷漆黑中泛起暖白微光，与开篇「只有她是亮的」完成闭环。', img: './media/hudie/raw/16.jpg' },
+      { name: '暖灯小家木桌与男女主角', role: '首尾闭环与人物锚点', desc: '小公寓暖黄吊灯下的原木餐桌与临窗机位，锁死两人的侧脸形象、鹅黄棉麻裙与深炭灰风衣，先立住共数请帖「十六」的松弛暖意。', img: `./media/hudie/raw/01.jpg${qs}` },
+      { name: '雨夜老街十字路口与对面暖灯便利店', role: '地理因果空间锚点', desc: '湿黑骑楼旧屋檐、近处熄灭两盏的老路灯、双向湿黑柏油马路白色斑马线，正对面亮着一方米黄暖窗的小便利店，完整撑起过街买热奶与提袋返程的物理轴线。', img: `./media/hudie/raw/06.jpg${qs}` },
+      { name: '熄灯暗室首尾同构与「十六」请帖', role: '时空反刺锚点', desc: '与镜 01 分毫不差的同一张原木餐桌与窗框，暖灯彻底熄灭沉入灰蓝冷暗，收好的湿白伞靠在桌沿渗水，两瓶热牛奶静静立在暗红烫金请帖「十六」旁。', img: `./media/hudie/raw/16.jpg${qs}` },
+      { name: '掌心两瓶挂雾玻璃瓶热牛奶', role: '体温闭环锚点', desc: '复古圆身透明玻璃瓶、素白瓶盖、瓶壁凝着细密白雾与极淡暖气，贯穿镜 07 提袋返程、镜 15 街头当场递来与镜 18 深暗掌心捧温，完成全片最后一点暖意闭环。', img: `./media/hudie/raw/18.jpg${qs}` },
     ],
     soundCues: [
-      { act: '第一幕 · 黑雨夜', foley: '倾盆雨声砸落路面与铁皮屋檐、白伞撑开清脆一声「啪」、鞋底踩水轻响', music: '镜 01–02 无音乐；镜 03 极低沉单个大提琴音轻贴在雨声下', note: '先建立黑雨夜的湿冷压迫感，再由伞开与低音引入微温' },
-      { act: '第二幕 · 唯一的亮', foley: '雨打水洼沙沙声、雨丝击打绷紧伞面蓬蓬声、远处极低频轮胎压水暗鸣', music: '大提琴低音延续，钢琴稀疏落下两颗清澈单音，画面安静屏息', note: '越走到马路中间越安静，用克制放大即将袭来的骤变' },
-      { act: '第三幕 · 飞进黑里', foley: '引擎高速逼近轰鸣、漫长刺耳湿路急刹声、伞布翻折「扑啦」一响', music: '镜 07 音乐瞬间截断；★ 镜 09 后连雨声一并抽空，留 2.6 秒绝对黑屏静音', note: '全片最沉一刀：用彻底归零接住「不肯再落回来了」' },
-      { act: '第四幕 · 照常', foley: '2.6 秒死寂后暴雨毫无温度地重新涌回、红绿灯继电器轻响、匀速踩水、伞骨咔哒掰正与扣上搭扣', music: '镜 10–11 零配乐仅留冰冷雨声；镜 12 末尾极轻大提琴低音垫底', note: '不煽情不轰炸，让「世界照常」的冷与「收伞」的轻形成刀锋对置' },
-      { act: '第五幕 · 还是温的', foley: '窗外隔窗闷沉雨声、硬质请帖轻合「沙」一声、湿雨衣微擦、玻璃瓶轻碰清脆一响「叮」', music: '镜 13 稀疏钢琴单音，合请帖时停顿；镜 16 尾声极轻带余温的单音悠长散去', note: '玻璃瓶轻碰一响点出余温，雨声渐远，余韵留给观众' },
+      { act: '第一幕 · 下个月十六', foley: '温暖室内底噪、暗红请帖轻翻「沙沙」声、玄关门锁与布料轻擦；镜 03 倾盆暴雨瞬间砸打骑楼铁皮', music: '镜 01–02 温润稀疏的毛毡钢琴单音；镜 03 骤雨落下钢琴悄然隐退', note: '先用暖室翻纸与柔光钢琴立住亲密烟火气，再一刀落入冷雨' },
+      { act: '第二幕 · 屋檐下', foley: '檐口滴水清响、白伞「啪」地撑开、雨打伞面蓬蓬声、镜 07 提袋与玻璃瓶轻碰微响、远处低频轮胎压水暗鸣', music: '镜 04 大提琴极低沉单音托底；镜 05–06 稀疏清澈钢琴高音落下，屏息收静', note: '明确过街与提奶返程节奏，越近马路中央越安静' },
+      { act: '第三幕 · 飞进黑里', foley: '引擎高速嘶鸣、镜 09 极陡吸气声、漫长刺耳湿路抱死急刹、镜 11 伞布外翻「扑啦」一响', music: '镜 08 音乐瞬间截断；镜 09 2.4s 无字幕纯反应留白；★ 镜 11 后连雨声彻底归零 2.6 秒纯黑静音', note: '正反打骤僵 + 2.6 秒彻底归零，接住「不肯再落回来了」' },
+      { act: '第四幕 · 照常', foley: '2.6 秒死寂后冰冷暴雨毫无温度涌回、红绿灯继电器轻响、匀速踩水、伞骨一根根掰正「咔哒」与扣好搭扣、镜 15 街头两瓶玻璃瓶轻碰「叮」', music: '镜 12–13 零配乐仅留机械冷雨；镜 14 末尾极低沉大提琴单音缓缓垫底', note: '世界照常运转的冷与街头当场接过热奶的轻响形成刀锋对置' },
+      { act: '第五幕 · 还是温的', foley: '暗室隔窗闷沉雨声、湿白伞滴落木地板一声「嗒」、镜 17 硬质请帖轻合「沙」一声、尾声雨声渐远', music: '镜 16 极稀疏毛毡钢琴单音呼应开场；镜 17 合帖停顿；镜 18 最后一个带余温的单音悠长散去', note: '声音与画面共同回到镜 01 的暗面，余温留给观众掌心' },
     ],
     deliverables: [
       {
-        name: '动态预演版 · Animatic v1.0',
+        name: '动态预演版 · Animatic v2.0（连续剧情闭环版）',
         tag: 'Phase 3 已完成',
         status: 'live',
-        spec: '1920 × 1080 · 16:9 · 30fps · 01:18 · H.264',
-        desc: '由 16 张 35mm 雨夜高反差分镜原画、缓慢推拉运镜、极细宋体 189 字原著字幕与 2.6s 蝴蝶飞逝纯黑留白剪辑而成，可直接推入前台放映厅检验节奏。',
+        spec: '1920 × 1080 · 16:9 · 30fps · 01:26 · H.264',
+        desc: '由 18 张 35mm 连戏分镜原画、首尾同构暖暗空间、镜 09 2.4s 无字幕骤僵反应镜与镜 11 后 2.6s 蝴蝶飞逝纯黑留白剪辑而成，可直接推入前台放映厅检验连续叙事节奏。',
         action: 'screening',
       },
       {
         name: 'AI 流动电影版 · Phase 4–6',
         tag: '待开机 · 规划中',
         status: 'planned',
-        spec: '1920 × 1080 · 16:9 · 24fps · ~01:20 · 雨夜拟音＋克制配乐',
-        desc: '待第四阶段在 Seedance / 可灵完成 16 镜首尾帧流动生成，并铺设第五阶段暴雨、急刹、伞骨咔哒与玻璃瓶轻碰拟音混音后，交付正式电影母版。',
+        spec: '1920 × 1080 · 16:9 · 24fps · ~01:30 · 雨夜拟音＋克制配乐',
+        desc: '待第四阶段在 Seedance / 可灵完成 18 镜（含 4 组首尾帧）流动生成，并铺设第五阶段暖室翻纸、暴雨、急刹、伞骨咔哒与玻璃瓶轻碰拟音混音后，交付正式电影母版。',
         action: 'prod',
       },
     ],
-    previsNotes: '① 16 镜 35mm 雨夜高反差分镜做克制推拉微移，全片 78.0 秒；② 《照常》第 001 篇 189 字原文一字不差以极细宋体落入字幕；③ 镜 09 白伞上翻后硬切 2.6 秒彻底纯黑留白，验证情绪下坠与「红绿灯照常在变」的冷热对置。',
+    previsNotes: '① 5 幕 18 镜 35mm 连续剧情分镜全长 86.0 秒（01:26），先立暖灯小家与烟火气再落冷雨高反差；② 镜 04→07→15→16 打通热牛奶完整物理因果，镜 01↔16 严格同构完成首尾空间闭环；③ 镜 09 留出 2.4 秒无字幕骤僵反打，镜 11 白伞上翻后硬切 2.6 秒彻底纯黑静音，验证全片情绪爆破与「红绿灯照常在变」的冷热对置。',
     featuredShots: [
-      { name: '王炸首尾帧 ①：雨街倒影 → 漆黑长街唯一亮色', pair: '首帧 镜 04 → 尾帧 镜 05', tip: '低机位水洼倒影缓抬拉远，确立「整条街，只有她是亮的」核心骨架', num: '05' },
-      { name: '核心留白 ②：白伞上翻鹅黄如蝶 → 2.6s 纯黑', pair: '单图升格 镜 09', tip: '低仰角升格慢动作，伞翻蝶扬瞬间直接后期硬切纯黑静音', num: '09' },
-      { name: '王炸首尾帧 ③：暗室红请帖「十六」→ 轻手合上', pair: '首帧 镜 13 → 尾帧 镜 14', tip: '固定俯拍微湿双手极其平静地合平请帖，无声落刀「现在不数了」', num: '14' },
-      { name: '王炸首尾帧 ④：暗处递来 → 掌心温热牛奶雾气', pair: '首帧 镜 15 → 尾帧 镜 16', tip: '从陌生人递出到湿冷掌心捧起挂雾热牛奶，完成首尾光源闭环', num: '16' },
+      { name: '首尾同空间暖暗巨变：暖灯数帖 → 熄灯归家', pair: '首帧 镜 01 → 尾帧 镜 16', tip: '同一张原木餐桌与「十六」请帖的暖暗镜像对照，全片最强情绪闭环', num: '01' },
+      { name: '撑伞入夜・唯一的光：回眸浅笑 → 漆黑斑马线', pair: '首帧 镜 05 → 尾帧 镜 06', tip: '檐口逆光温柔回眸平稳后拉成漆黑长街全景，立住「整条街，只有她是亮的」', num: '06' },
+      { name: '归家合请帖・现在不数了：暗室置奶 → 轻手合帖', pair: '首帧 镜 16 → 尾帧 镜 17', tip: '暗冷静室俯拍微红湿手平稳合拢暗红请帖，无声落刀盖住「十六」', num: '17' },
+      { name: '掌心温热・还是温的：街头递奶 → 暗夜捧温', pair: '首帧 镜 15 → 尾帧 镜 18', tip: '从雨夜街头当场递来两瓶挂雾热牛奶过渡到暗室掌心捧住最后一点体温', num: '18' },
     ],
     postChecklist: [
-      ['rough', '粗剪（Rough Cut）— 搭完 5 幕 16 镜顺序与 78.0s 节奏框架'],
-      ['animatic', '动态预演验收（Animatic Lock）— 验证 2.6s 蝴蝶飞逝纯黑留白与全篇呼吸'],
-      ['sub', '极细宋体原著字幕与 SRT 母版定稿 — 189 字原著一字不差落位'],
-      ['lock', '精剪锁画（Picture Lock）— 16 段 AI 流动镜头全部替换进时间线'],
-      ['color', '统一调色（Color Grading）— 校准 5 幕冷雨暗青与两处暖光的极高反差'],
-      ['foley', '雨夜拟音铺设（Foley）— 暴雨、撑伞、急刹、2.6s 绝对静音、伞骨咔哒、玻璃瓶轻碰'],
-      ['mix', '克制配乐与终混（Score & Final Mix）— 极稀疏大提琴与钢琴单音收尾'],
+      ['rough', '粗剪（Rough Cut）— 搭完 5 幕 18 镜连续剧情顺序与 86.0s 节奏框架'],
+      ['animatic', '动态预演验收（Animatic v2 Lock）— 验证镜 09 2.4s 骤僵反打与 2.6s 蝴蝶飞逝纯黑留白'],
+      ['sub', '极细宋体原著字幕与 SRT 母版定稿 — 189 字原著自然嵌入 18 镜连续时空'],
+      ['lock', '精剪锁画（Picture Lock）— 18 段 AI 流动镜头（含 4 组首尾帧）全部替换进时间线'],
+      ['color', '统一调色（Color Grading）— 校准暖琥珀家灯、对面暖店、惨白远光与暗室冷蓝五段色彩弧线'],
+      ['foley', '暖室与雨夜拟音铺设（Foley）— 翻请帖、暴雨、撑伞、急刹、2.6s 绝对静音、伞骨咔哒、玻璃瓶轻碰'],
+      ['mix', '克制配乐与终混（Score & Final Mix）— 稀疏毛毡钢琴与低沉大提琴首尾呼应收尾'],
     ],
     postDefaultChecks: { rough: true, animatic: true, sub: true, lock: false, color: false, foley: false, mix: false },
     shots,
