@@ -572,7 +572,10 @@ function buildHudie() {
 }
 
 const yizhizhinian = buildYizhizhinian();
-const hudie = buildHudie();
+// V2 的脚本与片源保留在原处。HUDIE_VERSION=v2 可整体切回上版。
+const hudie = process.env.HUDIE_VERSION === 'v2' ? buildHudie() : require('./hudie-v3')(
+  readIfExists(path.join(root, 'storyboard/hudie/v3/蝴蝶-有声分镜预演.md'))
+);
 
 const filmData = {
   studio: {

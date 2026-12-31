@@ -1060,50 +1060,527 @@ export const filmData = {
     {
       "project": {
         "id": "hudie",
-        "code": "PROJECT #02",
-        "stageBadge": "Phase 3",
+        "revision": "v3",
         "title": "蝴蝶",
+        "code": "PROJECT #02",
+        "stageBadge": "Phase 3 · 已完成",
         "sourceStoryNum": "001",
         "altTitles": [
           "整条街，只有她是亮的",
           "还是温的"
         ],
-        "logline": "暖灯木桌前一起数着下个月十六的婚礼请帖，出门遇大雨共躲骑楼屋檐；她撑着白伞穿过漆黑斑马线去对面亮灯小店买两瓶热牛奶，在提着牛奶走回马路中央的那一刻被车灯吞没，伞翻进黑夜如蝴蝶不再落下；红绿灯照常变绿，他收好白伞、在街头接过温热的牛奶回到熄灯的同一个家，轻轻合上那叠请帖。",
-        "flower": "鹅黄棉麻裙 + 素白长柄伞 + 暗红请帖「十六」 + 两瓶温热玻璃瓶牛奶",
-        "perspective": "连续剧情叙事 · 自然侧脸与逆光神态互动（先立住暖灯小家与烟火气，再落冷雨夜形成极致冷暖反差，全程零哭嚎零血腥）",
-        "durationAnimatic": "01:26",
-        "durationTarget": "01:30",
-        "aspect": "16:9",
-        "endingCard": "天塌下来的那天，红绿灯照常在变。",
-        "videoUrl": "./media/hudie/animatic-web.mp4?v=20261231v2",
+        "logline": "她让他在檐下等。雨里，有人替她把两瓶热牛奶送到了。",
+        "flower": "一把白伞、一叠请帖、两瓶热牛奶",
+        "perspective": "守在屋檐下，视线跟她走到街心。只离开一次，去看店员手里的两瓶奶。",
+        "durationAnimatic": "01:00",
+        "durationTarget": "01:00",
+        "aspect": "2.39:1",
+        "endingCard": "整条街，只有她是亮的。",
+        "variantLabel": "字幕",
+        "screeningLabel": "有声分镜预演",
+        "videoUrl": "./media/hudie/v3/sub.mp4?v=20261231v3",
+        "posterUrl": "./media/hudie/v3/poster.jpg?v=20261231v3",
+        "srtUrl": "./media/hudie/v3/subtitles.srt?v=20261231v3",
         "videoVariants": [
           {
-            "id": "animatic",
-            "label": "动态预演 · Animatic v2",
-            "url": "./media/hudie/animatic-web.mp4?v=20261231v2"
+            "id": "sub",
+            "label": "中文字幕",
+            "url": "./media/hudie/v3/sub.mp4?v=20261231v3"
+          },
+          {
+            "id": "clean",
+            "label": "无字幕",
+            "url": "./media/hudie/v3/clean.mp4?v=20261231v3"
           }
         ],
-        "posterUrl": "./media/hudie/poster.jpg?v=20261231v2",
-        "srtUrl": "./media/hudie/subtitles.srt?v=20261231v2",
         "rules": [
           {
-            "title": "首尾同一个家空间闭环",
-            "desc": "镜 01 暖灯木桌与镜 16 熄灯暗室严格同构——同一张木餐桌、同一扇窗与同一叠暗红烫金请帖「十六」，暖琥珀光抽干成灰蓝雨光，空间本身替人物说出全部失去。"
+            "title": "手",
+            "desc": "第一次她捂着他，最后他把一瓶奶递向身边。"
           },
           {
-            "title": "物理因果与时空严丝合缝",
-            "desc": "镜 04 檐下指向对面暖灯便利店 → 镜 07 买好两瓶热奶提袋返程走到马路中央 → 镜 15 仍在雨夜街头当场递来温热牛奶 → 镜 16 归家将湿白伞与热奶置请帖旁，杜绝一切跳戏与凭空出现。"
+            "title": "街",
+            "desc": "店在对面。她还在去的路上，两瓶奶留在店员手里。"
           },
           {
-            "title": "先暖后冷的情感势能与正反打",
-            "desc": "允许自然侧脸笑意、玄关理发微光与檐下回眸互动，再以镜 08 远光压迫反打镜 09 2.4s 无字幕骤僵反应，彻底告别静态背影 PPT，让观众先替他们欢喜一秒再被一刀割中。"
+            "title": "光",
+            "desc": "车灯扫过他的眼睛，切到白伞。撞击留在画外。"
           },
           {
-            "title": "严守《照常》克制红线",
-            "desc": "零撞击血腥、零眼泪哭嚎，镜 11 白伞上翻如蝶后硬切 2.6 秒彻底纯黑静音，全部情绪压进淋雨掰正伞骨的动作、冷绿信号灯与暗夜掌心两瓶牛奶的余温里。"
+            "title": "声音",
+            "desc": "让雨声、刹车和搭扣安排节奏，全片无配乐。"
           }
         ]
       },
+      "acts": [
+        {
+          "num": 1,
+          "title": "等我",
+          "time": "00:00 – 00:16",
+          "chapter": "檐下",
+          "emotion": "亲近",
+          "colorDesc": "深青的雨里留住皮肤和裙摆的暖色。",
+          "palette": [
+            "#152529",
+            "#314846",
+            "#997953",
+            "#ead09c"
+          ]
+        },
+        {
+          "num": 2,
+          "title": "蝴蝶",
+          "time": "00:16 – 00:30",
+          "chapter": "马路中间",
+          "emotion": "骤变",
+          "colorDesc": "从店里的水光切回伞下，车灯越过她。",
+          "palette": [
+            "#36241b",
+            "#af8554",
+            "#263538",
+            "#f2f1e1"
+          ]
+        },
+        {
+          "num": 3,
+          "title": "照常",
+          "time": "00:30 – 00:46",
+          "chapter": "水洼",
+          "emotion": "迟滞",
+          "colorDesc": "同一片积水，从红色变成绿色。",
+          "palette": [
+            "#151b20",
+            "#803533",
+            "#406657",
+            "#86948d"
+          ]
+        },
+        {
+          "num": 4,
+          "title": "还是温的",
+          "time": "00:46 – 01:00",
+          "chapter": "掌心",
+          "emotion": "余温",
+          "colorDesc": "暖灯只亮五秒，随后回到路边。",
+          "palette": [
+            "#5d2820",
+            "#bd915b",
+            "#4a5658",
+            "#141819"
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "num": "01",
+          "act": 1,
+          "title": "檐下",
+          "start": 0,
+          "dur": 4,
+          "camera": "贴身近景",
+          "visual": "她用两只手捂住他的手。水顺着两人的袖口往下滴。",
+          "audioScript": "檐口的水落在铁皮上，袖口擦响。",
+          "motion": "贴身近景",
+          "chapter": "等我",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "Her two hands cup his cold fingers under the awning. He gently turns his wrist into her palms. Close shot. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/01.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/01.jpg?v=20261231v3"
+        },
+        {
+          "num": "02",
+          "act": 1,
+          "title": "等我",
+          "start": 4,
+          "dur": 4,
+          "camera": "平视近景",
+          "visual": "她还握着他的手，抬眼看他。",
+          "audioScript": "雨隔在屋檐外，衣料轻响。",
+          "motion": "平视近景",
+          "chapter": "等我",
+          "subtitle": "去对面买两瓶热牛奶，你在这儿等我。",
+          "mode": "单帧参考",
+          "prompt": "She lifts her eyes to meet his gaze before letting go of his hand. Keep her expression restrained. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/02.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/02.jpg?v=20261231v3"
+        },
+        {
+          "num": "03",
+          "act": 1,
+          "title": "开伞",
+          "start": 8,
+          "dur": 4,
+          "camera": "反打",
+          "visual": "伞面撑满，出檐前她又回了一下头。",
+          "audioScript": "撑杆扣紧，雨落上伞面。",
+          "motion": "反打",
+          "chapter": "等我",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "She opens the ivory umbrella and glances back once at her fiancé beneath the awning. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/03.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/03.jpg?v=20261231v3"
+        },
+        {
+          "num": "04",
+          "act": 1,
+          "title": "路缘",
+          "start": 12,
+          "dur": 4,
+          "camera": "固定全景",
+          "visual": "鹅黄裙摆下了路缘，白伞朝街对面走去。",
+          "audioScript": "鞋底踏过一层浅水。",
+          "motion": "固定全景",
+          "chapter": "等我",
+          "subtitle": "整条街，只有她是亮的。",
+          "mode": "单帧参考",
+          "prompt": "The woman steps down from the kerb into the crosswalk, walking away from the awning towards the shop. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/04.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/04.jpg?v=20261231v3"
+        },
+        {
+          "num": "05",
+          "act": 2,
+          "title": "热水槽",
+          "start": 16,
+          "dur": 3,
+          "camera": "店内插镜",
+          "visual": "店员从热水槽里拎起两瓶牛奶。瓶底滴着水。",
+          "audioScript": "水声近了，玻璃轻轻一碰。",
+          "motion": "店内插镜",
+          "chapter": "蝴蝶",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "A shopkeeper lifts two capped glass milk bottles out of a shallow warm water bath. Water streams off the glass. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/05.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/05.jpg?v=20261231v3"
+        },
+        {
+          "num": "06",
+          "act": 2,
+          "title": "隔着街",
+          "start": 19,
+          "dur": 4,
+          "camera": "侧面中景",
+          "visual": "她走到马路中间，还在看店里的光。",
+          "audioScript": "伞布上的雨点渐密，轮胎声从远处靠近。",
+          "motion": "侧面中景",
+          "chapter": "蝴蝶",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "The woman under the umbrella is still looking towards the shop as she reaches the middle of the road. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/06.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/06.jpg?v=20261231v3"
+        },
+        {
+          "num": "07",
+          "act": 2,
+          "title": "车灯",
+          "start": 23,
+          "dur": 3,
+          "camera": "近景反打",
+          "visual": "一束白光从他眼前扫过。他往檐外探了半步。",
+          "audioScript": "车轮压过湿路，刹车声骤起。",
+          "motion": "近景反打",
+          "chapter": "蝴蝶",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "Headlights sweep across the man’s face. He leans out from under the awning, caught in the light. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/07.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/07.jpg?v=20261231v3"
+        },
+        {
+          "num": "08",
+          "act": 2,
+          "title": "蝴蝶",
+          "start": 26,
+          "dur": 4,
+          "camera": "仰角",
+          "visual": "白伞翻起，伞骨撑出两片薄薄的翅膀。",
+          "audioScript": "伞布翻折，街上的声音退下去。",
+          "motion": "仰角",
+          "chapter": "蝴蝶",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "An unattended ivory umbrella flips inside out in the air above a wet road. Keep the collision outside frame. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/08.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/08.jpg?v=20261231v3"
+        },
+        {
+          "num": "09",
+          "act": 3,
+          "title": "红",
+          "start": 30,
+          "dur": 5,
+          "camera": "贴地静镜",
+          "visual": "红色灯影落在积水里，一圈一圈碎开。",
+          "audioScript": "雨点重新落进水洼。",
+          "motion": "贴地静镜",
+          "chapter": "照常",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "Raindrops break the red signal reflected in a roadside puddle. Locked low angle. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/09.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/09.jpg?v=20261231v3"
+        },
+        {
+          "num": "10",
+          "act": 3,
+          "title": "绿",
+          "start": 35,
+          "dur": 4,
+          "camera": "同机位",
+          "visual": "信号灯变绿。他的一只脚踩进水里。",
+          "audioScript": "一脚踏水，余波往外散。",
+          "motion": "同机位",
+          "chapter": "照常",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "The same reflected signal turns green. A man’s shoe steps carefully into the puddle. Keep camera locked. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/10.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/10.jpg?v=20261231v3"
+        },
+        {
+          "num": "11",
+          "act": 3,
+          "title": "捡起",
+          "start": 39,
+          "dur": 4,
+          "camera": "低机位",
+          "visual": "他俯身伸出手，从路上捡起那把白伞。",
+          "audioScript": "湿伞骨擦过地面，水从布边淌下来。",
+          "motion": "低机位",
+          "chapter": "照常",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "He bends and picks up the fallen ivory umbrella by its handle. Water spills from its edge. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/11.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/11.jpg?v=20261231v3"
+        },
+        {
+          "num": "12",
+          "act": 3,
+          "title": "搭扣",
+          "start": 43,
+          "dur": 3,
+          "camera": "手部特写",
+          "visual": "他理顺湿伞布，拇指压住搭扣。",
+          "audioScript": "伞带咔哒一声。",
+          "motion": "手部特写",
+          "chapter": "照常",
+          "subtitle": "",
+          "mode": "单帧参考",
+          "prompt": "His thumb guides the small fastening strap around the collapsed wet umbrella and presses it shut. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/12.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/12.jpg?v=20261231v3"
+        },
+        {
+          "num": "13",
+          "act": 4,
+          "title": "十六",
+          "start": 46,
+          "dur": 5,
+          "camera": "暖光插叙",
+          "visual": "那天他正数着请帖。她的手从旁边覆上来。",
+          "audioScript": "一页硬纸翻过，屋外的雨远了。",
+          "motion": "暖光插叙",
+          "chapter": "还是温的",
+          "subtitle": "请帖上周刚印好，日期是下个月十六。 我原本每天都数一遍。",
+          "mode": "单帧参考",
+          "prompt": "Brief memory in warm interior light. He counts red wedding invitations. Her hand softly covers his, interrupting the count. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/13.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/13.jpg?v=20261231v3"
+        },
+        {
+          "num": "14",
+          "act": 4,
+          "title": "两瓶",
+          "start": 51,
+          "dur": 4,
+          "camera": "匹配剪辑",
+          "visual": "同一只手空出来。店员把两瓶牛奶递给他。",
+          "audioScript": "雨声回到身边，两只玻璃瓶碰响。",
+          "motion": "匹配剪辑",
+          "chapter": "还是温的",
+          "subtitle": "现在不数了。",
+          "mode": "单帧参考",
+          "prompt": "Match cut to his hand in the rain. The shopkeeper passes him two warm capped glass milk bottles. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/14.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/14.jpg?v=20261231v3"
+        },
+        {
+          "num": "15",
+          "act": 4,
+          "title": "身边",
+          "start": 55,
+          "dur": 4,
+          "camera": "停住",
+          "visual": "他一手一瓶，往身边递出一点。",
+          "audioScript": "手指擦过瓶壁，雨声留着。",
+          "motion": "停住",
+          "chapter": "还是温的",
+          "subtitle": "还是温的。",
+          "mode": "单帧参考",
+          "prompt": "With a glass bottle in each hand he instinctively offers one to the empty space beside him, then stops. No one takes it. Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.",
+          "rawImg": "./media/hudie/v3/raw/15.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/15.jpg?v=20261231v3"
+        },
+        {
+          "num": "16",
+          "act": 4,
+          "title": "切黑",
+          "start": 59,
+          "dur": 1,
+          "camera": "硬切",
+          "visual": "全黑一秒。",
+          "audioScript": "收声。",
+          "motion": "硬切",
+          "chapter": "还是温的",
+          "subtitle": "",
+          "mode": "剪辑生成",
+          "prompt": "Black for exactly 24 frames. Create at edit, no generation required.",
+          "rawImg": "./media/hudie/v3/raw/16.jpg?v=20261231v3",
+          "subImg": "./media/hudie/v3/sub/16.jpg?v=20261231v3"
+        }
+      ],
+      "srtEntries": [
+        {
+          "index": 1,
+          "start": "00:00:04,250",
+          "end": "00:00:07,875",
+          "text": "去对面买两瓶热牛奶，你在这儿等我。"
+        },
+        {
+          "index": 2,
+          "start": "00:00:12,750",
+          "end": "00:00:15,625",
+          "text": "整条街，只有她是亮的。"
+        },
+        {
+          "index": 3,
+          "start": "00:00:46,000",
+          "end": "00:00:49,250",
+          "text": "请帖上周刚印好，日期是下个月十六。"
+        },
+        {
+          "index": 4,
+          "start": "00:00:49,500",
+          "end": "00:00:51,875",
+          "text": "我原本每天都数一遍。"
+        },
+        {
+          "index": 5,
+          "start": "00:00:52,625",
+          "end": "00:00:54,500",
+          "text": "现在不数了。"
+        },
+        {
+          "index": 6,
+          "start": "00:00:56,750",
+          "end": "00:00:58,750",
+          "text": "还是温的。"
+        }
+      ],
+      "scriptRaw": "# 蝴蝶\n\n《照常》001　｜　有声分镜预演　｜　60 秒　｜　2.39∶1　｜　24 帧／秒\n\n她捂住他的手。隔了五十几秒，同一双手里，多出一瓶牛奶。\n\n## 第一幕　等我　00:00 — 00:16\n\n01　00:00 — 00:04　檐下　双人近景\n雨水顺着檐口往下挂。他在左，她在右。她把他的手合在两掌里，低下头。\n两个人的额头快碰上了。白伞倚在右边的墙上。近处听见袖口相擦。\n\n02　00:04 — 00:08　等我　过肩特写\n他的下颌遮着画面左边。她先抬眼，手还没松。檐外的雨听着远。\n字幕「去对面买两瓶热牛奶，你在这儿等我。」\n\n03　00:08 — 00:12　开伞　近景\n撑杆一响，伞面接住一檐水。她右手握着直木柄，身子已朝街对面去，又回头看了他一眼。\n留他的肩在左边。\n\n04　00:12 — 00:16　路缘　固定全景\n越过他的肩。卷帘门一扇接一扇，只有右边的小店开着。白伞往那扇玻璃门去。\n她的鞋跟刚离开地面。浅水响了一下。\n字幕「整条街，只有她是亮的。」\n\n## 第二幕　蝴蝶　00:16 — 00:30\n\n05　00:16 — 00:19　热水槽　店内近景\n隔着淌水的玻璃，白伞还在街上。穿白围裙的女人从热水里拎起两瓶牛奶。\n瓶底两道水往下淌。玻璃轻碰，记住这一声。\n\n06　00:19 — 00:23　隔着街　侧脸近景\n她走到街心，脸朝右，望着店里。左后方一点白光，照出了她耳后的湿发。\n雨还敲在伞上。轮胎压水的声音近了。\n\n07　00:23 — 00:26　车灯　反打近景\n檐下。他探出半步，一条白光扫到眼睛。嘴微微张开。\n车始终在画外。刹车声越过他。\n\n08　00:26 — 00:30　蝴蝶　仰角\n一把白伞。木柄朝下，伞面翻折，边沿托起一层水珠。\n背光只留下几道斜雨。伞布一响，街声退远。\n\n## 第三幕　照常　00:30 — 00:46\n\n09　00:30 — 00:35　红　贴地静镜\n五秒钟留给一小片积水。红灯倒映在里头，雨点把它打碎，又慢慢连起来。\n\n10　00:35 — 00:39　绿　同机位\n灯影转绿。他的黑皮鞋从左边踩进来。水溅起，落回原处。\n\n11　00:39 — 00:43　捡起　低机位特写\n深色袖口已经湿透。手指伸到积水里，握住木柄。伞布在右边拖过路面。\n\n12　00:43 — 00:46　搭扣　手部特写\n左手拢紧白伞，右手牵住带子。拇指对准那颗小小的搭扣。\n咔哒。切在手指按下去的地方。\n\n## 第四幕　还是温的　00:46 — 01:00\n\n13　00:46 — 00:51　十六　记忆\n窗边的木桌。一叠暗红请帖摊开，他的食指点在烫金的囍字旁。\n一截鹅黄袖口伸来。她的手覆上去。雨隔在窗外，只听见硬纸轻擦。\n字幕「请帖上周刚印好，日期是下个月十六。」\n字幕「我原本每天都数一遍。」后半句越过切点。\n\n14　00:51 — 00:55　两瓶　双人近景\n回到雨里。他在左，收好的白伞夹在臂弯。右边伸来的手，袖口是深蓝的。\n穿白围裙的女人把两瓶奶塞给他。玻璃又碰了一声。\n字幕「现在不数了。」\n\n15　00:55 — 00:59　身边　主观近景\n低头。一手一瓶。右手照旧往旁边递出去一点。\n空着的地方只看见雨。停在这里。\n字幕「还是温的。」\n\n16　00:59 — 01:00　切黑\n二十四帧。收声。\n",
+      "cues": [
+        {
+          "num": "01",
+          "title": "檐下",
+          "sub": "她用两只手捂住他的手。水顺着两人的袖口往下滴。",
+          "tc": 0
+        },
+        {
+          "num": "02",
+          "title": "等我",
+          "sub": "去对面买两瓶热牛奶，你在这儿等我。",
+          "tc": 4
+        },
+        {
+          "num": "03",
+          "title": "开伞",
+          "sub": "伞面撑满，出檐前她又回了一下头。",
+          "tc": 8
+        },
+        {
+          "num": "04",
+          "title": "路缘",
+          "sub": "整条街，只有她是亮的。",
+          "tc": 12
+        },
+        {
+          "num": "05",
+          "title": "热水槽",
+          "sub": "店员从热水槽里拎起两瓶牛奶。瓶底滴着水。",
+          "tc": 16
+        },
+        {
+          "num": "06",
+          "title": "隔着街",
+          "sub": "她走到马路中间，还在看店里的光。",
+          "tc": 19
+        },
+        {
+          "num": "07",
+          "title": "车灯",
+          "sub": "一束白光从他眼前扫过。他往檐外探了半步。",
+          "tc": 23
+        },
+        {
+          "num": "08",
+          "title": "蝴蝶",
+          "sub": "白伞翻起，伞骨撑出两片薄薄的翅膀。",
+          "tc": 26
+        },
+        {
+          "num": "09",
+          "title": "红",
+          "sub": "红色灯影落在积水里，一圈一圈碎开。",
+          "tc": 30
+        },
+        {
+          "num": "10",
+          "title": "绿",
+          "sub": "信号灯变绿。他的一只脚踩进水里。",
+          "tc": 35
+        },
+        {
+          "num": "11",
+          "title": "捡起",
+          "sub": "他俯身伸出手，从路上捡起那把白伞。",
+          "tc": 39
+        },
+        {
+          "num": "12",
+          "title": "搭扣",
+          "sub": "他理顺湿伞布，拇指压住搭扣。",
+          "tc": 43
+        },
+        {
+          "num": "13",
+          "title": "十六",
+          "sub": "请帖上周刚印好，日期是下个月十六。 我原本每天都数一遍。",
+          "tc": 46
+        },
+        {
+          "num": "14",
+          "title": "两瓶",
+          "sub": "现在不数了。",
+          "tc": 51
+        },
+        {
+          "num": "15",
+          "title": "身边",
+          "sub": "还是温的。",
+          "tc": 55
+        },
+        {
+          "num": "16",
+          "title": "切黑",
+          "sub": "全黑一秒。",
+          "tc": 59
+        }
+      ],
       "pipeline": [
         {
           "id": "dev",
@@ -1111,854 +1588,162 @@ export const filmData = {
           "en": "DEVELOPMENT",
           "name": "文学开发",
           "status": "done",
-          "statusLabel": "已完成 · 5幕18镜连续剧本",
-          "userMentioned": "改编自《照常》第 001 篇《蝴蝶》（v2 首尾闭环连续剧情版）",
-          "lesson": "v2 剧本彻底告别逐句配图 PPT：先用暖灯木桌共数请帖「十六」与玄关理发建立烟火气，再把对面便利店买热奶、提袋返程、街头塞奶与归家暗室闭环焊成一条无断层的电影时空因果链，原著 189 字自然落入字幕。"
+          "statusLabel": "四幕",
+          "userMentioned": "改编自《照常》001",
+          "lesson": "请帖留到收好伞以后。她的手刚覆上来，镜头就回到街边。"
         },
         {
           "id": "preprod",
           "step": "02",
           "en": "PRE-PRODUCTION",
-          "name": "美术定调与分镜",
+          "name": "美术与分镜",
           "status": "done",
-          "statusLabel": "已完成 · 18镜连戏原画",
-          "userMentioned": "暖灯烟火 → 冷雨高反差 → 暗室余温 + 4 组连戏视觉锚点",
-          "lesson": "v2 全套 18 镜原画严格锁定同一对男女主角、同一张原木餐桌（镜 01 暖灯 ↔ 镜 16 熄灯严格同构）、同一条带对面暖灯便利店的老街路口，以及两瓶挂雾玻璃瓶热牛奶，先立住自然侧脸互动的温度，再让冷雨夜一刀切下。"
+          "statusLabel": "16 镜",
+          "userMentioned": "雨夜街口",
+          "lesson": "三次手部动作连在一起。檐下暖手、数请帖、递牛奶。"
         },
         {
           "id": "previs",
           "step": "03",
-          "en": "PREVIS / ANIMATIC",
-          "name": "动态预演",
+          "en": "ANIMATIC",
+          "name": "有声分镜预演",
           "status": "done",
-          "statusLabel": "已完成 · 86s动态预演 v2",
-          "userMentioned": "当前验收节点 · 校验正反打骤僵与 2.6s 纯黑留白呼吸",
-          "lesson": "这版 86 秒（01:26）v2 动态预演重点检验四处生死节拍：① 镜 01–03 暖室到骤雨的冷暖落差；② 镜 08 远光冲出接镜 09 2.4 秒无字幕骤僵反打的窒息感；③ 镜 11 翻伞后硬切 2.6 秒彻底纯黑静音；④ 镜 16 回到同构熄灯木桌与镜 18「还是温的」终极闭环。"
+          "statusLabel": "已完成 · 01:00",
+          "userMentioned": "24 fps · 2.39:1",
+          "lesson": "先看无字幕版，检查白伞的去向和两瓶牛奶的来处。"
         },
         {
           "id": "prod",
           "step": "04",
           "en": "PRODUCTION",
-          "name": "拍摄与镜头生成",
-          "status": "active",
-          "statusLabel": "待开机 · 18镜Prompt已备妥",
-          "userMentioned": "18 镜图生视频 Prompt 与 4 组王炸首尾帧已全量就绪",
-          "lesson": "开机试水优先跑 4 组首尾帧 + 1 条高光单图：01→16 首尾同空间暖暗巨变、05→06 撑伞回眸步入漆黑斑马线、16→17 暗光轻手合请帖、15→18 街头接奶到暗夜捧温，再配镜 11 单图升格硬切 2.6s 纯黑静音。"
+          "name": "镜头制作",
+          "status": "pending",
+          "statusLabel": "未启动",
+          "userMentioned": "表演与动作",
+          "lesson": "重点试拍她松手的速度和他递出牛奶后停住的那一刻。最后一秒在剪辑中切黑。"
         },
         {
           "id": "post",
           "step": "05",
-          "en": "POST-PRODUCTION",
-          "name": "后期与声音设计",
+          "en": "POST",
+          "name": "后期制作",
           "status": "pending",
-          "statusLabel": "待启动 · 拟音与配乐",
-          "userMentioned": "声音占 50% 情绪 · 暖室翻纸、骤僵留白与 2.6s 彻底抽空",
-          "lesson": "v2 的声音弧线与光影同步呼吸：开场暖室纸页轻翻与稀疏毛毡钢琴，镜 03 暴雨骤砸，镜 08–09 截断配乐仅留吸气与急刹前奏，镜 11 翻伞「扑啦」后连雨声归零 2.6 秒；红绿灯继电器轻响、伞骨「咔哒」、玻璃瓶「叮」与合请帖「沙」步步收紧。"
+          "statusLabel": "未启动",
+          "userMentioned": "环境声与拟音",
+          "lesson": "全片无音乐。用檐下和街上的雨声远近交代空间。"
         },
         {
           "id": "delivery",
           "step": "06",
-          "en": "DELIVERY & SCREENING",
-          "name": "成品母版与放映",
+          "en": "DELIVERY",
+          "name": "交付与放映",
           "status": "pending",
-          "statusLabel": "待启动 · AI母版交付",
-          "userMentioned": "当前已可推入放映厅检验 86s Animatic v2 连续剧情版",
-          "lesson": "待第四阶段完成 18 镜 AI 流动镜头生成、第五阶段完成暖室/雨夜高颗粒度拟音与极稀疏钢琴大提琴终混后，即可导出 16:9 完整电影母版，作为《照常》微电影系列第 001 号正式交付放映。"
-        }
-      ],
-      "acts": [
-        {
-          "num": 1,
-          "title": "下个月十六",
-          "chapter": "01 · 下个月十六",
-          "time": "0:00–0:17",
-          "emotion": "暖室与骤雨",
-          "palette": [
-            "#c47d3b",
-            "#8d362d",
-            "#e8cf7a",
-            "#16212c"
-          ],
-          "colorDesc": "暖琥珀家灯 + 暗红请帖 + 鹅黄棉麻裙，镜 03 骤转湿冷暗青雨夜"
-        },
-        {
-          "num": 2,
-          "title": "屋檐下",
-          "chapter": "02 · 屋檐下",
-          "time": "0:17–0:34",
-          "emotion": "独行微光",
-          "palette": [
-            "#0c121a",
-            "#1a2735",
-            "#e4b863",
-            "#f5f1e4"
-          ],
-          "colorDesc": "湿黑旧骑楼 + 对面米黄暖店 + 漆黑斑马线上唯一鹅黄白伞"
-        },
-        {
-          "num": 3,
-          "title": "飞进黑里",
-          "chapter": "03 · 蝴蝶",
-          "time": "0:34–0:51",
-          "emotion": "骤裂留白",
-          "palette": [
-            "#06080c",
-            "#202b36",
-            "#d8e6f2",
-            "#ffffff"
-          ],
-          "colorDesc": "惨白远光撕裂雨夜 + 骤僵反打 + 白伞化蝶 + 2.6s 纯黑"
-        },
-        {
-          "num": 4,
-          "title": "照常",
-          "chapter": "04 · 照常",
-          "time": "0:51–1:08",
-          "emotion": "冷漠照常",
-          "palette": [
-            "#0b1015",
-            "#1b262d",
-            "#b83b36",
-            "#4a9e6d"
-          ],
-          "colorDesc": "机械冷绿信号灯 + 湿透收伞 + 街头温热牛奶"
-        },
-        {
-          "num": 5,
-          "title": "还是温的",
-          "chapter": "05 · 温热",
-          "time": "1:08–1:26",
-          "emotion": "暗室余温",
-          "palette": [
-            "#121820",
-            "#5e2324",
-            "#c59d5f",
-            "#f4ebd9"
-          ],
-          "colorDesc": "熄灯冷蓝暗室 + 同构木桌合请帖 + 掌心最后体温"
+          "statusLabel": "未启动",
+          "userMentioned": "双版本",
+          "lesson": "预演有字幕与无字幕两版，放映时可切换。"
         }
       ],
       "anchors": [
         {
-          "name": "暖灯小家木桌与男女主角",
-          "role": "首尾闭环与人物锚点",
-          "desc": "小公寓暖黄吊灯下的原木餐桌与临窗机位，锁死两人的侧脸形象、鹅黄棉麻裙与深炭灰风衣，先立住共数请帖「十六」的松弛暖意。",
-          "img": "./media/hudie/raw/01.jpg?v=20261231v2"
+          "name": "檐下",
+          "role": "贴身近景",
+          "desc": "她用两只手捂住他的手。水顺着两人的袖口往下滴。",
+          "img": "./media/hudie/v3/raw/01.jpg?v=20261231v3"
         },
         {
-          "name": "雨夜老街十字路口与对面暖灯便利店",
-          "role": "地理因果空间锚点",
-          "desc": "湿黑骑楼旧屋檐、近处熄灭两盏的老路灯、双向湿黑柏油马路白色斑马线，正对面亮着一方米黄暖窗的小便利店，完整撑起过街买热奶与提袋返程的物理轴线。",
-          "img": "./media/hudie/raw/06.jpg?v=20261231v2"
+          "name": "路缘",
+          "role": "固定全景",
+          "desc": "鹅黄裙摆下了路缘，白伞朝街对面走去。",
+          "img": "./media/hudie/v3/raw/04.jpg?v=20261231v3"
         },
         {
-          "name": "熄灯暗室首尾同构与「十六」请帖",
-          "role": "时空反刺锚点",
-          "desc": "与镜 01 分毫不差的同一张原木餐桌与窗框，暖灯彻底熄灭沉入灰蓝冷暗，收好的湿白伞靠在桌沿渗水，两瓶热牛奶静静立在暗红烫金请帖「十六」旁。",
-          "img": "./media/hudie/raw/16.jpg?v=20261231v2"
+          "name": "十六",
+          "role": "暖光插叙",
+          "desc": "那天他正数着请帖。她的手从旁边覆上来。",
+          "img": "./media/hudie/v3/raw/13.jpg?v=20261231v3"
         },
         {
-          "name": "掌心两瓶挂雾玻璃瓶热牛奶",
-          "role": "体温闭环锚点",
-          "desc": "复古圆身透明玻璃瓶、素白瓶盖、瓶壁凝着细密白雾与极淡暖气，贯穿镜 07 提袋返程、镜 15 街头当场递来与镜 18 深暗掌心捧温，完成全片最后一点暖意闭环。",
-          "img": "./media/hudie/raw/18.jpg?v=20261231v2"
+          "name": "身边",
+          "role": "停住",
+          "desc": "他一手一瓶，往身边递出一点。",
+          "img": "./media/hudie/v3/raw/15.jpg?v=20261231v3"
         }
       ],
+      "soundNote": "全片无配乐。听檐下、街心和店里的距离变化。",
       "soundCues": [
         {
-          "act": "第一幕 · 下个月十六",
-          "foley": "温暖室内底噪、暗红请帖轻翻「沙沙」声、玄关门锁与布料轻擦；镜 03 倾盆暴雨瞬间砸打骑楼铁皮",
-          "music": "镜 01–02 温润稀疏的毛毡钢琴单音；镜 03 骤雨落下钢琴悄然隐退",
-          "note": "先用暖室翻纸与柔光钢琴立住亲密烟火气，再一刀落入冷雨"
+          "act": "等我",
+          "foley": "屋檐雨声、袖口、开伞",
+          "music": "无",
+          "note": "雨打上伞面，距离变近。"
         },
         {
-          "act": "第二幕 · 屋檐下",
-          "foley": "檐口滴水清响、白伞「啪」地撑开、雨打伞面蓬蓬声、镜 07 提袋与玻璃瓶轻碰微响、远处低频轮胎压水暗鸣",
-          "music": "镜 04 大提琴极低沉单音托底；镜 05–06 稀疏清澈钢琴高音落下，屏息收静",
-          "note": "明确过街与提奶返程节奏，越近马路中央越安静"
+          "act": "蝴蝶",
+          "foley": "玻璃、水声、刹车、伞布",
+          "music": "无",
+          "note": "车从画外来。"
         },
         {
-          "act": "第三幕 · 飞进黑里",
-          "foley": "引擎高速嘶鸣、镜 09 极陡吸气声、漫长刺耳湿路抱死急刹、镜 11 伞布外翻「扑啦」一响",
-          "music": "镜 08 音乐瞬间截断；镜 09 2.4s 无字幕纯反应留白；★ 镜 11 后连雨声彻底归零 2.6 秒纯黑静音",
-          "note": "正反打骤僵 + 2.6 秒彻底归零，接住「不肯再落回来了」"
+          "act": "照常",
+          "foley": "雨滴、脚步、湿伞、搭扣",
+          "music": "无",
+          "note": "让扣带的轻响落在近处。"
         },
         {
-          "act": "第四幕 · 照常",
-          "foley": "2.6 秒死寂后冰冷暴雨毫无温度涌回、红绿灯继电器轻响、匀速踩水、伞骨一根根掰正「咔哒」与扣好搭扣、镜 15 街头两瓶玻璃瓶轻碰「叮」",
-          "music": "镜 12–13 零配乐仅留机械冷雨；镜 14 末尾极低沉大提琴单音缓缓垫底",
-          "note": "世界照常运转的冷与街头当场接过热奶的轻响形成刀锋对置"
-        },
-        {
-          "act": "第五幕 · 还是温的",
-          "foley": "暗室隔窗闷沉雨声、湿白伞滴落木地板一声「嗒」、镜 17 硬质请帖轻合「沙」一声、尾声雨声渐远",
-          "music": "镜 16 极稀疏毛毡钢琴单音呼应开场；镜 17 合帖停顿；镜 18 最后一个带余温的单音悠长散去",
-          "note": "声音与画面共同回到镜 01 的暗面，余温留给观众掌心"
+          "act": "还是温的",
+          "foley": "翻纸、玻璃瓶、雨声",
+          "music": "无",
+          "note": "递出第二瓶时留给雨声。"
         }
       ],
       "deliverables": [
         {
-          "name": "动态预演版 · Animatic v2.0（连续剧情闭环版）",
-          "tag": "Phase 3 已完成",
+          "name": "有声分镜预演",
+          "tag": "中文字幕 / 无字幕",
           "status": "live",
-          "spec": "1920 × 1080 · 16:9 · 30fps · 01:26 · H.264",
-          "desc": "由 18 张 35mm 连戏分镜原画、首尾同构暖暗空间、镜 09 2.4s 无字幕骤僵反应镜与镜 11 后 2.6s 蝴蝶飞逝纯黑留白剪辑而成，可直接推入前台放映厅检验连续叙事节奏。",
+          "spec": "1920 × 804 · 24 fps · 01:00 · H.264 / AAC",
+          "desc": "十五幅画面与一秒黑场，六句字幕。",
           "action": "screening"
         },
         {
-          "name": "AI 流动电影版 · Phase 4–6",
-          "tag": "待开机 · 规划中",
+          "name": "动态短片",
+          "tag": "待拍摄",
           "status": "planned",
-          "spec": "1920 × 1080 · 16:9 · 24fps · ~01:30 · 雨夜拟音＋克制配乐",
-          "desc": "待第四阶段在 Seedance / 可灵完成 18 镜（含 4 组首尾帧）流动生成，并铺设第五阶段暖室翻纸、暴雨、急刹、伞骨咔哒与玻璃瓶轻碰拟音混音后，交付正式电影母版。",
+          "spec": "2.39:1 · 24 fps",
+          "desc": "以预演为参考，完成角色表演、空间连续性和声音复核。",
           "action": "prod"
         }
       ],
-      "previsNotes": "① 5 幕 18 镜 35mm 连续剧情分镜全长 86.0 秒（01:26），先立暖灯小家与烟火气再落冷雨高反差；② 镜 04→07→15→16 打通热牛奶完整物理因果，镜 01↔16 严格同构完成首尾空间闭环；③ 镜 09 留出 2.4 秒无字幕骤僵反打，镜 11 白伞上翻后硬切 2.6 秒彻底纯黑静音，验证全片情绪爆破与「红绿灯照常在变」的冷热对置。",
-      "featuredShots": [
-        {
-          "name": "首尾同空间暖暗巨变：暖灯数帖 → 熄灯归家",
-          "pair": "首帧 镜 01 → 尾帧 镜 16",
-          "tip": "同一张原木餐桌与「十六」请帖的暖暗镜像对照，全片最强情绪闭环",
-          "num": "01"
-        },
-        {
-          "name": "撑伞入夜・唯一的光：回眸浅笑 → 漆黑斑马线",
-          "pair": "首帧 镜 05 → 尾帧 镜 06",
-          "tip": "檐口逆光温柔回眸平稳后拉成漆黑长街全景，立住「整条街，只有她是亮的」",
-          "num": "06"
-        },
-        {
-          "name": "归家合请帖・现在不数了：暗室置奶 → 轻手合帖",
-          "pair": "首帧 镜 16 → 尾帧 镜 17",
-          "tip": "暗冷静室俯拍微红湿手平稳合拢暗红请帖，无声落刀盖住「十六」",
-          "num": "17"
-        },
-        {
-          "name": "掌心温热・还是温的：街头递奶 → 暗夜捧温",
-          "pair": "首帧 镜 15 → 尾帧 镜 18",
-          "tip": "从雨夜街头当场递来两瓶挂雾热牛奶过渡到暗室掌心捧住最后一点体温",
-          "num": "18"
-        }
-      ],
+      "previsNotes": "先看她往哪里去，再看谁把两瓶奶递给他。最后一次伸手之后，留一秒黑。",
       "postChecklist": [
         [
           "rough",
-          "粗剪（Rough Cut）— 搭完 5 幕 18 镜连续剧情顺序与 86.0s 节奏框架"
-        ],
-        [
-          "animatic",
-          "动态预演验收（Animatic v2 Lock）— 验证镜 09 2.4s 骤僵反打与 2.6s 蝴蝶飞逝纯黑留白"
+          "四幕剪辑"
         ],
         [
           "sub",
-          "极细宋体原著字幕与 SRT 母版定稿 — 189 字原著自然嵌入 18 镜连续时空"
-        ],
-        [
-          "lock",
-          "精剪锁画（Picture Lock）— 18 段 AI 流动镜头（含 4 组首尾帧）全部替换进时间线"
-        ],
-        [
-          "color",
-          "统一调色（Color Grading）— 校准暖琥珀家灯、对面暖店、惨白远光与暗室冷蓝五段色彩弧线"
+          "六句中文字幕"
         ],
         [
           "foley",
-          "暖室与雨夜拟音铺设（Foley）— 翻请帖、暴雨、撑伞、急刹、2.6s 绝对静音、伞骨咔哒、玻璃瓶轻碰"
+          "环境声与拟音"
+        ],
+        [
+          "lock",
+          "动态镜头定剪"
         ],
         [
           "mix",
-          "克制配乐与终混（Score & Final Mix）— 稀疏毛毡钢琴与低沉大提琴首尾呼应收尾"
+          "终混"
         ]
       ],
       "postDefaultChecks": {
         "rough": true,
-        "animatic": true,
         "sub": true,
+        "foley": true,
         "lock": false,
-        "color": false,
-        "foley": false,
         "mix": false
-      },
-      "shots": [
-        {
-          "num": "01",
-          "act": 1,
-          "title": "暖灯木桌共数请帖",
-          "start": 3,
-          "dur": 4.8,
-          "motion": "暖灯平稳微推",
-          "subtitle": "请帖上周刚印好，日期是下个月十六。",
-          "chapter": "01 · 下个月十六",
-          "pair": "首尾闭环首尾帧 · 01 → 16 同空间暖暗巨变",
-          "visual": "暖光渐亮（首尾闭环锚点空间）。小巧温馨的室内原木餐桌旁，头顶暖黄吊灯洒下柔和光晕。桌面上整齐摊开一叠刚印好的暗红哑光特种纸婚礼请帖，最上一张翻开露着暗金细楷「十六」；她坐在桌旁低头笑着一页页轻数，他坐在邻侧自然靠过去，指尖帮她扶正叠歪的一角，侧脸逆光里满是松弛笑意。窗外隐约有入夜微光。",
-          "camera": "浓郁温暖的钨丝灯琥珀色调、原木暖棕与暗红烫金质感；浅景深中近景，35mm 胶片柔润颗粒，缓慢平稳微推贴近两人手边与请帖「十六」。",
-          "audioScript": "温暖安静的室内底噪，硬质请帖纸页轻柔翻动的「沙沙」声；一颗温润轻快的毛毡钢琴单音轻轻落下。\n*章节标：01 · 下个月十六*\n*字幕：「请帖上周刚印好，日期是下个月十六。」*",
-          "mode": "单图 / 01 → 16 首尾帧",
-          "prompt": "浅景深中近景极缓平稳微推。温馨小公寓原木餐桌上方暖黄吊灯洒下柔和琥珀光，桌上整齐摊开一叠刚印好的暗红哑光烫金婚礼请帖，最上方翻开露着暗金细楷「十六」；年轻女子低头温柔微笑着指尖轻数请帖，邻侧穿着深色休闲衣的男子自然微微靠拢，伸手替她理正一角请帖，两人侧脸在暖光里松弛亲密，桌旁温茶隐约泛着极淡热气，35mm 胶片暖调写实质感。",
-          "rawImg": "./media/hudie/raw/01.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/01.jpg?v=20261231v2"
-        },
-        {
-          "num": "02",
-          "act": 1,
-          "title": "玄关鹅黄裙回眸理发",
-          "start": 7.8,
-          "dur": 4.4,
-          "motion": "柔和侧移跟拍",
-          "subtitle": "她穿了件鹅黄色的裙子，伞是白的。",
-          "chapter": null,
-          "pair": null,
-          "visual": "家门口玄关中近景。准备出门，她换上柔和的鹅黄色及膝棉麻连衣裙，右手轻提一把素白哑光长柄直伞，站在微敞的门边转过身朝他回眸浅笑；穿着深炭灰风衣的他站在半步外，自然抬手替她把颊边一缕散落的乌黑碎发轻别到耳后，指尖极轻一触，两人眼神短暂交汇、克制而亲密。",
-          "camera": "室内玄关暖黄侧逆光勾勒她的微卷黑发与鹅黄衣领，门缝外微透一丝微凉夜色；柔和浅景深中近景微微侧移跟拍。",
-          "audioScript": "门锁轻动、布料轻擦与极轻一声柔笑气音（不出声大笑）；稀疏温暖的钢琴双音轻盈接续。\n*字幕：「她穿了件鹅黄色的裙子，伞是白的。」*",
-          "mode": "单图生视频",
-          "prompt": "柔和浅景深中近景微侧移。室内温暖玄关门边，穿着柔和鹅黄色及膝棉麻连衣裙的她右手轻提一把素白长柄直伞，站在微敞的木门旁转身朝他回眸浅笑；身穿深炭灰长风衣的他站于半步之外，眼神温软，自然抬手将她颊边一缕散落的乌黑碎发轻柔别到耳后，指尖极轻一触，发丝与鹅黄裙摆微微轻动，暖黄逆光勾勒清透侧脸，情绪克制而甜蜜。",
-          "rawImg": "./media/hudie/raw/02.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/02.jpg?v=20261231v2"
-        },
-        {
-          "num": "03",
-          "act": 1,
-          "title": "夜雨骤至共躲旧檐",
-          "start": 12.2,
-          "dur": 4.6,
-          "motion": "固定极慢微推",
-          "subtitle": "夜很黑，路灯坏了两盏，雨把剩下的光也淋得很暗。",
-          "chapter": null,
-          "pair": null,
-          "visual": "冷暖骤切 · 老街骑楼旧屋檐下全景转中景。出门不久突遇暴雨倾盆，两人并肩紧挨着躲进昏暗湿冷的老旧骑楼屋檐下避雨；他略微偏身替她挡住斜飘的雨丝，她收着白伞低头拍了拍裙摆水星。檐外漆黑老街大雨如注，一排老旧路灯中近处两盏漆黑熄灭，只剩远处一盏昏暗发黄，被密雨淋得摇晃失色。",
-          "camera": "瞬间切入墨黑与湿冷暗青灰高反差雨夜，唯有骑楼暗影里她的鹅黄连衣裙与素白伞身还留着一点柔润微光；固定中远景极慢微推。",
-          "audioScript": "倾盆暴雨瞬间砸满画面，雨打铁皮屋檐与柏油路哗哗作响；钢琴悄然隐退，只留极轻的潮湿夜风。\n*字幕：「夜很黑，路灯坏了两盏，雨把剩下的光也淋得很暗。」*",
-          "mode": "单图生视频",
-          "prompt": "固定中远景极慢微推。老旧城市骑楼暗沉屋檐下，暴雨骤然倾盆而下，漫天银色雨丝斜劈漆黑老街；两人并肩紧挨在湿暗屋檐内避雨，穿深炭灰风衣的他略微侧身挡在檐外侧，穿鹅黄棉麻裙、手持收拢白伞的她低头轻拂裙角水星。檐外一排老旧路灯中近处两盏漆黑熄灭，远处一盏昏暗发黄被暴雨淋得微弱晃动，湿黑柏油路面泛起跳跃水雾，冷暖骤落，35mm 胶片质感。",
-          "rawImg": "./media/hudie/raw/03.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/03.jpg?v=20261231v2"
-        },
-        {
-          "num": "04",
-          "act": 2,
-          "title": "檐下指路对面暖店",
-          "start": 16.8,
-          "dur": 4.6,
-          "motion": "过肩纵深移焦",
-          "subtitle": "她说去对面买两瓶热牛奶，让我在屋檐下等。",
-          "chapter": "02 · 屋檐下",
-          "pair": null,
-          "visual": "过肩镜头确立地理关系。从他的深炭灰风衣肩后望出去，前景可见屋檐垂落的密集雨线；她微侧过身，抬手指向斜对面漆黑马路另一侧——隔着双向柏油路与白色斑马线，一间小巧老式便利店正亮着一方温暖的淡黄灯窗。她转回头看他一眼，抬手轻按了按他的风衣袖口，示意他在屋檐下等别淋湿。",
-          "camera": "冷暗雨街作中景纵深，清晰呈现「此侧暗檐 ↔ 中央湿黑马路 ↔ 对面暖灯便利店」空间轴线；焦点自然从她侧脸与指尖移向对面暖灯小店再拉回她眼眸。",
-          "audioScript": "密雨声中夹杂檐口滴水清响；大提琴极低沉温柔的单个长音在雨声下轻轻浮起。\n*章节标：02 · 屋檐下*\n*字幕：「她说去对面买两瓶热牛奶，让我在屋檐下等。」*",
-          "mode": "单图生视频",
-          "prompt": "过肩中景柔和微移，焦段自然纵深切换。从他深炭灰风衣肩后望向雨幕，前景湿润屋檐滴落连串雨珠；穿鹅黄裙、拿白伞的她微微侧过身，抬手指向双向湿黑柏油马路正对面那间亮着温暖淡黄灯窗的小便利店，随即回眸看他一眼并轻轻按了按他的风衣袖口示意檐下等候，神态自然亲切，倾盆大雨在两人与对面暖灯小店之间密集落下。",
-          "rawImg": "./media/hudie/raw/04.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/04.jpg?v=20261231v2"
-        },
-        {
-          "num": "05",
-          "act": 2,
-          "title": "撑开白伞回头浅笑",
-          "start": 21.4,
-          "dur": 3.6,
-          "motion": "浅景深平稳微推",
-          "subtitle": "整条街，",
-          "chapter": null,
-          "pair": "首尾帧 · 05 → 06 撑伞入夜",
-          "visual": "屋檐边缘中近景回眸。她迈出屋檐半步，手腕清脆一扬撑开素白长柄伞，伞面瞬间挡住斜雨；站在雨幕亮暗交界处，她握着竹节木柄微微回头，在半逆光的素白伞影下朝檐里的他露出一个极温柔安静的浅笑，鹅黄衣角被夜风轻拂。",
-          "camera": "极美冷暖逆光人像：背后漆黑冷雨压至深墨，唯独半透光的素白伞面把柔润暖白光洒在她清秀侧脸与鹅黄肩头上。浅景深平稳微推。",
-          "audioScript": "白伞撑开清脆一声「啪」，雨滴立刻蓬蓬敲打伞面；一颗清澈克制的钢琴高音单音落下。\n*字幕：「整条街，」*",
-          "mode": "单图 / 05 → 06 首尾帧",
-          "prompt": "浅景深中近景平稳微推。骑楼屋檐亮暗交界处，穿鹅黄色棉麻连衣裙的她迈出半步进入雨幕，手腕轻快扬起撑开素白哑光长柄直伞，密集雨珠立刻落在半透光的白伞面上；她握着原木伞柄微侧回头，在伞下柔和逆光里朝屋檐内的他露出一个极温柔安静的浅笑，黑发与鹅黄衣角随湿风轻拂，背后漆黑雨街深不见底，35mm 电影人像质感。",
-          "rawImg": "./media/hudie/raw/05.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/05.jpg?v=20261231v2"
-        },
-        {
-          "num": "06",
-          "act": 2,
-          "title": "漆黑斑马线唯一亮色",
-          "start": 25,
-          "dur": 4.6,
-          "motion": "主观极缓拉远",
-          "subtitle": "只有她是亮的。",
-          "chapter": null,
-          "pair": "首尾帧 · 05 → 06 撑伞入夜",
-          "visual": "「我」的屋檐主观大全景。前景失焦的湿暗骑楼檐沿滴落连串雨珠；远处空旷漆黑的双向老街与熄灭路灯全部沉入浓墨暗青，唯独斑马线方向上，撑着素白长柄伞、穿着鹅黄连衣裙的她独自朝对面亮灯便利店轻快走去，湿黑积水里拖曳出一道温柔鹅黄倒影，成为整条黑街唯一的光源。",
-          "camera": "强明暗对比骨架：刻意压低整条街道曝光，只留她周身三尺柔和鹅黄与素白光晕，与远处小店暖窗呼应；主观固定长镜头极缓拉远。",
-          "audioScript": "雨声略微收远变得空旷，钢琴再落一颗清透轻音，画面安静得近乎屏息。\n*字幕：「只有她是亮的。」*",
-          "mode": "单图 / 05 → 06 首尾帧",
-          "prompt": "主观固定大全景极缓拉远。前景失焦的暗沉屋檐不断垂落雨珠；空旷深邃的漆黑雨夜双向长街与坏掉的路灯全部沉入浓墨暗青，大雨倾泻，唯有马路斑马线上撑着素白长柄伞、穿着鹅黄连衣裙的她独自朝对面亮着暖灯的小便利店轻步走去，柔和的鹅黄与素白微光只停留在她周身三尺并在湿黑积水中拖出温润倒影，整条街只有她是亮的。",
-          "rawImg": "./media/hudie/raw/06.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/06.jpg?v=20261231v2"
-        },
-        {
-          "num": "07",
-          "act": 2,
-          "title": "提着热奶重踏马路中央",
-          "start": 29.6,
-          "dur": 4.2,
-          "motion": "平稳侧移跟拍",
-          "subtitle": "她走到马路中间。",
-          "chapter": null,
-          "pair": null,
-          "visual": "几分钟后 · 返程中景（彻底打通牛奶物理因果）。她已从对面便利店买好热牛奶折返——左手稳稳提着一只半透明小提袋，里面清晰可见两瓶乳白色复古玻璃瓶装热牛奶，瓶壁隔袋仍泛着淡淡暖雾；右手握着素白长柄伞微向前倾挡雨，穿着鹅黄裙摆沿白色斑马线一步步朝屋檐这侧走回，正好走到空旷马路正中央。",
-          "camera": "浅景深平稳侧移跟拍，细密银色雨丝在逆光里拉出斜线；透明袋中两瓶奶白玻璃瓶与鹅黄裙摆、素白伞面同样透着干净温润的微光。",
-          "audioScript": "雨打伞面节奏平稳，塑料提袋与瓶身极轻一碰的微响；远处黑暗拐角极隐约传来一丝低频轮胎压水暗鸣。\n*字幕：「她走到马路中间。」*",
-          "mode": "单图生视频",
-          "prompt": "浅景深平稳侧移跟拍。几分钟后的返程雨夜，她已从对面便利店买好热牛奶沿白色斑马线折返，正好稳步走到空旷湿黑马路正中央；她左手提着一只半透明小提袋，里面清晰可见两瓶乳白玻璃瓶装热牛奶，隔袋泛着极淡暖白微雾；右手握紧原木伞柄撑着素白长柄伞微倾挡雨，雨丝打在伞面溅起晶莹水花，鹅黄棉麻裙摆在湿风中轻轻晃动。",
-          "rawImg": "./media/hudie/raw/07.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/07.jpg?v=20261231v2"
-        },
-        {
-          "num": "08",
-          "act": 3,
-          "title": "黑暗拐角车灯骤冲",
-          "start": 33.8,
-          "dur": 3.8,
-          "motion": "手持急促推近",
-          "subtitle": "一道车灯从黑里冲出来，很快，比她还亮。",
-          "chapter": "03 · 蝴蝶",
-          "pair": null,
-          "visual": "空间骤裂 · 纵深压迫中景。马路正中央的她正提着装有热牛奶的提袋朝前走，骤然听到声响本能微微偏头；几乎同一瞬，后侧漆黑街角猛地冲出两道极端刺眼、近乎冷白的汽车远光灯，高速直射撕裂漫天暴雨，把雨丝照成惨白斜线，强光压倒性地吞没前景她的鹅黄衣角与素白伞沿，速度极快、比她还亮。",
-          "camera": "极端高反差惨白过曝远光与冷硬横向电影眩光，瞬间压碎所有温柔暖黄；轻微手持急促推近微晃，压迫感陡升。",
-          "audioScript": "音乐瞬间截断归零；引擎高速逼近的轰鸣骤然压过雨声，轮胎碾水发出刺耳嘶鸣。\n*章节标：03 · 蝴蝶*\n*字幕：「一道车灯从黑里冲出来，很快，比她还亮。」*",
-          "mode": "单图生视频",
-          "prompt": "轻微手持急促推近微晃。空旷漆黑的雨夜马路中央，提着热牛奶透明袋、撑着素白伞的她本能微微偏头望向侧后方；几乎同一秒，黑暗拐角深处骤然高速冲出两道极其刺眼、惨白冷硬的汽车远光灯，漫天暴雨瞬间被照成过曝惨白光墙并拉出强烈横向冷眩光，刺目强光压倒性地扑向前景她的素白伞沿与鹅黄裙影，速度极快，绝不出现碰撞画面。",
-          "rawImg": "./media/hudie/raw/08.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/08.jpg?v=20261231v2"
-        },
-        {
-          "num": "09",
-          "act": 3,
-          "title": "檐下骤僵扑出半步",
-          "start": 37.6,
-          "dur": 2.4,
-          "motion": "短促手持急拉",
-          "subtitle": "（无字幕 · 2.4 秒纯反应镜头）",
-          "chapter": null,
-          "pair": null,
-          "visual": "★ 无字幕纯反应镜（反打骑楼屋檐下的他 · 2.4 秒）。骤亮如昼的惨白车灯光柱猛地横扫过阴暗骑楼屋檐，直直打在他脸上。他原本平静等候的眉眼在白光里一瞬间彻底僵住、瞳孔骤缩，身体先于意识猛地前倾，深炭灰风衣衣摆剧烈一扬，一只脚下意识猛扑出屋檐半步踏进暴雨里、伸出一只手却根本来不及。全程无台词、无哭喊、无字幕。",
-          "camera": "惨白冷硬移动光影从他面庞与湿衣上疾速划过，强明暗切割出窒息瞬间的失重感；短促手持近景急拉微颤，保留 2.4 秒极致紧绷空白。",
-          "audioScript": "极陡的吸气声瞬间被撕裂夜空的尖锐急刹前奏吞没，无配乐，留白 2.4 秒无字幕。",
-          "mode": "单图生视频（精剪 2.4s 无字幕反应镜）",
-          "prompt": "短促手持近景微颤急拉。原本阴暗的骑楼屋檐下，骤亮如昼的惨白车灯光柱猛地横扫过他的面庞与深炭灰风衣；原本平静守望的他神色在一瞬间彻底僵住、瞳孔紧缩，来不及出声，身体先于意识猛地向前倾扑，风衣衣摆剧烈扬起，半步急切跨出屋檐踩入滂沱大雨中、抬手前伸却徒劳悬停。高反差惨白光影掠过，极度窒息紧绷，无哭喊。",
-          "rawImg": "./media/hudie/raw/09.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/09.jpg?v=20261231v2"
-        },
-        {
-          "num": "10",
-          "act": 3,
-          "title": "雨夜急刹惨白水痕",
-          "start": 40,
-          "dur": 3.4,
-          "motion": "低机位高速横扫",
-          "subtitle": "刹车声没能停在她前面。",
-          "chapter": null,
-          "pair": null,
-          "visual": "低机位极近特写湿黑柏油马路与白色斑马线。刺目冷白远光贴地横扫积水路面，一道猛烈打滑的轮胎急刹轨迹裹挟着炸裂四溅的惨白水雾高速冲刷过斑马线，漫长拖曳的水浪一路滑出画外、没能停住。画面纯拍路面、水痕与白光，绝不出现人物躯体或撞击正画面。",
-          "camera": "惨白冷光、剧烈动感模糊与漫天飞溅水珠的高速慢动作；极低机位急促横扫、边缘失焦，冷酷克制。",
-          "audioScript": "极尖锐、漫长的湿路轮胎抱死急刹声撕裂雨夜，在最高点戛然而止。\n*字幕：「刹车声没能停在她前面。」*",
-          "mode": "单图生视频（高速慢动作）",
-          "prompt": "低机位贴地高速微慢动作急促横扫。冷硬刺目的惨白远光灯贴着湿黑柏油马路掠过，高速打滑的轮胎在积水白色斑马线上猛烈急刹，炸开大片四散飞溅的惨白水雾与漫长拖曳的水痕浪花，水流剧烈冲刷过斑马线却未能停住。纯拍湿黑沥青路面、炸裂水雾与冷白光柱，绝不出现任何人物躯体或血腥画面，35mm 高反差电影质感。",
-          "rawImg": "./media/hudie/raw/10.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/10.jpg?v=20261231v2"
-        },
-        {
-          "num": "11",
-          "act": 3,
-          "title": "白伞上翻鹅黄如蝶",
-          "start": 43.4,
-          "dur": 5.2,
-          "motion": "低仰角升格切黑",
-          "subtitle": "伞向上一翻，那一点亮跟着轻了一下，像一只蝴蝶，飞进黑里，",
-          "chapter": null,
-          "pair": "高光升格 · 11 接 2.6s 纯黑留白",
-          "visual": "全片核心诗意留白镜（极低仰角望向浓墨雨夜天空）。暴雨纷飞的无边黑夜里，那把素白长柄伞突然被气浪猛地向上一翻，伞骨外折成张开的蝶翼轮廓；伞影边缘那一抹极轻的淡鹅黄光学余光跟着极轻地一晃、一扬，宛如一只发着微光的蝴蝶，失重般轻盈飞进深黑夜空深处迅速隐没。紧接直接硬切纯黑。",
-          "camera": "极低仰角 48fps 诗意升格慢动作；惨白残光迅速退散，浓墨夜空吞没四周，唯留外翻素白伞面与淡鹅黄微光的轻盈弧线；镜头微仰定格后硬切纯黑。",
-          "audioScript": "急刹尾音后只剩一声极轻却清晰的伞布翻折「扑啦」声，随即所有声音（连同暴雨声）瞬间彻底抽空归零，切入 2.6 秒纯黑静音屏。\n*字幕：「伞向上一翻，那一点亮跟着轻了一下，像一只蝴蝶，飞进黑里，」*\n*（紧接 2.6 秒彻底纯黑无声停顿，屏幕居中极细宋体缓缓浮现：「不肯再落回来了。」）*",
-          "mode": "单图生视频（升格硬切 2.6s 纯黑）",
-          "prompt": "极低仰角望向无边墨黑雨夜天空，诗意升格慢动作。纷飞斜雨与深黑夜幕里，那把素白长柄伞突然被气浪猛地向上一翻，伞骨外折成舒展的蝶翼轮廓；伞影边缘那一抹极轻的淡鹅黄光学余光在惨白残光褪去时跟着轻盈一晃、一扬，宛如一只微光蝴蝶失重般飘飞进深黑夜空深处迅速隐没。诗意极度克制，无人物躯体，便于后期硬切纯黑屏。",
-          "rawImg": "./media/hudie/raw/11.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/11.jpg?v=20261231v2"
-        },
-        {
-          "num": "12",
-          "act": 4,
-          "title": "雨夜红绿灯照常变绿",
-          "start": 51.2,
-          "dur": 4.2,
-          "motion": "绝对静止仰拍",
-          "subtitle": "红绿灯照常在变，雨没有停。",
-          "chapter": "04 · 照常",
-          "pair": null,
-          "visual": "仰拍同一路口高悬的交通信号灯。2.6 秒死寂后画面骤回冰冷雨夜：瓢泼大雨丝毫未停地斜打过湿漉漉的灯罩，路口红灯冷硬亮着一拍，随即毫无波澜地跳成清冷的绿灯。远处街景模糊，对面便利店暖灯隔着厚重雨幕变得渺小遥远，世界机械运转如常。",
-          "camera": "抽干全部鹅黄暖色；极冷湿黑天空与信号灯机械的暗红、冷绿强光，雨滴不断滑过虚焦边缘。绝对静止的固定仰拍机位。",
-          "audioScript": "2.6 秒死寂之后，冰冷密集的暴雨声毫无温度地重新涌回；红绿灯切换时一声极轻机械继电器轻响，零配乐。\n*章节标：04 · 照常*\n*字幕：「红绿灯照常在变，雨没有停。」*",
-          "mode": "单图生视频",
-          "prompt": "绝对静止固定仰拍长镜头。漆黑冰冷的同一雨夜十字路口上方，密集暴雨毫无停歇地斜打过湿润的交通信号灯罩；冷硬鲜明的红灯在雨雾里静静亮了两秒，随即毫无波澜地骤然切换成清冷锐利的绿灯，绿光照亮一片斜坠雨丝，远景漆黑街道与模糊暖店灯影冷漠照常，抽干一切鹅黄暖色，35mm 电影冷调质感。",
-          "rawImg": "./media/hudie/raw/12.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/12.jpg?v=20261231v2"
-        },
-        {
-          "num": "13",
-          "act": 4,
-          "title": "淋雨走向倒地白伞",
-          "start": 55.4,
-          "dur": 3.6,
-          "motion": "低机位缓推跟拍",
-          "subtitle": "我走过去，",
-          "chapter": null,
-          "pair": null,
-          "visual": "同一马路中景纵深。空旷湿黑的柏油马路中央积水洼里，那把沾满雨水、伞骨外翻弯折的素白长柄伞孤零零倒卧着，伞面在冷风里微颤。全身已被暴雨彻底淋透的他从屋檐方向不疾不徐走进大雨里，深炭灰风衣沉重吸满雨水，黑发紧贴额角，面色冷白平静，一步一步走向那把白伞，全程不看别处也不流泪。",
-          "camera": "湿冷青黑，路面拖着远处冷绿信号灯的拉长反光；孤零零的白伞与缓步走入雨幕的他构成冷冽对称。低机位极缓平稳跟拍推进。",
-          "audioScript": "冷静、匀速、毫不停顿的雨中皮鞋踩水声，一声接一声；大雨均匀得像什么都没有发生过。\n*字幕：「我走过去，」*",
-          "mode": "单图生视频",
-          "prompt": "低机位极缓平稳跟拍推进。湿黑空旷的柏油马路中央积水里，倒映着远处红绿灯拉长的冷绿反光，那把伞骨外翻弯折、彻底湿透的素白长柄伞孤零零倒卧在水洼中随冷风微颤；全身被大雨彻底淋透的他穿着深炭灰湿重风衣、黑发紧贴额角，面色冷白而平静，不撑伞也不急促，一步一步踩着积水缓步走到白伞旁停下，不流泪不张皇。",
-          "rawImg": "./media/hudie/raw/13.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/13.jpg?v=20261231v2"
-        },
-        {
-          "num": "14",
-          "act": 4,
-          "title": "蹲身平静收好白伞",
-          "start": 59,
-          "dur": 4.4,
-          "motion": "固定浅景深特写",
-          "subtitle": "把伞捡起来，收好。",
-          "chapter": null,
-          "pair": null,
-          "visual": "蹲下身后的中近景侧拍与双手特写。他淋着暴雨平静蹲在湿黑积水旁，微凉泛红的双手稳稳拾起那把湿透的素白长柄伞——没有丝毫颤抖，先一根根仔细把向上外翻的细金属伞骨掰回原位，捋顺滴水的素白伞布，拉下伞环，极其认真地扣好那颗小小伞扣。他低垂着眼睫，神情安静得近乎麻木。",
-          "camera": "浅景深克制中近景，冷暗雨光勾勒他淋湿的侧脸轮廓、微湿衣袖与稳定指节；固定机位纹丝不动，像旁观一件寻常小事。",
-          "audioScript": "金属伞骨一根根掰正时细微清晰的「咔哒」声、湿伞布挤出雨水的沙沙声、搭扣轻按合上的微响；大提琴极低沉的一根单音缓缓垫底。\n*字幕：「把伞捡起来，收好。」*",
-          "mode": "单图生视频",
-          "prompt": "固定浅景深中近景与双手特写。倾盆冷雨里，全身湿透的他安静蹲在湿黑积水旁，垂着眼睫神情异常平静；那双被冷水打湿微红的手稳稳拾起倒地的素白长柄伞，毫无颤抖地一根根将外翻弯折的细金属伞骨仔细掰回原位，捋顺滴水的素白伞面，拉下伞环安静扣好那颗小小伞扣。动作克制缓慢如日常小事，冰冷雨丝在背景无声坠落。",
-          "rawImg": "./media/hudie/raw/14.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/14.jpg?v=20261231v2"
-        },
-        {
-          "num": "15",
-          "act": 4,
-          "title": "街头有人塞来两瓶热奶",
-          "start": 63.4,
-          "dur": 4.4,
-          "motion": "暗部平稳近景",
-          "subtitle": "那两瓶牛奶，后来有人塞到我手里。",
-          "chapter": null,
-          "pair": "首尾帧 · 15 → 18 掌心温热",
-          "visual": "仍在雨夜街头 · 递来两瓶热牛奶（时空逻辑自洽）。他握着收好的湿白伞站在昏暗湿冷的雨夜街边，雨水顺着衣角滴落。画面一侧暗处走来穿着深色湿雨衣（或便利店深蓝围裙）的好心路人／店员，全程不露正脸，安静而轻缓地把那两瓶刚找回、依然挂着细密白雾与淡淡热气的透明玻璃瓶热牛奶轻轻塞进他冰凉僵硬的掌心，指尖短暂一托后默默退回雨幕。",
-          "camera": "湿冷暗蓝雨夜背景，唯有塞进他掌心的两瓶乳白玻璃瓶热牛奶透出一团真实克制的暖白柔光，映亮他淋湿微红的手背与风衣袖口。浅景深平稳近景。",
-          "audioScript": "湿衣料轻微摩擦、两个玻璃瓶身轻轻相碰发出的清脆一响「叮」，在冷雨声里显得格外真切。\n*字幕：「那两瓶牛奶，后来有人塞到我手里。」*",
-          "mode": "单图 / 15 → 18 首尾帧",
-          "prompt": "浅景深平稳近景特写。仍在湿冷漆黑的雨夜街边，他一手握着收好的湿白伞站在雨中，衣角滴水；画面一侧暗处走来穿着深色湿雨衣（或便利店围裙）的好心路人，不露正脸，安静而轻缓地将那两瓶刚找回、依然凝着细密白雾与极淡暖气的复古透明玻璃瓶热牛奶轻轻塞进他冰凉僵硬的掌心，指尖短暂轻托后默默退回雨幕，瓶身泛出克制柔和的暖白微光。",
-          "rawImg": "./media/hudie/raw/15.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/15.jpg?v=20261231v2"
-        },
-        {
-          "num": "16",
-          "act": 5,
-          "title": "暗室归家伞奶置请帖旁",
-          "start": 67.8,
-          "dur": 5,
-          "motion": "同构固定微推",
-          "subtitle": "我原本每天都数一遍。",
-          "chapter": "05 · 温热",
-          "pair": "首尾闭环 · 01 → 16 & 16 → 17",
-          "visual": "首尾空间同构暴击 · 回到镜 01 同一张木餐桌。完全相同的机位、完全相同的小公寓原木餐桌与窗框，只是头顶那盏暖黄吊灯彻底熄灭，室内沉入灰蓝冷暗，只有窗外雨夜冷光与细微雨影透在墙上。浑身尚带湿气的他安静走到桌边，把收好的湿白伞轻轻靠在桌沿（伞尖在地面渗出一小圈微弱水光），再把那两瓶玻璃瓶热牛奶平稳摆在开场那叠翻开的暗红烫金请帖「十六」旁。",
-          "camera": "与镜 01 形成残酷冷暖镜像：同一张木桌、同一叠暗红请帖「十六」，暖琥珀光彻底抽干成灰蓝死寂，唯剩桌边两瓶热牛奶散出极微弱的乳白暖雾。固定中近景极缓微推。",
-          "audioScript": "室内死寂，只余窗外隔着玻璃的闷沉雨声与白伞滴落木地板的极轻一滴「嗒」；一颗极稀疏克制的毛毡钢琴单音缓缓落下。\n*章节标：05 · 温热*\n*字幕：「我原本每天都数一遍。」*",
-          "mode": "单图 / 01 → 16 或 16 → 17 首尾帧",
-          "prompt": "固定中近景极缓微推，与镜 01 保持严格同构机位。回到开场完全相同的小公寓原木餐桌与窗框，头顶暖黄吊灯已彻底熄灭，整个房间沉入灰蓝冷暗，只有窗外雨夜冷光与细雨投影映在暗墙上。满身湿气的他安静立于桌边，把收好的素白湿伞轻靠在木桌沿（伞尖渗出一小圈微弱水光），再将那两瓶尚冒细密淡雾的玻璃瓶热牛奶平稳摆在开场那叠翻开的暗红请帖「十六」旁。",
-          "rawImg": "./media/hudie/raw/16.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/16.jpg?v=20261231v2"
-        },
-        {
-          "num": "17",
-          "act": 5,
-          "title": "暗光轻手合上请帖十六",
-          "start": 72.8,
-          "dur": 3.6,
-          "motion": "固定俯拍特写",
-          "subtitle": "现在不数了。",
-          "chapter": null,
-          "pair": "首尾帧 · 16 → 17 归家合请帖",
-          "visual": "桌面俯拍近景特写。暗冷静室的原木桌面上，翻开的暗红哑光特种纸请帖依然露出暗金细楷「十六」，旁边静静立着那两瓶冒着极淡暖雾的玻璃瓶热牛奶。他穿着仍带湿气的深炭灰风衣袖口，伸出那只被雨淋得微红的手，指腹在「十六」字样旁极轻微地停顿半瞬，随即异常平静、轻缓地将那张暗红请帖合拢、抚平边角，将日期彻底盖住。",
-          "camera": "冷灰室内光，请帖合上的一瞬，那点暗金「十六」被哑光暗红封面完全掩没，画面一角热牛奶的暖白微光依然静静亮着。固定浅景深俯拍特写。",
-          "audioScript": "硬质特种纸轻轻合拢的「沙」一声，干净克制；钢琴恰好停顿，窗外雨声继续。\n*字幕：「现在不数了。」*",
-          "mode": "单图 / 16 → 17 首尾帧",
-          "prompt": "固定浅景深俯拍桌面特写。冷暗寂静的室内原木桌面上，窗外雨夜灰蓝微光照着翻开的暗红哑光特种纸请帖与暗金细楷「十六」，一旁静静立着两瓶透着淡雾的玻璃瓶热牛奶。穿着仍带湿气深炭灰风衣袖口的手缓慢伸入画面，微红指腹在「十六」旁极短暂停顿半瞬，随即异常平静轻柔地将翻开的暗红请帖缓缓合拢、轻轻压平边角，彻底盖住日期后平稳收手退离。",
-          "rawImg": "./media/hudie/raw/17.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/17.jpg?v=20261231v2"
-        },
-        {
-          "num": "18",
-          "act": 5,
-          "title": "暗夜掌心捧住温热牛奶",
-          "start": 76.4,
-          "dur": 5,
-          "motion": "极慢微推定格",
-          "subtitle": "还是温的。",
-          "chapter": null,
-          "pair": "首尾帧 · 15 → 18 掌心温热",
-          "visual": "全片收尾极近微距特写。深暗冷寂的室内夜色里，窗外细雨仍无声滑落。他那双被冰冷雨水淋透、指节微微发红的手，重新安静而稳稳地捧住桌面那两瓶透明玻璃瓶热牛奶。乳白瓶壁凝着一层细密温润的白雾，一丝极其轻淡的暖白热气从瓶口边缘悄悄散入冷暗空气，柔和真实的暖白微光照亮他微湿掌心的纹路。画面在安静定格中缓缓淡出至纯黑。",
-          "camera": "深墨冷暗背景吞没四周，全画幅只剩微红湿手捧着这两瓶温热牛奶泛起柔润暖白与极淡鹅黄微光——与镜 01 的暖灯、镜 06 漆黑街头的唯一亮色完成终极视觉与情感闭环。极慢微推后静静定格淡出。",
-          "audioScript": "雨声渐轻渐远；最后一个极轻、带着一点余温的钢琴单音在寂静中悠长散去，不再回响。\n*字幕：「还是温的。」*\n*尾帧落款（黑屏极细宋体）：天塌下来的那天，红绿灯照常在变。*",
-          "mode": "单图 / 15 → 18 首尾帧",
-          "prompt": "极缓微推至极近微距后安静定格。深暗冷寂的室内雨夜背景化作无边墨蓝，他那双被冰冷雨水淋透、指节微微发红的手，重新安静而稳稳地捧住桌面那两瓶透明玻璃瓶热牛奶；乳白瓶壁凝结着一层细密温润的白雾，一丝极其轻淡的暖白热气从瓶口缓缓袅袅升起融进冷暗空气，柔润真实的暖白与极淡鹅黄微光照亮湿润掌心纹路，镜头静谧呼吸，缓缓归于永恒安静。",
-          "rawImg": "./media/hudie/raw/18.jpg?v=20261231v2",
-          "subImg": "./media/hudie/sub/18.jpg?v=20261231v2"
-        }
-      ],
-      "cues": [
-        {
-          "num": "01",
-          "title": "暖灯木桌共数请帖",
-          "sub": "请帖上周刚印好，日期是下个月十六。",
-          "tc": 3,
-          "chapter": "01 · 下个月十六"
-        },
-        {
-          "num": "02",
-          "title": "玄关鹅黄裙回眸理发",
-          "sub": "她穿了件鹅黄色的裙子，伞是白的。",
-          "tc": 7.8,
-          "chapter": null
-        },
-        {
-          "num": "03",
-          "title": "夜雨骤至共躲旧檐",
-          "sub": "夜很黑，路灯坏了两盏，雨把剩下的光也淋得很暗。",
-          "tc": 12.2,
-          "chapter": null
-        },
-        {
-          "num": "04",
-          "title": "檐下指路对面暖店",
-          "sub": "她说去对面买两瓶热牛奶，让我在屋檐下等。",
-          "tc": 16.8,
-          "chapter": "02 · 屋檐下"
-        },
-        {
-          "num": "05",
-          "title": "撑开白伞回头浅笑",
-          "sub": "整条街，",
-          "tc": 21.4,
-          "chapter": null
-        },
-        {
-          "num": "06",
-          "title": "漆黑斑马线唯一亮色",
-          "sub": "只有她是亮的。",
-          "tc": 25,
-          "chapter": null
-        },
-        {
-          "num": "07",
-          "title": "提着热奶重踏马路中央",
-          "sub": "她走到马路中间。",
-          "tc": 29.6,
-          "chapter": null
-        },
-        {
-          "num": "08",
-          "title": "黑暗拐角车灯骤冲",
-          "sub": "一道车灯从黑里冲出来，很快，比她还亮。",
-          "tc": 33.8,
-          "chapter": "03 · 蝴蝶"
-        },
-        {
-          "num": "09",
-          "title": "檐下骤僵扑出半步",
-          "sub": "（无字幕 · 2.4 秒纯反应镜头）",
-          "tc": 37.6,
-          "chapter": null
-        },
-        {
-          "num": "10",
-          "title": "雨夜急刹惨白水痕",
-          "sub": "刹车声没能停在她前面。",
-          "tc": 40,
-          "chapter": null
-        },
-        {
-          "num": "11",
-          "title": "白伞上翻鹅黄如蝶",
-          "sub": "伞向上一翻，那一点亮跟着轻了一下，像一只蝴蝶，飞进黑里，",
-          "tc": 43.4,
-          "chapter": null
-        },
-        {
-          "num": "—",
-          "isPause": true,
-          "title": "★ 蝴蝶飞逝 · 彻底留白黑屏（2.6 秒）",
-          "sub": "不肯再落回来了。",
-          "tc": 48.6,
-          "chapter": null
-        },
-        {
-          "num": "12",
-          "title": "雨夜红绿灯照常变绿",
-          "sub": "红绿灯照常在变，雨没有停。",
-          "tc": 51.2,
-          "chapter": "04 · 照常"
-        },
-        {
-          "num": "13",
-          "title": "淋雨走向倒地白伞",
-          "sub": "我走过去，",
-          "tc": 55.4,
-          "chapter": null
-        },
-        {
-          "num": "14",
-          "title": "蹲身平静收好白伞",
-          "sub": "把伞捡起来，收好。",
-          "tc": 59,
-          "chapter": null
-        },
-        {
-          "num": "15",
-          "title": "街头有人塞来两瓶热奶",
-          "sub": "那两瓶牛奶，后来有人塞到我手里。",
-          "tc": 63.4,
-          "chapter": null
-        },
-        {
-          "num": "16",
-          "title": "暗室归家伞奶置请帖旁",
-          "sub": "我原本每天都数一遍。",
-          "tc": 67.8,
-          "chapter": "05 · 温热"
-        },
-        {
-          "num": "17",
-          "title": "暗光轻手合上请帖十六",
-          "sub": "现在不数了。",
-          "tc": 72.8,
-          "chapter": null
-        },
-        {
-          "num": "18",
-          "title": "暗夜掌心捧住温热牛奶",
-          "sub": "还是温的。",
-          "tc": 76.4,
-          "chapter": null
-        }
-      ],
-      "srtEntries": [
-        {
-          "index": 1,
-          "start": "00:00:03,000",
-          "end": "00:00:07,800",
-          "text": "【01 · 下个月十六】\n请帖上周刚印好，日期是下个月十六。"
-        },
-        {
-          "index": 2,
-          "start": "00:00:07,800",
-          "end": "00:00:12,200",
-          "text": "她穿了件鹅黄色的裙子，伞是白的。"
-        },
-        {
-          "index": 3,
-          "start": "00:00:12,200",
-          "end": "00:00:16,800",
-          "text": "夜很黑，路灯坏了两盏，雨把剩下的光也淋得很暗。"
-        },
-        {
-          "index": 4,
-          "start": "00:00:16,800",
-          "end": "00:00:21,400",
-          "text": "【02 · 屋檐下】\n她说去对面买两瓶热牛奶，让我在屋檐下等。"
-        },
-        {
-          "index": 5,
-          "start": "00:00:21,400",
-          "end": "00:00:25,000",
-          "text": "整条街，"
-        },
-        {
-          "index": 6,
-          "start": "00:00:25,000",
-          "end": "00:00:29,600",
-          "text": "只有她是亮的。"
-        },
-        {
-          "index": 7,
-          "start": "00:00:29,600",
-          "end": "00:00:33,800",
-          "text": "她走到马路中间。"
-        },
-        {
-          "index": 8,
-          "start": "00:00:33,800",
-          "end": "00:00:37,600",
-          "text": "【03 · 蝴蝶】\n一道车灯从黑里冲出来，很快，比她还亮。"
-        },
-        {
-          "index": 9,
-          "start": "00:00:40,000",
-          "end": "00:00:43,400",
-          "text": "刹车声没能停在她前面。"
-        },
-        {
-          "index": 10,
-          "start": "00:00:43,400",
-          "end": "00:00:48,600",
-          "text": "伞向上一翻，那一点亮跟着轻了一下，像一只蝴蝶，飞进黑里，"
-        },
-        {
-          "index": 11,
-          "start": "00:00:48,600",
-          "end": "00:00:51,200",
-          "text": "不肯再落回来了。"
-        },
-        {
-          "index": 12,
-          "start": "00:00:51,200",
-          "end": "00:00:55,400",
-          "text": "【04 · 照常】\n红绿灯照常在变，雨没有停。"
-        },
-        {
-          "index": 13,
-          "start": "00:00:55,400",
-          "end": "00:00:59,000",
-          "text": "我走过去，"
-        },
-        {
-          "index": 14,
-          "start": "00:00:59,000",
-          "end": "00:01:03,400",
-          "text": "把伞捡起来，收好。"
-        },
-        {
-          "index": 15,
-          "start": "00:01:03,400",
-          "end": "00:01:07,800",
-          "text": "那两瓶牛奶，后来有人塞到我手里。"
-        },
-        {
-          "index": 16,
-          "start": "00:01:07,800",
-          "end": "00:01:12,800",
-          "text": "【05 · 温热】\n我原本每天都数一遍。"
-        },
-        {
-          "index": 17,
-          "start": "00:01:12,800",
-          "end": "00:01:16,400",
-          "text": "现在不数了。"
-        },
-        {
-          "index": 18,
-          "start": "00:01:16,400",
-          "end": "00:01:21,400",
-          "text": "还是温的。"
-        },
-        {
-          "index": 19,
-          "start": "00:01:21,400",
-          "end": "00:01:26,000",
-          "text": "天塌下来的那天\n红绿灯照常在变"
-        }
-      ],
-      "scriptRaw": "# 《蝴蝶》分镜脚本（v2 · 完整首尾闭环连续剧情版）\n\n> **原著出处**：《照常》第 001 篇《蝴蝶》（正文 189 字，全篇核心文字一字不差自然融入字幕）\n> **版本升级**：v2 完整首尾闭环 · 连续剧情版（告别逐句配图 PPT，建立完整连续电影时空、地理轴线与动作因果链）\n> **主题**：天塌下来的那天，红绿灯照常在变；开场亮着暖灯的小家与暗红请帖「十六」，在雨夜尽头熄成冷暗，唯有掌心两瓶牛奶还是温的\n> **情感弧线**：暖灯小家共数请帖、玄关理发浅笑 → 骤雨共躲旧檐、指路对面暖灯便利店、撑白伞回眸步入黑街 → 提着两瓶热奶走回马路中央、拐角车灯骤冲与檐下扑出半步的瞬间绷紧、白伞翻飞如蝶、2.6 秒彻底纯黑静音 → 红绿灯照常变绿、淋雨收好白伞、雨夜街头接过尚温的两瓶热奶 → 回到开场完全同一个暗掉的家，伞奶置于请帖旁、轻手合上「十六」、暗夜捧住最后一点余温\n> **建议片长**：约 1 分 24 秒（84 秒，5 幕 18 镜 + 第三幕镜 09 无字幕纯反应镜 2.4 秒 + 镜 11 后 2.6 秒彻底黑屏静音停顿）\n> **制作方向**：35mm 电影胶片感写实冷暖强对比 + 自然侧脸/逆光神态与眼神互动 + AI 视频（Seedance / 可灵 / Runway）首尾帧精控与高颗粒度雨夜拟音混音\n\n---\n\n## 一、核心美学、人物设定与空间连续性设计\n\n- **备选片名**：《蝴蝶》 / 《整条街，只有她是亮的》 / 《还是温的》\n- **人物形象与表演定调（先拍活亲密感，再落冷雨反差）**：\n  - **她**：26–28 岁东亚年轻女性，温柔灵动，乌黑微卷中长发（左颊旁有一缕易散落的碎发），穿一件温润柔和的鹅黄色及膝棉麻连衣裙、浅米色平底鞋，手持一把竹节原木柄素白哑光长柄直伞。允许自然侧脸、柔光浅笑、檐下回眸眼神交流，绝不出声大笑或夸张煽情。\n  - **他（「我」）**：27–29 岁东亚年轻男性，眉眼干净克制，穿深炭灰微宽廓形防风长风衣、深色内搭与深色皮鞋。前两幕眼神温软、动作细致（替她把碎发别到耳后、接住她檐下回眸）；镜 09 在刺目远光里骤然僵住、下意识扑出半步；后两幕全身淋透、发丝贴额、手背微红，动作却异常平稳安静，绝不流泪、绝不哭嚎。\n  - **好心路人 / 便利店员**：深色湿雨衣或便利店深蓝围裙，只见微湿侧影与伸入画面的双手，把那两瓶还冒着细密暖雾的热牛奶轻塞进他冰凉掌心后默默退回雨幕。\n- **两条贯穿全片的封闭时空与因果链**：\n  1. **首尾闭环的同一个小家（镜 01 ↔ 镜 16、17）**：同一套租住的小公寓木质餐桌与临窗机位。镜 01 暖黄小吊灯亮着，桌上摊着刚印好的暗红烫金婚礼请帖「十六」，两杯温茶热气微浮；镜 16 回到分毫不差的同一张木桌与构图，只是头顶暖灯熄灭、只余窗外冷暗雨光，收好的湿白伞靠在桌沿渗出水渍，那两瓶热牛奶就摆在开场那叠暗红请帖旁。\n  2. **热牛奶的完整物理因果（镜 04 → 06 → 07 → 15 → 16 → 18）**：镜 04 骑楼旧屋檐下，她明确指着马路正对面亮着暖灯的小便利店让他檐下等；镜 05–06 她撑白伞过街；镜 07 几分钟后她已从对面便利店买好两瓶装在透明小袋里的玻璃瓶热牛奶、撑伞沿着斑马线往回走到马路正中央；事故后，镜 15 仍在雨夜街头，对面便利店员或好心路人走过来把那两瓶还冒暖雾的热牛奶轻轻塞进他掌心——逻辑严丝合缝，绝无「牛奶凭空出现」的跳戏。\n- **四组锁定视觉锚点（全片防串戏）**：\n  - **暗红烫金婚礼请帖「十六」**：粗纹暗红哑光特种纸请帖，暗金细楷印着「十六」字样，由暖灯下共数 → 暗室重现 → 轻手合上。\n  - **鹅黄棉麻裙与素白长柄伞**：温润鹅黄连衣裙配竹节原木柄素白直伞，经历玄关手持 → 檐下撑开 → 漆黑长街唯一亮色 → 提奶返程 → 低仰角上翻如蝶 → 倒卧积水 → 蹲身掰正收好 → 湿漉漉靠在暗室木桌边。\n  - **同一老街十字路口**：一侧暗沉骑楼旧屋檐、双向湿黑柏油马路与中央白色斑马线、近处坏了两盏的旧路灯、正对面亮着暖光的小便利店、高悬路口冷硬跳变的红绿灯。\n  - **两瓶玻璃瓶热牛奶**：复古圆身透明玻璃瓶、素白瓶盖、极简无字纸签，乳白奶液在暗处泛微光，瓶壁挂着细密白雾与极淡暖气，贯穿「提袋归程 → 街头塞进掌心 → 置请帖旁 → 暗夜双手捧住」。\n- **四条导演铁律（严守《照常》纪律）**：\n  1. **绝不拍撞击与血腥**：第三幕用「拐角远光冲出与前景的她同空间压迫 → 反打屋檐下他被照亮骤僵、扑出半步（2.4s 无字幕纯反应镜）→ 湿黑柏油路轮胎急刹惨白水痕 → 低仰角白伞上翻、鹅黄光学余光如蝶飞进黑夜 → **2.6 秒彻底纯黑静音**」完成全片情绪爆破。\n  2. **情绪只从动作与冷暖反差漏出**：全片无一滴眼泪、无一声哭嚎、无一句解释性旁白。越是开场暖灯下替她理发的细碎柔情，越衬出第四幕大雨里一根根掰正伞骨的刀锋式冷静。\n  3. **世界照常运转的机械冷感**：2.6 秒死寂之后，雨声毫无温度地涌回，红绿灯照常由红变绿，大雨丝毫不停，街面冷漠运转。\n  4. **空间暖暗首尾反刺**：镜 01 的暖灯木桌与镜 16 的暗室木桌同构对撞；全片最后一点暖意，缩成镜 18 深暗雨夜里微红湿手捧着的两瓶热牛奶。\n- **色彩弧线（Color Script · 五幕）**：\n  1. **第一幕｜下个月十六**：暖琥珀钨丝灯＋原木温棕＋暗红烫金与柔润鹅黄，镜 03 骤转湿冷暗青雨夜，完成第一道冷暖落差。\n  2. **第二幕｜对面热牛奶**：屋檐暗青冷调与对面便利店一小方暖黄灯光遥遥相对，中间漆黑长街唯留她的鹅黄裙与素白伞柔光。\n  3. **第三幕｜飞进黑里**：拐角刺目惨白远光灯瞬间吞没暖色与暗青，冷硬过曝水雾后坠入漆黑夜空与 **2.6 秒纯黑死寂**。\n  4. **第四幕｜照常**：抽干全部鹅黄，只剩湿黑沥青、红绿灯冷红冷绿机械反光、失温白伞，直至镜 15 掌心透出一团克制的乳白暖雾。\n  5. **第五幕｜还是温的**：回到镜 01 同一空间却彻底熄灯，灰蓝冷暗里压着哑光暗红请帖，最终只剩两瓶热牛奶的微弱暖白照亮微红指节。\n- **声音设计**：极克制原创配乐（稀疏温润的毛毡钢琴单音与低沉大提琴，多处彻底让位给环境拟音）+ **高颗粒度写实拟音（Foley）**——暖室纸页轻翻声、玄关拿伞轻响、骤雨砸打骑楼铁皮、白伞「啪」地撑开、踩水声、塑料提袋微响、引擎嘶鸣与湿路尖锐急刹、白伞翻折「扑啦」一声、**镜 11 后 2.6 秒连雨声一并彻底抽空归零**、暴雨无温度重新涌回与红绿灯继电器极轻一响、伞骨一根根掰正「咔哒」与扣好搭扣、玻璃瓶轻碰清脆一响「叮」、雨滴落于静室木地板、硬质请帖轻合「沙」一声。\n\n---\n\n## 二、五幕完整分镜脚本（18 镜 + 1 处 2.6s 纯黑停顿）\n\n### 第一幕｜下个月十六（0:00 – 0:15 · 暖 · 家的温度）\n> **剧情与因果**：立住两人婚期将至的甜蜜烟火气——暖灯木桌共数刚印好的请帖「十六」→ 玄关穿鹅黄裙拿白伞、回眸浅笑、他替她理发 → 出门遇骤雨共躲老街骑楼屋檐，路灯坏了两盏。\n\n| 镜号 | 画面描述 | 光影与运镜 | 声音 / 字幕 |\n| :--- | :--- | :--- | :--- |\n| **01** | **暖光渐亮（首尾闭环锚点空间）**。小巧温馨的室内原木餐桌旁，头顶暖黄吊灯洒下柔和光晕。桌面上整齐摊开一叠刚印好的暗红哑光特种纸婚礼请帖，最上一张翻开露着暗金细楷「十六」；她坐在桌旁低头笑着一页页轻数，他坐在邻侧自然靠过去，指尖帮她扶正叠歪的一角，侧脸逆光里满是松弛笑意。窗外隐约有入夜微光。 | 浓郁温暖的钨丝灯琥珀色调、原木暖棕与暗红烫金质感；浅景深中近景，35mm 胶片柔润颗粒，缓慢平稳微推贴近两人手边与请帖「十六」。 | 温暖安静的室内底噪，硬质请帖纸页轻柔翻动的「沙沙」声；一颗温润轻快的毛毡钢琴单音轻轻落下。<br>*章节标：`01 · 下个月十六`*<br>*字幕：「请帖上周刚印好，日期是下个月十六。」* |\n| **02** | **家门口玄关中近景**。准备出门，她换上柔和的鹅黄色及膝棉麻连衣裙，右手轻提一把素白哑光长柄直伞，站在微敞的门边转过身朝他回眸浅笑；穿着深炭灰风衣的他站在半步外，自然抬手替她把颊边一缕散落的乌黑碎发轻别到耳后，指尖极轻一触，两人眼神短暂交汇、克制而亲密。 | 室内玄关暖黄侧逆光勾勒她的微卷黑发与鹅黄衣领，门缝外微透一丝微凉夜色；柔和浅景深中近景微微侧移跟拍。 | 门锁轻动、布料轻擦与极轻一声柔笑气音（不出声大笑）；稀疏温暖的钢琴双音轻盈接续。<br>*字幕：「她穿了件鹅黄色的裙子，伞是白的。」* |\n| **03** | **冷暖骤切 · 老街骑楼旧屋檐下全景转中景**。出门不久突遇暴雨倾盆，两人并肩紧挨着躲进昏暗湿冷的老旧骑楼屋檐下避雨；他略微偏身替她挡住斜飘的雨丝，她收着白伞低头拍了拍裙摆水星。檐外漆黑老街大雨如注，一排老旧路灯中近处两盏漆黑熄灭，只剩远处一盏昏暗发黄，被密雨淋得摇晃失色。 | 瞬间切入墨黑与湿冷暗青灰高反差雨夜，唯有骑楼暗影里她的鹅黄连衣裙与素白伞身还留着一点柔润微光；固定中远景极慢微推。 | 倾盆暴雨瞬间砸满画面，雨打铁皮屋檐与柏油路哗哗作响；钢琴悄然隐退，只留极轻的潮湿夜风。<br>*字幕：「夜很黑，路灯坏了两盏，雨把剩下的光也淋得很暗。」* |\n\n---\n\n### 第二幕｜对面热牛奶（0:15 – 0:32 · 甜 · 屋檐交互与过街）\n> **剧情与因果**：建立清晰地理轴线——檐下她指着马路对面亮着暖灯的小便利店让他等 → 撑开白伞回头温柔浅笑 → 屋檐主观全景目送唯一亮色过街 → 几分钟后她买好两瓶装袋热牛奶撑伞沿斑马线走回马路中央。\n\n| 镜号 | 画面描述 | 光影与运镜 | 声音 / 字幕 |\n| :--- | :--- | :--- | :--- |\n| **04** | **过肩镜头确立地理关系**。从他的深炭灰风衣肩后望出去，前景可见屋檐垂落的密集雨线；她微侧过身，抬手指向斜对面漆黑马路另一侧——隔着双向柏油路与白色斑马线，一间小巧老式便利店正亮着一方温暖的淡黄灯窗。她转回头看他一眼，抬手轻按了按他的风衣袖口，示意他在屋檐下等别淋湿。 | 冷暗雨街作中景纵深，清晰呈现「此侧暗檐 ↔ 中央湿黑马路 ↔ 对面暖灯便利店」空间轴线；焦点自然从她侧脸与指尖移向对面暖灯小店再拉回她眼眸。 | 密雨声中夹杂檐口滴水清响；大提琴极低沉温柔的单个长音在雨声下轻轻浮起。<br>*章节标：`02 · 屋檐下`*<br>*字幕：「她说去对面买两瓶热牛奶，让我在屋檐下等。」* |\n| **05** | **屋檐边缘中近景回眸**。她迈出屋檐半步，手腕清脆一扬撑开素白长柄伞，伞面瞬间挡住斜雨；站在雨幕亮暗交界处，她握着竹节木柄微微回头，在半逆光的素白伞影下朝檐里的他露出一个极温柔安静的浅笑，鹅黄衣角被夜风轻拂。 | 极美冷暖逆光人像：背后漆黑冷雨压至深墨，唯独半透光的素白伞面把柔润暖白光洒在她清秀侧脸与鹅黄肩头上。浅景深平稳微推。 | 白伞撑开清脆一声「啪」，雨滴立刻蓬蓬敲打伞面；一颗清澈克制的钢琴高音单音落下。<br>*字幕：「整条街，」* |\n| **06** | **「我」的屋檐主观大全景**。前景失焦的湿暗骑楼檐沿滴落连串雨珠；远处空旷漆黑的双向老街与熄灭路灯全部沉入浓墨暗青，唯独斑马线方向上，撑着素白长柄伞、穿着鹅黄连衣裙的她独自朝对面亮灯便利店轻快走去，湿黑积水里拖曳出一道温柔鹅黄倒影，成为整条黑街唯一的光源。 | 强明暗对比骨架：刻意压低整条街道曝光，只留她周身三尺柔和鹅黄与素白光晕，与远处小店暖窗呼应；主观固定长镜头极缓拉远。 | 雨声略微收远变得空旷，钢琴再落一颗清透轻音，画面安静得近乎屏息。<br>*字幕：「只有她是亮的。」* |\n| **07** | **几分钟后 · 返程中景（彻底打通牛奶物理因果）**。她已从对面便利店买好热牛奶折返——左手稳稳提着一只半透明小提袋，里面清晰可见两瓶乳白色复古玻璃瓶装热牛奶，瓶壁隔袋仍泛着淡淡暖雾；右手握着素白长柄伞微向前倾挡雨，穿着鹅黄裙摆沿白色斑马线一步步朝屋檐这侧走回，正好走到空旷马路正中央。 | 浅景深平稳侧移跟拍，细密银色雨丝在逆光里拉出斜线；透明袋中两瓶奶白玻璃瓶与鹅黄裙摆、素白伞面同样透着干净温润的微光。 | 雨打伞面节奏平稳，塑料提袋与瓶身极轻一碰的微响；远处黑暗拐角极隐约传来一丝低频轮胎压水暗鸣。<br>*字幕：「她走到马路中间。」* |\n\n---\n\n### 第三幕｜飞进黑里（0:32 – 0:49 · 转 · 正反打空间压迫与诗意留白）\n> **剧情与因果**：同空间车灯骤冲压迫 → 反打屋檐下他被照亮骤僵、下意识扑出半步（2.4s 无字幕纯反应镜）→ 湿黑路面急刹水痕（绝无撞击与血腥）→ 白伞上翻如蝶飞进黑夜 → **2.6 秒彻底纯黑静音落字**。\n\n| 镜号 | 画面描述 | 光影与运镜 | 声音 / 字幕 |\n| :--- | :--- | :--- | :--- |\n| **08** | **空间骤裂 · 纵深压迫中景**。马路正中央的她正提着装有热牛奶的提袋朝前走，骤然听到声响本能微微偏头；几乎同一瞬，后侧漆黑街角猛地冲出两道极端刺眼、近乎冷白的汽车远光灯，高速直射撕裂漫天暴雨，把雨丝照成惨白斜线，强光压倒性地吞没前景她的鹅黄衣角与素白伞沿，速度极快、比她还亮。 | 极端高反差惨白过曝远光与冷硬横向电影眩光，瞬间压碎所有温柔暖黄；轻微手持急促推近微晃，压迫感陡升。 | 音乐瞬间截断归零；引擎高速逼近的轰鸣骤然压过雨声，轮胎碾水发出刺耳嘶鸣。<br>*章节标：`03 · 蝴蝶`*<br>*字幕：「一道车灯从黑里冲出来，很快，比她还亮。」* |\n| **09** | **★ 无字幕纯反应镜（反打骑楼屋檐下的他 · 2.4 秒）**。骤亮如昼的惨白车灯光柱猛地横扫过阴暗骑楼屋檐，直直打在他脸上。他原本平静等候的眉眼在白光里一瞬间彻底僵住、瞳孔骤缩，身体先于意识猛地前倾，深炭灰风衣衣摆剧烈一扬，一只脚下意识猛扑出屋檐半步踏进暴雨里、伸出一只手却根本来不及。**全程无台词、无哭喊、无字幕。** | 惨白冷硬移动光影从他面庞与湿衣上疾速划过，强明暗切割出窒息瞬间的失重感；短促手持近景急拉微颤，保留 2.4 秒极致紧绷空白。 | 极陡的吸气声瞬间被撕裂夜空的尖锐急刹前奏吞没，无配乐，**留白 2.4 秒无字幕**。 |\n| **10** | **低机位极近特写湿黑柏油马路与白色斑马线**。刺目冷白远光贴地横扫积水路面，一道猛烈打滑的轮胎急刹轨迹裹挟着炸裂四溅的惨白水雾高速冲刷过斑马线，漫长拖曳的水浪一路滑出画外、没能停住。画面纯拍路面、水痕与白光，绝不出现人物躯体或撞击正画面。 | 惨白冷光、剧烈动感模糊与漫天飞溅水珠的高速慢动作；极低机位急促横扫、边缘失焦，冷酷克制。 | 极尖锐、漫长的湿路轮胎抱死急刹声撕裂雨夜，在最高点戛然而止。<br>*字幕：「刹车声没能停在她前面。」* |\n| **11** | **全片核心诗意留白镜（极低仰角望向浓墨雨夜天空）**。暴雨纷飞的无边黑夜里，那把素白长柄伞突然被气浪猛地向上一翻，伞骨外折成张开的蝶翼轮廓；伞影边缘那一抹极轻的淡鹅黄光学余光跟着极轻地一晃、一扬，宛如一只发着微光的蝴蝶，失重般轻盈飞进深黑夜空深处迅速隐没。**紧接直接硬切纯黑。** | 极低仰角 48fps 诗意升格慢动作；惨白残光迅速退散，浓墨夜空吞没四周，唯留外翻素白伞面与淡鹅黄微光的轻盈弧线；镜头微仰定格后硬切纯黑。 | 急刹尾音后只剩一声极轻却清晰的伞布翻折「扑啦」声，随即**所有声音（连同暴雨声）瞬间彻底抽空归零，切入 2.6 秒纯黑静音屏**。<br>*字幕：「伞向上一翻，那一点亮跟着轻了一下，像一只蝴蝶，飞进黑里，」*<br>*（紧接 2.6 秒彻底纯黑无声停顿，屏幕居中极细宋体缓缓浮现：「不肯再落回来了。」）* |\n\n> **★ 幕间硬停顿（彻底留白黑屏 · 2.6 秒）**：镜 11 末尾直接硬切纯黑，暴雨、车声与配乐全部归零，屏幕正中央以极细宋体、宽字距安静落字：**「不肯再落回来了。」**。不配任何音效，把下坠的重量完全交还给观众的胸口。\n\n---\n\n### 第四幕｜照常（0:49 – 1:07 · 冷 · 同一路口机械秩序与当场热奶）\n> **剧情与因果**：同一路口红绿灯照常变绿、大雨未停 → 全身淋透的他缓步走向马路中央倒地的白伞 → 蹲身极其平静地拾起、理顺、收好 → 仍在雨夜街头，对面便利店员或好心路人将那两瓶还冒暖雾的热牛奶轻塞进他冰凉掌心。\n\n| 镜号 | 画面描述 | 光影与运镜 | 声音 / 字幕 |\n| :--- | :--- | :--- | :--- |\n| **12** | **仰拍同一路口高悬的交通信号灯**。2.6 秒死寂后画面骤回冰冷雨夜：瓢泼大雨丝毫未停地斜打过湿漉漉的灯罩，路口红灯冷硬亮着一拍，随即毫无波澜地跳成清冷的绿灯。远处街景模糊，对面便利店暖灯隔着厚重雨幕变得渺小遥远，世界机械运转如常。 | 抽干全部鹅黄暖色；极冷湿黑天空与信号灯机械的暗红、冷绿强光，雨滴不断滑过虚焦边缘。绝对静止的固定仰拍机位。 | 2.6 秒死寂之后，冰冷密集的暴雨声毫无温度地重新涌回；红绿灯切换时一声极轻机械继电器轻响，零配乐。<br>*章节标：`04 · 照常`*<br>*字幕：「红绿灯照常在变，雨没有停。」* |\n| **13** | **同一马路中景纵深**。空旷湿黑的柏油马路中央积水洼里，那把沾满雨水、伞骨外翻弯折的素白长柄伞孤零零倒卧着，伞面在冷风里微颤。全身已被暴雨彻底淋透的他从屋檐方向不疾不徐走进大雨里，深炭灰风衣沉重吸满雨水，黑发紧贴额角，面色冷白平静，一步一步走向那把白伞，全程不看别处也不流泪。 | 湿冷青黑，路面拖着远处冷绿信号灯的拉长反光；孤零零的白伞与缓步走入雨幕的他构成冷冽对称。低机位极缓平稳跟拍推进。 | 冷静、匀速、毫不停顿的雨中皮鞋踩水声，一声接一声；大雨均匀得像什么都没有发生过。<br>*字幕：「我走过去，」* |\n| **14** | **蹲下身后的中近景侧拍与双手特写**。他淋着暴雨平静蹲在湿黑积水旁，微凉泛红的双手稳稳拾起那把湿透的素白长柄伞——没有丝毫颤抖，先一根根仔细把向上外翻的细金属伞骨掰回原位，捋顺滴水的素白伞布，拉下伞环，极其认真地扣好那颗小小伞扣。他低垂着眼睫，神情安静得近乎麻木。 | 浅景深克制中近景，冷暗雨光勾勒他淋湿的侧脸轮廓、微湿衣袖与稳定指节；固定机位纹丝不动，像旁观一件寻常小事。 | 金属伞骨一根根掰正时细微清晰的「咔哒」声、湿伞布挤出雨水的沙沙声、搭扣轻按合上的微响；大提琴极低沉的一根单音缓缓垫底。<br>*字幕：「把伞捡起来，收好。」* |\n| **15** | **仍在雨夜街头 · 递来两瓶热牛奶（时空逻辑自洽）**。他握着收好的湿白伞站在昏暗湿冷的雨夜街边，雨水顺着衣角滴落。画面一侧暗处走来穿着深色湿雨衣（或便利店深蓝围裙）的好心路人／店员，全程不露正脸，安静而轻缓地把那两瓶刚找回、依然挂着细密白雾与淡淡热气的透明玻璃瓶热牛奶轻轻塞进他冰凉僵硬的掌心，指尖短暂一托后默默退回雨幕。 | 湿冷暗蓝雨夜背景，唯有塞进他掌心的两瓶乳白玻璃瓶热牛奶透出一团真实克制的暖白柔光，映亮他淋湿微红的手背与风衣袖口。浅景深平稳近景。 | 湿衣料轻微摩擦、两个玻璃瓶身轻轻相碰发出的清脆一响「叮」，在冷雨声里显得格外真切。<br>*字幕：「那两瓶牛奶，后来有人塞到我手里。」* |\n\n---\n\n### 第五幕｜还是温的（1:07 – 1:24 · 合 · 回到开场同一个暗掉的家，首尾闭环暴击）\n> **剧情与因果**：回到镜 01 完全相同的木餐桌与小家（暖灯熄灭，唯余冷暗雨光）→ 湿白伞靠桌边、两瓶热奶摆在暗红请帖「十六」旁 → 轻手合上请帖 → 深暗中微红湿手重新捧住那两瓶冒着细密暖雾的热牛奶。\n\n| 镜号 | 画面描述 | 光影与运镜 | 声音 / 字幕 |\n| :--- | :--- | :--- | :--- |\n| **16** | **首尾空间同构暴击 · 回到镜 01 同一张木餐桌**。完全相同的机位、完全相同的小公寓原木餐桌与窗框，只是头顶那盏暖黄吊灯彻底熄灭，室内沉入灰蓝冷暗，只有窗外雨夜冷光与细微雨影透在墙上。浑身尚带湿气的他安静走到桌边，把收好的湿白伞轻轻靠在桌沿（伞尖在地面渗出一小圈微弱水光），再把那两瓶玻璃瓶热牛奶平稳摆在开场那叠翻开的暗红烫金请帖「十六」旁。 | 与镜 01 形成残酷冷暖镜像：同一张木桌、同一叠暗红请帖「十六」，暖琥珀光彻底抽干成灰蓝死寂，唯剩桌边两瓶热牛奶散出极微弱的乳白暖雾。固定中近景极缓微推。 | 室内死寂，只余窗外隔着玻璃的闷沉雨声与白伞滴落木地板的极轻一滴「嗒」；一颗极稀疏克制的毛毡钢琴单音缓缓落下。<br>*章节标：`05 · 温热`*<br>*字幕：「我原本每天都数一遍。」* |\n| **17** | **桌面俯拍近景特写**。暗冷静室的原木桌面上，翻开的暗红哑光特种纸请帖依然露出暗金细楷「十六」，旁边静静立着那两瓶冒着极淡暖雾的玻璃瓶热牛奶。他穿着仍带湿气的深炭灰风衣袖口，伸出那只被雨淋得微红的手，指腹在「十六」字样旁极轻微地停顿半瞬，随即异常平静、轻缓地将那张暗红请帖合拢、抚平边角，将日期彻底盖住。 | 冷灰室内光，请帖合上的一瞬，那点暗金「十六」被哑光暗红封面完全掩没，画面一角热牛奶的暖白微光依然静静亮着。固定浅景深俯拍特写。 | 硬质特种纸轻轻合拢的「沙」一声，干净克制；钢琴恰好停顿，窗外雨声继续。<br>*字幕：「现在不数了。」* |\n| **18** | **全片收尾极近微距特写**。深暗冷寂的室内夜色里，窗外细雨仍无声滑落。他那双被冰冷雨水淋透、指节微微发红的手，重新安静而稳稳地捧住桌面那两瓶透明玻璃瓶热牛奶。乳白瓶壁凝着一层细密温润的白雾，一丝极其轻淡的暖白热气从瓶口边缘悄悄散入冷暗空气，柔和真实的暖白微光照亮他微湿掌心的纹路。画面在安静定格中缓缓淡出至纯黑。 | 深墨冷暗背景吞没四周，全画幅只剩微红湿手捧着这两瓶温热牛奶泛起柔润暖白与极淡鹅黄微光——与镜 01 的暖灯、镜 06 漆黑街头的唯一亮色完成终极视觉与情感闭环。极慢微推后静静定格淡出。 | 雨声渐轻渐远；最后一个极轻、带着一点余温的钢琴单音在寂静中悠长散去，不再回响。<br>*字幕：「还是温的。」*<br>*尾帧落款（黑屏极细宋体）：`天塌下来的那天，红绿灯照常在变。`* |\n\n---\n\n## 三、v2 成片保持高级电影质感的 5 个关键控制点\n\n1. **先拍活烟火气，再让冷雨夜一刀切下**：镜 01 暖灯木桌共数请帖「十六」、镜 02 玄关替她把碎发别到耳后、镜 05 撑开白伞回头浅笑——这三镜必须有真实松弛的亲密感与微光眼神，观众先替他们欢喜一秒，后面第三幕才真的会胸口一紧。\n2. **用地理轴线与返程镜头把「热牛奶」焊死成完整因果**：镜 04 过肩指路对面暖灯便利店、镜 07 提着装了两瓶热牛奶的透明提袋沿斑马线走回马路中央、镜 15 雨夜街头好心人将那两瓶热牛奶塞进他掌心——观众一眼看懂前因后果，不再有任何「牛奶哪来的」割裂感。\n3. **正反打 + 2.4 秒无字幕反应镜 + 2.6 秒纯黑停顿，绝不靠血腥煽情**：镜 08 刺目车灯冲出，立刻反打镜 09 屋檐下被白光照亮、骤僵并下意识扑出半步的他（2.4 秒无字幕纯反应镜）；随后镜 10 急刹水痕、镜 11 白伞上翻如蝶后**必须硬切 2.6 秒彻底纯黑且连雨声一并静音**，落字「不肯再落回来了。」——这是全片最沉也最克制的一刀。\n4. **首尾同空间暖暗镜像暴击（镜 01 ↔ 镜 16）**：镜 16 必须严格复用镜 01 的木餐桌、窗框、暗红请帖摆放位置与机位角度，唯一变化是头顶暖灯熄灭、多了桌沿滴水的湿白伞与两瓶热牛奶。无需任何旁白，空间本身就能替人物说出全部失去。\n5. **全片严守《照常》情绪纪律**：无哭嚎、无落泪、无大笑出声、无血腥撞击；红绿灯照常变绿、雨丝毫不停，他淋着雨一根根掰正伞骨、回到暗室平静合上请帖「十六」，最后把全部情绪压进微红湿手捧住的两瓶温热牛奶里。\n"
+      }
     }
   ],
   "project": {

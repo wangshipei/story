@@ -1,0 +1,84 @@
+// 《蝴蝶》有声分镜预演。剪辑、镜表和字幕使用同一份时间轴。
+const timeline = require('../scripts/hudie-v3/timeline.json');
+const version = '20261231v3';
+const media = file => `./media/hudie/v3/${file}?v=${version}`;
+const tc = t => '00:' + String(t).padStart(2, '0');
+
+module.exports = function buildHudieV3(scriptRaw) {
+  const acts = [
+    ['等我', '00:00 – 00:16', '檐下', '亲近', '深青的雨里留住皮肤和裙摆的暖色。', ['#152529','#314846','#997953','#ead09c']],
+    ['蝴蝶', '00:16 – 00:30', '马路中间', '骤变', '从店里的水光切回伞下，车灯越过她。', ['#36241b','#af8554','#263538','#f2f1e1']],
+    ['照常', '00:30 – 00:46', '水洼', '迟滞', '同一片积水，从红色变成绿色。', ['#151b20','#803533','#406657','#86948d']],
+    ['还是温的', '00:46 – 01:00', '掌心', '余温', '暖灯只亮五秒，随后回到路边。', ['#5d2820','#bd915b','#4a5658','#141819']],
+  ].map(([title,time,chapter,emotion,colorDesc,palette], i) =>
+    ({ num:i + 1, title, time, chapter, emotion, colorDesc, palette }));
+  let time = 0;
+  const shots = timeline.shots.map(({ id:num, duration:dur, act, title, camera, visual, audioScript, prompt, src }) => {
+    const start = time;
+    time += dur;
+    const lines = timeline.cues.filter(c => c.start >= start && c.start < time);
+    return {
+      num, act, title, start, dur, camera, visual, audioScript, motion:camera,
+      chapter:acts[act-1].title, subtitle:lines.map(c => c.text).join(' '),
+      mode:src === 'black' ? '剪辑生成' : '单帧参考',
+      prompt:src === 'black' ? prompt : prompt + ' Match the supplied frame, preserve faces and wardrobe. One continuous take, 24fps. Location sound only. No music, speech or text.',
+      rawImg:media(`raw/${num}.jpg`), subImg:media(`sub/${num}.jpg`),
+    };
+  });
+  if (time !== 60) throw new Error('《蝴蝶》镜表与一分钟混音长度不一致');
+  const timestamp = sec => new Date(sec * 1000).toISOString().slice(11,23).replace('.',',');
+  const srtEntries = timeline.cues.map(({start,end,text}, i) =>
+    ({ index:i+1, start:timestamp(start), end:timestamp(end), text }));
+  return {
+    project: {
+      id:'hudie', revision:'v3', title:'蝴蝶', code:'PROJECT #02', stageBadge:'Phase 3 · 已完成',
+      sourceStoryNum:'001', altTitles:['整条街，只有她是亮的', '还是温的'],
+      logline:'她让他在檐下等。雨里，有人替她把两瓶热牛奶送到了。',
+      flower:'一把白伞、一叠请帖、两瓶热牛奶',
+      perspective:'守在屋檐下，视线跟她走到街心。只离开一次，去看店员手里的两瓶奶。',
+      durationAnimatic:'01:00', durationTarget:'01:00', aspect:'2.39:1',
+      endingCard:'整条街，只有她是亮的。', variantLabel:'字幕', screeningLabel:'有声分镜预演',
+      videoUrl:media('sub.mp4'), posterUrl:media('poster.jpg'), srtUrl:media('subtitles.srt'),
+      videoVariants:[
+        {id:'sub', label:'中文字幕', url:media('sub.mp4')},
+        {id:'clean', label:'无字幕', url:media('clean.mp4')},
+      ],
+      rules:[
+        {title:'手',desc:'第一次她捂着他，最后他把一瓶奶递向身边。'},
+        {title:'街',desc:'店在对面。她还在去的路上，两瓶奶留在店员手里。'},
+        {title:'光',desc:'车灯扫过他的眼睛，切到白伞。撞击留在画外。'},
+        {title:'声音',desc:'让雨声、刹车和搭扣安排节奏，全片无配乐。'},
+      ],
+    },
+    acts, shots, srtEntries,
+    scriptRaw:scriptRaw || shots.map(s => `${tc(s.start)}　${s.num}　${s.title}　${s.camera}\n${s.visual}\n${s.audioScript}${s.subtitle ? '\n' + s.subtitle : ''}`).join('\n\n'),
+    cues:shots.map(s => ({num:s.num, title:s.title, sub:s.subtitle || s.visual, tc:s.start})),
+    pipeline:[
+      ['dev','DEVELOPMENT','文学开发','done','四幕','改编自《照常》001','请帖留到收好伞以后。她的手刚覆上来，镜头就回到街边。'],
+      ['preprod','PRE-PRODUCTION','美术与分镜','done','16 镜','雨夜街口','三次手部动作连在一起。檐下暖手、数请帖、递牛奶。'],
+      ['previs','ANIMATIC','有声分镜预演','done','已完成 · 01:00','24 fps · 2.39:1','先看无字幕版，检查白伞的去向和两瓶牛奶的来处。'],
+      ['prod','PRODUCTION','镜头制作','pending','未启动','表演与动作','重点试拍她松手的速度和他递出牛奶后停住的那一刻。最后一秒在剪辑中切黑。'],
+      ['post','POST','后期制作','pending','未启动','环境声与拟音','全片无音乐。用檐下和街上的雨声远近交代空间。'],
+      ['delivery','DELIVERY','交付与放映','pending','未启动','双版本','预演有字幕与无字幕两版，放映时可切换。'],
+    ].map(([id,en,name,status,statusLabel,userMentioned,lesson], i) =>
+      ({id, step:'0'+(i+1), en, name, status, statusLabel, userMentioned, lesson})),
+    anchors:[0,3,12,14].map(i => {
+      const s = shots[i];
+      return {name:s.title, role:s.camera, desc:s.visual, img:s.rawImg};
+    }),
+    soundNote:'全片无配乐。听檐下、街心和店里的距离变化。',
+    soundCues:[
+      ['屋檐雨声、袖口、开伞','雨打上伞面，距离变近。'],
+      ['玻璃、水声、刹车、伞布','车从画外来。'],
+      ['雨滴、脚步、湿伞、搭扣','让扣带的轻响落在近处。'],
+      ['翻纸、玻璃瓶、雨声','递出第二瓶时留给雨声。'],
+    ].map(([foley,note], i) => ({act:acts[i].title, foley, music:'无', note})),
+    deliverables:[
+      {name:'有声分镜预演',tag:'中文字幕 / 无字幕',status:'live',spec:'1920 × 804 · 24 fps · 01:00 · H.264 / AAC',desc:'十五幅画面与一秒黑场，六句字幕。',action:'screening'},
+      {name:'动态短片',tag:'待拍摄',status:'planned',spec:'2.39:1 · 24 fps',desc:'以预演为参考，完成角色表演、空间连续性和声音复核。',action:'prod'},
+    ],
+    previsNotes:'先看她往哪里去，再看谁把两瓶奶递给他。最后一次伸手之后，留一秒黑。',
+    postChecklist:[['rough','四幕剪辑'],['sub','六句中文字幕'],['foley','环境声与拟音'],['lock','动态镜头定剪'],['mix','终混']],
+    postDefaultChecks:{rough:true,sub:true,foley:true,lock:false,mix:false},
+  };
+};

@@ -180,7 +180,7 @@ img,video{display:block;max-width:100%;}
 
 .cinema-wrap{width:100%;max-width:1060px;}
 .screen-frame{
-  position:relative;width:100%;aspect-ratio:16/9;
+  position:relative;width:100%;aspect-ratio:var(--film-ratio,16/9);
   background:#0a0908;border-radius:6px;overflow:hidden;
   border:1px solid var(--rule-strong);
   box-shadow:var(--screen-shadow);
@@ -390,7 +390,7 @@ img,video{display:block;max-width:100%;}
 
 /* 视觉锚点卡 */
 .anchor-card{background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;overflow:hidden;}
-.anchor-card img{width:100%;aspect-ratio:16/9;object-fit:cover;}
+.anchor-card img{width:100%;aspect-ratio:var(--film-ratio,16/9);object-fit:cover;}
 .anchor-body{padding:14px;}
 .anchor-role{font-size:11px;letter-spacing:.12em;color:var(--accent);margin-bottom:4px;}
 .anchor-name{font-size:14px;color:var(--ink);margin:0 0 6px;letter-spacing:.08em;}
@@ -412,7 +412,7 @@ img,video{display:block;max-width:100%;}
   cursor:pointer;transition:transform .2s ease, border-color .2s ease;display:flex;flex-direction:column;
 }
 .shot-card:hover{transform:translateY(-2px);border-color:var(--accent-border);}
-.shot-thumb{position:relative;aspect-ratio:16/9;background:#121110;overflow:hidden;}
+.shot-thumb{position:relative;aspect-ratio:var(--film-ratio,16/9);background:#121110;overflow:hidden;}
 .shot-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
 .shot-card:hover .shot-thumb img{transform:scale(1.03);}
 .shot-num-tag{
@@ -456,7 +456,7 @@ img,video{display:block;max-width:100%;}
 /* 动态预演审片台 */
 .previs-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start;}
 .previs-video-box{background:#0a0908;border:1px solid var(--rule-strong);border-radius:8px;overflow:hidden;box-shadow:var(--screen-shadow);}
-.previs-video-box video{width:100%;aspect-ratio:16/9;object-fit:contain;}
+.previs-video-box video{width:100%;aspect-ratio:var(--film-ratio,16/9);object-fit:contain;}
 .cue-list{
   background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;
   max-height:460px;overflow-y:auto;
@@ -485,7 +485,7 @@ img,video{display:block;max-width:100%;}
   display:grid;grid-template-columns:112px 150px 1fr 128px;gap:14px;align-items:center;
   padding:12px 14px;background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;
 }
-.prod-thumb{width:112px;aspect-ratio:16/9;border-radius:4px;object-fit:cover;cursor:pointer;}
+.prod-thumb{width:112px;aspect-ratio:var(--film-ratio,16/9);border-radius:4px;object-fit:cover;cursor:pointer;}
 .prod-prompt{
   font-size:12px;line-height:1.7;color:var(--ink-soft);
   background:var(--bg-well);padding:8px 10px;border-radius:5px;border:1px solid var(--rule);
@@ -534,7 +534,7 @@ img,video{display:block;max-width:100%;}
   padding:14px 20px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg-modal);z-index:2;
 }
 .lb-img-wrap{background:#0a0908;position:relative;}
-.lb-img-wrap img{width:100%;aspect-ratio:16/9;object-fit:contain;}
+.lb-img-wrap img{width:100%;aspect-ratio:var(--film-ratio,16/9);object-fit:contain;}
 .lb-body{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 .lb-box{background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:14px;}
 .lb-box h5{margin:0 0 6px;font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:600;}
@@ -732,7 +732,7 @@ pre.script-pre{
 <div id="toast"></div>
 
 <script type="module">
-import { filmData } from './film-data.js?v=20261231v2';
+import { filmData } from './film-data.js?v=20261231v3';
 import { book, stories } from './stories.js';
 
 const $ = id => document.getElementById(id);
@@ -744,7 +744,9 @@ const isLocked = () => document.documentElement.classList.contains('locked');
 
 // 多项目集合与默认项目
 const PROJECTS = (Array.isArray(filmData.projects) && filmData.projects.length) ? filmData.projects : [filmData];
-const DEFAULT_PROJECT_ID = filmData.defaultProjectId || (PROJECTS[0].project && PROJECTS[0].project.id) || 'yizhizhinian';
+const requestedFilm = new URLSearchParams(location.search).get('film');
+const DEFAULT_PROJECT_ID = PROJECTS.find(p => p.project.id === requestedFilm)?.project.id
+  || filmData.defaultProjectId || (PROJECTS[0].project && PROJECTS[0].project.id) || 'yizhizhinian';
 
 // 本地持久化：按项目隔离逐镜生成进度 + 后期清单（yizhizhinian 兼容沿用旧 key）
 const ST_KEY = 'story-film-prod-status-v1';
@@ -775,10 +777,10 @@ function getProj(id = ui.projectId) {
 }
 
 function stKeyFor(pid = ui.projectId) {
-  return pid === 'yizhizhinian' ? ST_KEY : `${ST_KEY}:${pid}`;
+  return pid === 'yizhizhinian' ? ST_KEY : `${ST_KEY}:${pid}${getProj(pid).project.revision || ''}`;
 }
 function postKeyFor(pid = ui.projectId) {
-  return pid === 'yizhizhinian' ? POST_KEY : `${POST_KEY}:${pid}`;
+  return pid === 'yizhizhinian' ? POST_KEY : `${POST_KEY}:${pid}${getProj(pid).project.revision || ''}`;
 }
 function getShotStatus(pid = ui.projectId) {
   return loadJSON(stKeyFor(pid), {});
@@ -848,7 +850,8 @@ function syncScreeningProject({ bindVideo = !isLocked() } = {}) {
   const p = proj.project;
   $('filmTitle').textContent = p.title;
   $('filmEnding').textContent = p.endingCard;
-  $('filmSpec').textContent = `${p.durationAnimatic} · ${p.aspect}`;
+  $('filmSpec').textContent = [p.screeningLabel, p.durationAnimatic, p.aspect].filter(Boolean).join(' · ');
+  document.documentElement.style.setProperty('--film-ratio', p.aspect.replace(':', '/'));
   const playCap = document.querySelector('#playVeil .play-cap');
   if (playCap) playCap.textContent = `放映 · ${p.title}`;
 
@@ -859,6 +862,7 @@ function syncScreeningProject({ bindVideo = !isLocked() } = {}) {
 
   const sw = $('bgmSwitch');
   if (sw) {
+    sw.setAttribute('aria-label', (p.variantLabel || '配乐') + '版本切换');
     if (vars.length > 1) {
       sw.hidden = false;
       sw.innerHTML = vars.map(it =>
@@ -943,7 +947,7 @@ function initScreening() {
         }
       };
       v.addEventListener('loadedmetadata', onMeta, { once: true });
-      toast(`已切换配乐：${btn.textContent}`);
+      toast(`已切换${p.variantLabel || '配乐'}：${btn.textContent}`);
     });
   }
 
@@ -1263,7 +1267,7 @@ function renderPhasePreprod() {
                   <span class="shot-title">${esc(s.title)}</span>
                   <span class="shot-motion">${esc(s.motion)}</span>
                 </div>
-                <p class="shot-sub">「${esc(s.subtitle)}」</p>
+                <p class="shot-sub">${s.subtitle ? '「' + esc(s.subtitle) + '」' : '无字幕'}</p>
               </div>
             </article>
           `;
@@ -1399,7 +1403,7 @@ function renderPhasePost() {
     <section class="sec">
       <div class="sec-head">
         <h3 class="sec-title">声音设计与拟音表 · Sound Design & Foley Cue Sheet</h3>
-        <span class="sec-note">极度克制的配乐＋高颗粒度环境拟音，才是高级电影感的一半灵魂</span>
+        <span class="sec-note">${esc(proj.soundNote || '极度克制的配乐＋高颗粒度环境拟音，才是高级电影感的一半灵魂')}</span>
       </div>
       <div class="card" style="padding:0;overflow-x:auto;">
         <table class="sound-table">
@@ -1567,7 +1571,7 @@ function openShotLightbox(idx) {
     <div class="lb-body">
       <div class="lb-box">
         <h5>画面与字幕</h5>
-        <p>${esc(s.visual)}\n\n定稿字幕：「${esc(s.subtitle)}」</p>
+        <p>${esc(s.visual)}\n\n定稿字幕：${s.subtitle ? '「' + esc(s.subtitle) + '」' : '无字幕'}</p>
       </div>
       <div class="lb-box">
         <h5>光影运镜与声音设计</h5>
