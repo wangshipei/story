@@ -232,6 +232,37 @@ img,video{display:block;max-width:100%;}
   background:var(--accent-dim);color:var(--accent);
   box-shadow:inset 0 0 0 1px var(--accent-border);
 }
+.bgm-switch[hidden],.film-reel[hidden]{display:none !important;}
+.film-reel{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  margin-top:20px;padding-top:16px;
+  border-top:1px solid var(--rule);
+}
+.reel-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 13px;border-radius:999px;
+  font-size:12px;letter-spacing:.14em;color:var(--mute);
+  background:var(--bg-well);border:1px solid var(--rule);
+  transition:color .22s ease,border-color .22s ease,background-color .22s ease,box-shadow .22s ease;
+  white-space:nowrap;
+}
+.reel-btn:hover:not(.active){
+  color:var(--ink-soft);border-color:var(--rule-strong);
+}
+.reel-btn.active{
+  color:#8f5e24;
+  background:linear-gradient(180deg, rgba(212,172,106,.22), rgba(212,172,106,.10));
+  border-color:rgba(186,138,68,.46);
+  box-shadow:0 1px 6px rgba(186,138,68,.10);
+}
+:root.dark .reel-btn.active{
+  color:#e7c488;
+  background:linear-gradient(180deg, rgba(216,175,108,.18), rgba(216,175,108,.08));
+  border-color:rgba(218,178,112,.45);
+  box-shadow:0 0 14px rgba(216,175,108,.10);
+}
+.reel-num{font-family:var(--mono);font-size:11px;letter-spacing:.08em;opacity:.72;}
+.reel-sep{opacity:.42;font-size:11px;}
 .placard-badge{
   display:inline-flex;align-items:center;gap:7px;margin-top:10px;
   padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.14em;
@@ -583,6 +614,8 @@ pre.script-pre{
   .shot-grid,.grid-4,.color-strip{grid-template-columns:1fr;}
   .placard-left h1{font-size:22px;}
   .placard-right{text-align:left;}
+  .film-reel{margin-top:16px;padding-top:14px;gap:6px;}
+  .reel-btn{padding:5px 11px;font-size:11px;}
   .story-modal{padding:24px 20px;}
 }
 </style>
@@ -635,6 +668,8 @@ pre.script-pre{
           <div class="bgm-switch" id="bgmSwitch" role="group" aria-label="配乐版本切换"></div>
         </div>
       </div>
+
+      <div class="film-reel" id="filmReel" role="tablist" aria-label="放映片目切换" hidden></div>
     </div>
   </main>
 
@@ -835,6 +870,22 @@ function syncScreeningProject({ bindVideo = !isLocked() } = {}) {
     }
   }
 
+  const reel = $('filmReel');
+  if (reel) {
+    if (PROJECTS.length > 1) {
+      reel.hidden = false;
+      reel.innerHTML = PROJECTS.map((item, idx) => {
+        const ip = item.project;
+        const active = ip.id === p.id;
+        const num = String(idx + 1).padStart(2, '0');
+        return `<button type="button" role="tab" aria-selected="${active}" class="reel-btn${active ? ' active' : ''}" data-reel-project="${esc(ip.id)}"><span class="reel-num">${num}</span><span class="reel-sep" aria-hidden="true">·</span><span>${esc(ip.title)}</span></button>`;
+      }).join('');
+    } else {
+      reel.hidden = true;
+      reel.innerHTML = '';
+    }
+  }
+
   if (bindVideo) {
     const v = $('mainVideo');
     const veil = $('playVeil');
@@ -896,6 +947,16 @@ function initScreening() {
     });
   }
 
+  const reel = $('filmReel');
+  if (reel) {
+    reel.addEventListener('click', e => {
+      if (isLocked()) return;
+      const btn = e.target.closest('[data-reel-project]');
+      if (!btn) return;
+      selectProject(btn.dataset.reelProject);
+    });
+  }
+
   veil.addEventListener('click', () => {
     ensureMediaLoaded();
     veil.classList.add('hidden');
@@ -927,7 +988,9 @@ function selectProject(nextId) {
 
   syncScreeningProject({ bindVideo: !isLocked() });
   if (ui.view === 'studio') renderStudio();
-  toast(`已切换制片项目：《${target.project.title}》`);
+  toast(ui.view === 'studio'
+    ? `已切换制片项目：《${target.project.title}》`
+    : `已切换放映：《${target.project.title}》`);
 }
 
 // ══ 视图切换：放映厅 ↔ 制片室（未通过口令一律留在放映厅） ══
