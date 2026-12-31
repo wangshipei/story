@@ -249,6 +249,42 @@ img,video{display:block;max-width:100%;}
   display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;
   margin-bottom:24px;
 }
+.studio-head-main{display:flex;flex-direction:column;gap:0;min-width:0;}
+.project-switcher{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;
+  margin-bottom:14px;padding:4px;border-radius:999px;
+  background:var(--bg-card);border:1px solid var(--rule);
+  width:fit-content;max-width:100%;
+}
+.proj-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 14px;border-radius:999px;
+  font-size:12px;letter-spacing:.1em;color:var(--mute);
+  border:1px solid transparent;background:transparent;
+  transition:all .22s ease;white-space:nowrap;
+}
+.proj-pill:hover:not(.active){color:var(--ink);background:var(--bg-well);}
+.proj-pill.active{
+  color:#8f5e24;
+  background:linear-gradient(180deg, rgba(212,172,106,.24), rgba(212,172,106,.12));
+  border-color:rgba(186,138,68,.46);
+  box-shadow:0 1px 6px rgba(186,138,68,.12);
+}
+:root.dark .proj-pill.active{
+  color:#e7c488;
+  background:linear-gradient(180deg, rgba(216,175,108,.20), rgba(216,175,108,.09));
+  border-color:rgba(218,178,112,.48);
+  box-shadow:0 0 18px rgba(216,175,108,.12);
+}
+.proj-pill-code{font-family:var(--mono);font-size:11px;opacity:.78;}
+.proj-pill-tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  padding:1px 7px;border-radius:999px;
+  background:var(--bg-well);color:var(--mute);
+}
+.proj-pill.active .proj-pill-tag{
+  background:rgba(186,138,68,.18);color:inherit;
+}
 .studio-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);margin-bottom:8px;}
 .studio-title{margin:0;font-size:24px;font-weight:400;letter-spacing:.18em;}
 .studio-sub{margin:8px 0 0;font-size:13px;color:var(--ink-soft);letter-spacing:.06em;}
@@ -307,8 +343,8 @@ img,video{display:block;max-width:100%;}
 .kv dt{color:var(--mute);letter-spacing:.1em;}
 .kv dd{margin:0;color:var(--ink);}
 
-/* 七幕节拍与色彩脚本 */
-.color-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;}
+/* 幕次节拍与色彩脚本（自适应 5 幕 / 7 幕） */
+.color-strip{display:grid;grid-template-columns:repeat(var(--act-cols, 7),minmax(0,1fr));gap:10px;}
 .act-color-card{
   background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;overflow:hidden;
   display:flex;flex-direction:column;
@@ -399,6 +435,8 @@ img,video{display:block;max-width:100%;}
   padding:10px 14px;border-bottom:1px solid var(--rule);transition:background .15s;
 }
 .cue-row:hover{background:var(--accent-dim);}
+.cue-row.is-pause{background:var(--bg-well);border-left:2px solid var(--accent);}
+.cue-row.is-pause:hover{background:var(--accent-dim);}
 .cue-tc{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:44px;padding-top:2px;}
 .cue-txt{font-size:12px;line-height:1.65;color:var(--ink-soft);}
 .cue-txt strong{color:var(--ink);font-weight:600;display:block;margin-bottom:2px;}
@@ -603,10 +641,11 @@ pre.script-pre{
   <!-- 后台：专业 6 阶段电影工业制作工作台 -->
   <main id="viewStudio" hidden>
     <div class="studio-head">
-      <div>
-        <div class="studio-kicker">PRODUCTION PIPELINE · PROJECT #01</div>
-        <h2 class="studio-title">《一枝之年》制片工作台</h2>
-        <p class="studio-sub">按专业独立电影与 AI 影视工业顺序编排，每一步附流程纠偏与导演笔记</p>
+      <div class="studio-head-main">
+        <div class="project-switcher" id="projectSwitcher" role="tablist" aria-label="切换制片项目"></div>
+        <div class="studio-kicker" id="studioKicker">PRODUCTION PIPELINE · PROJECT #01</div>
+        <h2 class="studio-title" id="studioTitle">《一枝之年》制片工作台</h2>
+        <p class="studio-sub" id="studioSub">按专业独立电影与 AI 影视工业顺序编排，每一步附流程纠偏与导演笔记</p>
       </div>
       <div class="studio-metrics" id="studioMetrics"></div>
     </div>
@@ -658,15 +697,21 @@ pre.script-pre{
 <div id="toast"></div>
 
 <script type="module">
-import { filmData } from './film-data.js?v=20261230';
+import { filmData } from './film-data.js?v=20261231';
 import { book, stories } from './stories.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const NUM_ZH = ['零','一','二','三','四','五','六','七','八','九','十'];
+const numZh = n => NUM_ZH[n] || String(n);
 
 const isLocked = () => document.documentElement.classList.contains('locked');
 
-// 本地持久化：21 镜生成进度 + 后期清单
+// 多项目集合与默认项目
+const PROJECTS = (Array.isArray(filmData.projects) && filmData.projects.length) ? filmData.projects : [filmData];
+const DEFAULT_PROJECT_ID = filmData.defaultProjectId || (PROJECTS[0].project && PROJECTS[0].project.id) || 'yizhizhinian';
+
+// 本地持久化：按项目隔离逐镜生成进度 + 后期清单（yizhizhinian 兼容沿用旧 key）
 const ST_KEY = 'story-film-prod-status-v1';
 const POST_KEY = 'story-film-post-checks-v1';
 const STATUS_CYCLE = ['todo', 'gen', 'redo', 'lock'];
@@ -675,19 +720,49 @@ const STATUS_LABEL = { todo: '待生成', gen: '生成中', redo: '需返工', l
 function loadJSON(k, def) { try { return JSON.parse(localStorage.getItem(k) || 'null') || def; } catch { return def; } }
 function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 
-let shotStatus = loadJSON(ST_KEY, {});
-let postChecks = loadJSON(POST_KEY, { rough: true, animatic: true, pacing: true, lock: false, color: false, foley: false, mix: false, sub: true });
-
 const ui = {
   view: 'screening',
   studioUnlocked: false,
+  projectId: DEFAULT_PROJECT_ID,
   phase: 'dev',
   sbMode: 'sub', // 'sub' | 'raw'
-  sbAct: 0,      // 0 = all, 1..7
+  sbAct: 0,      // 0 = all, 1..N
   storyQuery: '',
   lightboxIdx: -1,
+  bgmId: '',
   mediaBound: false,
+  boundProjectId: '',
+  boundVideoUrl: '',
 };
+
+function getProj(id = ui.projectId) {
+  return PROJECTS.find(p => p.project && p.project.id === id) || PROJECTS[0];
+}
+
+function stKeyFor(pid = ui.projectId) {
+  return pid === 'yizhizhinian' ? ST_KEY : `${ST_KEY}:${pid}`;
+}
+function postKeyFor(pid = ui.projectId) {
+  return pid === 'yizhizhinian' ? POST_KEY : `${POST_KEY}:${pid}`;
+}
+function getShotStatus(pid = ui.projectId) {
+  return loadJSON(stKeyFor(pid), {});
+}
+function setShotStatus(num, val, pid = ui.projectId) {
+  const cur = getShotStatus(pid);
+  cur[num] = val;
+  saveJSON(stKeyFor(pid), cur);
+}
+function getPostChecks(pid = ui.projectId) {
+  const proj = getProj(pid);
+  const def = proj.postDefaultChecks || { rough: true, animatic: true, sub: true, lock: false, color: false, foley: false, mix: false };
+  return loadJSON(postKeyFor(pid), { ...def });
+}
+function setPostCheck(key, val, pid = ui.projectId) {
+  const cur = getPostChecks(pid);
+  cur[key] = val;
+  saveJSON(postKeyFor(pid), cur);
+}
 
 function verifyStudioPasscode(raw) {
   const s = String(raw || '').trim();
@@ -725,48 +800,87 @@ async function copyText(text, label = '已复制') {
   }
 }
 
-// ══ 媒体延迟绑定：仅在解锁后才挂载视频资源 ══
-function currentVideoUrl() {
-  const vars = filmData.project.videoVariants || [];
+// ══ 媒体延迟绑定与放映厅项目同步：仅在解锁后才挂载视频资源 ══
+function currentVideoUrl(proj = getProj()) {
+  const p = proj.project;
+  const vars = p.videoVariants || [];
   const found = vars.find(x => x.id === ui.bgmId);
-  return found ? found.url : filmData.project.videoUrl;
-}
-function ensureMediaLoaded() {
-  if (ui.mediaBound) return;
-  ui.mediaBound = true;
-  const v = $('mainVideo');
-  v.poster = filmData.project.posterUrl;
-  v.src = currentVideoUrl();
+  return found ? found.url : p.videoUrl;
 }
 
-// ══ 前台放映厅渲染 ══
-function initScreening() {
-  const p = filmData.project;
+function syncScreeningProject({ bindVideo = !isLocked() } = {}) {
+  const proj = getProj();
+  const p = proj.project;
   $('filmTitle').textContent = p.title;
   $('filmEnding').textContent = p.endingCard;
   $('filmSpec').textContent = `${p.durationAnimatic} · ${p.aspect}`;
+  const playCap = document.querySelector('#playVeil .play-cap');
+  if (playCap) playCap.textContent = `放映 · ${p.title}`;
+
+  const vars = p.videoVariants || [];
+  if (!vars.some(x => x.id === ui.bgmId)) {
+    ui.bgmId = vars.length ? vars[0].id : '';
+  }
+
+  const sw = $('bgmSwitch');
+  if (sw) {
+    if (vars.length > 1) {
+      sw.hidden = false;
+      sw.innerHTML = vars.map(it =>
+        `<button type="button" class="bgm-opt${it.id === ui.bgmId ? ' active' : ''}" data-bgm="${esc(it.id)}">${esc(it.label)}</button>`
+      ).join('');
+    } else {
+      sw.hidden = true;
+      sw.innerHTML = '';
+    }
+  }
+
+  if (bindVideo) {
+    const v = $('mainVideo');
+    const veil = $('playVeil');
+    const nextUrl = currentVideoUrl(proj);
+    if (!ui.mediaBound || ui.boundProjectId !== p.id || ui.boundVideoUrl !== nextUrl) {
+      if (v && !v.paused) v.pause();
+      ui.mediaBound = true;
+      ui.boundProjectId = p.id;
+      ui.boundVideoUrl = nextUrl;
+      v.poster = p.posterUrl;
+      v.src = nextUrl;
+      v.load();
+      veil.classList.remove('hidden');
+    }
+  }
+}
+
+function ensureMediaLoaded() {
+  syncScreeningProject({ bindVideo: true });
+}
+
+// ══ 前台放映厅初始化（事件仅绑定一次，动态读当前项目） ══
+function initScreening() {
+  syncScreeningProject({ bindVideo: false });
 
   const v = $('mainVideo');
   const veil = $('playVeil');
   const sw = $('bgmSwitch');
-  const vars = p.videoVariants || [];
-  if (!ui.bgmId && vars.length) ui.bgmId = vars[0].id;
-  if (sw && vars.length > 1) {
-    sw.innerHTML = vars.map(it =>
-      `<button type="button" class="bgm-opt${it.id === ui.bgmId ? ' active' : ''}" data-bgm="${it.id}">${esc(it.label)}</button>`
-    ).join('');
+  if (sw) {
     sw.addEventListener('click', e => {
       const btn = e.target.closest('[data-bgm]');
       if (!btn) return;
       const nextId = btn.dataset.bgm;
       if (nextId === ui.bgmId) return;
+      const proj = getProj();
+      const p = proj.project;
       ui.bgmId = nextId;
       sw.querySelectorAll('.bgm-opt').forEach(b => b.classList.toggle('active', b.dataset.bgm === nextId));
       const wasPlaying = !v.paused && !v.ended;
       const curT = v.currentTime || 0;
+      const nextUrl = currentVideoUrl(proj);
       ui.mediaBound = true;
+      ui.boundProjectId = p.id;
+      ui.boundVideoUrl = nextUrl;
       v.poster = p.posterUrl;
-      v.src = currentVideoUrl();
+      v.src = nextUrl;
       v.load();
       const onMeta = () => {
         if (curT > 0.2 && curT < (v.duration || 99)) {
@@ -780,8 +894,6 @@ function initScreening() {
       v.addEventListener('loadedmetadata', onMeta, { once: true });
       toast(`已切换配乐：${btn.textContent}`);
     });
-  } else if (sw) {
-    sw.hidden = true;
   }
 
   veil.addEventListener('click', () => {
@@ -791,6 +903,31 @@ function initScreening() {
   });
   v.addEventListener('play', () => veil.classList.add('hidden'));
   v.addEventListener('ended', () => veil.classList.remove('hidden'));
+}
+
+// ══ 项目切换 ══
+function selectProject(nextId) {
+  if (!nextId || nextId === ui.projectId) return;
+  const target = PROJECTS.find(p => p.project && p.project.id === nextId);
+  if (!target) return;
+
+  const pv = document.getElementById('previsVideo');
+  if (pv && !pv.paused) pv.pause();
+
+  ui.projectId = nextId;
+  ui.sbAct = 0;
+  ui.lightboxIdx = -1;
+  $('shotModal').hidden = true;
+  const vars = target.project.videoVariants || [];
+  ui.bgmId = vars.length ? vars[0].id : '';
+
+  if (!target.pipeline.some(st => st.id === ui.phase)) {
+    ui.phase = target.pipeline[0]?.id || 'dev';
+  }
+
+  syncScreeningProject({ bindVideo: !isLocked() });
+  if (ui.view === 'studio') renderStudio();
+  toast(`已切换制片项目：《${target.project.title}》`);
 }
 
 // ══ 视图切换：放映厅 ↔ 制片室（未通过口令一律留在放映厅） ══
@@ -812,6 +949,7 @@ function setView(view, phaseId) {
     ui.studioUnlocked = false;
     const pv = document.getElementById('previsVideo');
     if (pv && !pv.paused) pv.pause();
+    syncScreeningProject({ bindVideo: !isLocked() });
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -857,15 +995,35 @@ function submitStudioAuth() {
 
 // ══ 制片后台渲染 ══
 function renderStudioHeader() {
-  const doneShots = filmData.shots.filter(s => shotStatus[s.num] === 'lock').length;
+  const proj = getProj();
+  const p = proj.project;
+  const stMap = getShotStatus();
+  const doneShots = proj.shots.filter(s => stMap[s.num] === 'lock').length;
+
+  $('projectSwitcher').innerHTML = PROJECTS.map((item, idx) => {
+    const ip = item.project;
+    const active = ip.id === p.id;
+    const num = String(idx + 1).padStart(2, '0');
+    return `
+      <button type="button" role="tab" aria-selected="${active}" class="proj-pill${active ? ' active' : ''}" data-select-project="${esc(ip.id)}">
+        <span class="proj-pill-code">${num}</span>
+        <span>${esc(ip.title)}</span>
+        ${ip.stageBadge ? `<span class="proj-pill-tag">${esc(ip.stageBadge)}</span>` : ''}
+      </button>
+    `;
+  }).join('');
+
+  $('studioKicker').textContent = `PRODUCTION PIPELINE · ${p.code || 'PROJECT #01'}`;
+  $('studioTitle').textContent = `《${p.title}》制片工作台`;
+
   $('studioMetrics').innerHTML = `
-    <div class="metric"><div class="metric-val">7 幕 / 21 镜</div><div class="metric-lbl">视觉分镜定稿</div></div>
-    <div class="metric"><div class="metric-val">${doneShots} / ${filmData.shots.length}</div><div class="metric-lbl">AI 流动镜定稿</div></div>
+    <div class="metric"><div class="metric-val">${proj.acts.length} 幕 / ${proj.shots.length} 镜</div><div class="metric-lbl">视觉分镜定稿</div></div>
+    <div class="metric"><div class="metric-val">${doneShots} / ${proj.shots.length}</div><div class="metric-lbl">AI 流动镜定稿</div></div>
     <div class="metric"><div class="metric-val">${stories.length} 篇</div><div class="metric-lbl">故事孵化池</div></div>
   `;
 
   const SHORT_EN = { dev:'DEV', preprod:'PRE-PROD', previs:'ANIMATIC', prod:'SHOOT', post:'POST', delivery:'MASTER' };
-  $('pipeNav').innerHTML = filmData.pipeline.map(st => `
+  $('pipeNav').innerHTML = proj.pipeline.map(st => `
     <button class="pipe-tab${ui.phase === st.id ? ' active' : ''}" data-phase="${st.id}">
       <div class="pipe-tab-top"><span>PHASE ${st.step}</span><span>${SHORT_EN[st.id] || ''}</span></div>
       <div class="pipe-tab-name">${esc(st.name)}</div>
@@ -887,11 +1045,13 @@ function renderLesson(phaseObj) {
 }
 
 function renderPhaseDev() {
-  const p = filmData.project;
+  const proj = getProj();
+  const p = proj.project;
   const q = ui.storyQuery.trim().toLowerCase();
   const filtered = q
     ? stories.filter(s => s.title.toLowerCase().includes(q) || s.text.toLowerCase().includes(q) || String(s.num).includes(q))
     : stories;
+  const sourceStory = p.sourceStoryNum ? stories.find(s => s.num === parseInt(p.sourceStoryNum, 10)) : null;
 
   return `
     <section class="sec">
@@ -903,8 +1063,9 @@ function renderPhaseDev() {
         <div class="card">
           <dl class="kv">
             <dt>项目片名</dt><dd>《${esc(p.title)}》（备选：${p.altTitles.map(t => `《${esc(t)}》`).join(' / ')}）</dd>
+            ${sourceStory ? `<dt>原著出处</dt><dd><button type="button" class="btn-sm" style="padding:2px 10px;font-size:12px;" data-story-num="${sourceStory.num}">《${esc(book.title)}》#${esc(p.sourceStoryNum)} 《${esc(sourceStory.title)}》 · 查看原文</button></dd>` : ''}
             <dt>一句话故事核</dt><dd>${esc(p.logline)}</dd>
-            <dt>核心隐喻载体</dt><dd>${esc(p.flower)}</dd>
+            <dt>核心意象载体</dt><dd>${esc(p.flower)}</dd>
             <dt>叙事视角纪律</dt><dd>${esc(p.perspective)}</dd>
             <dt>尾帧落款</dt><dd>「${esc(p.endingCard)}」</dd>
           </dl>
@@ -918,11 +1079,11 @@ function renderPhaseDev() {
 
     <section class="sec">
       <div class="sec-head">
-        <h3 class="sec-title">七幕情感节拍表 · Beat Sheet</h3>
+        <h3 class="sec-title">${numZh(proj.acts.length)}幕情感节拍表 · Beat Sheet</h3>
         <span class="sec-note">先搭起承转合的情感骨架，再落笔分镜</span>
       </div>
-      <div class="color-strip">
-        ${filmData.acts.map(a => `
+      <div class="color-strip" style="--act-cols:${proj.acts.length}">
+        ${proj.acts.map(a => `
           <div class="act-color-card">
             <div class="swatches">${a.palette.map(c => `<span style="background:${c}"></span>`).join('')}</div>
             <div class="act-color-info">
@@ -940,7 +1101,7 @@ function renderPhaseDev() {
         <h3 class="sec-title">文学剧本原稿 · Script</h3>
         <button class="btn-sm" id="toggleScriptBtn">展开完整脚本原稿</button>
       </div>
-      <pre class="script-pre" id="scriptPre" hidden>${esc(filmData.scriptRaw)}</pre>
+      <pre class="script-pre" id="scriptPre" hidden>${esc(proj.scriptRaw)}</pre>
     </section>
 
     <section class="sec">
@@ -966,15 +1127,16 @@ function renderPhaseDev() {
 }
 
 function renderPhasePreprod() {
-  const list = ui.sbAct === 0 ? filmData.shots : filmData.shots.filter(s => s.act === ui.sbAct);
+  const proj = getProj();
+  const list = ui.sbAct === 0 ? proj.shots : proj.shots.filter(s => s.act === ui.sbAct);
   return `
     <section class="sec">
       <div class="sec-head">
         <h3 class="sec-title">色彩脚本 · Color Script</h3>
-        <span class="sec-note">用 7 段色彩温度变化直接写情绪，不靠人物哭笑</span>
+        <span class="sec-note">用 ${proj.acts.length} 段色彩温度变化直接写情绪，不靠人物哭笑</span>
       </div>
-      <div class="color-strip">
-        ${filmData.acts.map(a => `
+      <div class="color-strip" style="--act-cols:${proj.acts.length}">
+        ${proj.acts.map(a => `
           <div class="act-color-card">
             <div class="swatches">${a.palette.map(c => `<span style="background:${c}"></span>`).join('')}</div>
             <div class="act-color-info">
@@ -990,10 +1152,10 @@ function renderPhasePreprod() {
     <section class="sec">
       <div class="sec-head">
         <h3 class="sec-title">视觉资产与锚点锁定 · Asset & Lookdev Bible</h3>
-        <span class="sec-note">AI 影视最核心防串戏纪律：先锁道具、花材与袖口，再批产 21 镜</span>
+        <span class="sec-note">AI 影视最核心防串戏纪律：先锁空间、人物与核心道具，再批产 ${proj.shots.length} 镜</span>
       </div>
       <div class="grid-4">
-        ${filmData.anchors.map(an => `
+        ${proj.anchors.map(an => `
           <div class="anchor-card">
             <img src="${an.img}" alt="${esc(an.name)}" loading="lazy">
             <div class="anchor-body">
@@ -1008,13 +1170,13 @@ function renderPhasePreprod() {
 
     <section class="sec">
       <div class="sec-head">
-        <h3 class="sec-title">视觉分镜板 · Visual Storyboard（21 镜）</h3>
+        <h3 class="sec-title">视觉分镜板 · Visual Storyboard（${proj.shots.length} 镜）</h3>
         <span class="sec-note">点击任意分镜打开灯箱，查看运镜、音效与 AI 视频 Prompt</span>
       </div>
       <div class="toolbar">
         <div class="chip-group">
-          <button class="chip${ui.sbAct === 0 ? ' active' : ''}" data-sb-act="0">全部 21 镜</button>
-          ${filmData.acts.map(a => `<button class="chip${ui.sbAct === a.num ? ' active' : ''}" data-sb-act="${a.num}">第${a.num}幕</button>`).join('')}
+          <button class="chip${ui.sbAct === 0 ? ' active' : ''}" data-sb-act="0">全部 ${proj.shots.length} 镜</button>
+          ${proj.acts.map(a => `<button class="chip${ui.sbAct === a.num ? ' active' : ''}" data-sb-act="${a.num}">第${a.num}幕</button>`).join('')}
         </div>
         <div class="chip-group">
           <button class="chip${ui.sbMode === 'sub' ? ' active' : ''}" data-sb-mode="sub">带字幕预演版</button>
@@ -1023,7 +1185,7 @@ function renderPhasePreprod() {
       </div>
       <div class="shot-grid">
         ${list.map(s => {
-          const idx = filmData.shots.findIndex(x => x.num === s.num);
+          const idx = proj.shots.findIndex(x => x.num === s.num);
           const img = ui.sbMode === 'sub' ? s.subImg : s.rawImg;
           return `
             <article class="shot-card" data-open-shot="${idx}">
@@ -1049,18 +1211,9 @@ function renderPhasePreprod() {
 }
 
 function renderPhasePrevis() {
-  // 计算每镜在 99.8s Animatic 中的精确起始时间（含 3.6s 片头、0.8s xfade、第15镜后 2.8s 冰谷黑屏）
-  const XF = 0.8;
-  let t = 3.6 - XF;
-  const cues = [];
-  for (const s of filmData.shots) {
-    cues.push({ num: s.num, title: s.title, sub: s.subtitle, tc: t, chapter: s.chapter });
-    t += s.dur - XF;
-    if (s.num === '15') {
-      cues.push({ num: '—', title: '★ 冰谷彻底留白黑屏（2.8 秒无画无声）', sub: '情绪沉到底，留给下一秒水滴“嗒”的一声', tc: t, chapter: null });
-      t += 2.8 - XF;
-    }
-  }
+  const proj = getProj();
+  const p = proj.project;
+  const cues = proj.cues || [];
   const fmt = sec => {
     const m = Math.floor(sec / 60), r = Math.floor(sec % 60);
     return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
@@ -1069,25 +1222,28 @@ function renderPhasePrevis() {
   return `
     <section class="sec">
       <div class="sec-head">
-        <h3 class="sec-title">动态故事板审片台 · Animatic Review（v1.0 · 01:40）</h3>
-        <span class="sec-note">点击右侧任意镜号时间码，左侧播放器即时精准跳转</span>
+        <div>
+          <h3 class="sec-title">动态故事板审片台 · Animatic Review（《${esc(p.title)}》 · ${esc(p.durationAnimatic)} · ${proj.shots.length} 镜）</h3>
+          <span class="sec-note">点击右侧任意镜号时间码，左侧播放器即时精准跳转</span>
+        </div>
+        <button type="button" class="btn-sm btn-accent" data-go-screen="1">去放映厅看成片 →</button>
       </div>
       <div class="previs-layout">
         <div>
           <div class="previs-video-box">
-            <video id="previsVideo" src="${filmData.project.videoUrl}" poster="${filmData.project.posterUrl}" preload="metadata" playsinline controls></video>
+            <video id="previsVideo" src="${esc(p.videoUrl)}" poster="${esc(p.posterUrl)}" preload="metadata" playsinline controls></video>
           </div>
           <div class="card" style="margin-top:14px;">
             <h4>本版 Animatic 验收要点</h4>
-            <p>① 21 镜静态诗意分镜以 4K 超采样做缓慢推拉微移；② 使用极细宋体宽字距把隐喻翻译清楚；③ 第 15 镜与第 16 镜之间硬卡 2.8 秒纯黑静默留白，提前确认全片呼吸是否成立。</p>
+            <p>${esc(proj.previsNotes || '')}</p>
           </div>
         </div>
         <div class="cue-list">
           ${cues.map(c => `
-            <button class="cue-row" data-seek="${c.tc.toFixed(2)}">
+            <button class="cue-row${c.isPause ? ' is-pause' : ''}" data-seek="${Number(c.tc).toFixed(2)}">
               <span class="cue-tc">${fmt(c.tc)}</span>
               <span class="cue-txt">
-                <strong>${c.num !== '—' ? `镜 ${c.num} · ` : ''}${esc(c.title)}${c.chapter ? `（${esc(c.chapter)}）` : ''}</strong>
+                <strong>${!c.isPause && c.num !== '—' ? `镜 ${esc(c.num)} · ` : ''}${esc(c.title)}${c.chapter ? `（${esc(c.chapter)}）` : ''}</strong>
                 ${esc(c.sub)}
               </span>
             </button>
@@ -1099,15 +1255,12 @@ function renderPhasePrevis() {
 }
 
 function renderPhaseProd() {
-  const total = filmData.shots.length;
-  const locked = filmData.shots.filter(s => shotStatus[s.num] === 'lock').length;
-  const pct = Math.round((locked / total) * 100);
-  const featured = [
-    { name: '王炸首尾帧 ①：冰封枯瓣 → 破晓滴水', pair: '首帧 镜 13 → 尾帧 镜 16', tip: '同构图融冰转场，最容易出电影节质感', num: '16' },
-    { name: '王炸首尾帧 ②：清晨新花 → 安静交叠牵手', pair: '首帧 镜 20 → 尾帧 镜 21', tip: '一镜走完结局收尾，自然稳定极少穿帮', num: '21' },
-    { name: '单图试水 ③：骤风开窗花瓣飘落', pair: '单图 镜 11', tip: '白纱帘飞扬＋三片白瓣缓落，动态空间大', num: '11' },
-    { name: '单图试水 ④：破晓持剪修枯枝', pair: '单图 镜 17', tip: '全片情绪反转锚点，动作克制易控', num: '17' },
-  ];
+  const proj = getProj();
+  const stMap = getShotStatus();
+  const total = proj.shots.length;
+  const locked = proj.shots.filter(s => stMap[s.num] === 'lock').length;
+  const pct = total ? Math.round((locked / total) * 100) : 0;
+  const featured = proj.featuredShots || [];
 
   return `
     <section class="sec">
@@ -1122,33 +1275,35 @@ function renderPhaseProd() {
         <div style="font-size:12px;color:var(--mute);">提示：点击每镜右侧状态按钮可本地打卡记录进度</div>
       </div>
 
-      <div class="sec-head">
-        <h3 class="sec-title">建议先试跑的 4 组高光镜头</h3>
-        <span class="sec-note">先测这 4 条看 AI 视频质感，满意再全量跑完 21 镜</span>
-      </div>
-      <div class="grid-4" style="margin-bottom:26px;">
-        ${featured.map(f => {
-          const sh = filmData.shots.find(x => x.num === f.num);
-          return `
-            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-              <div>
-                <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:6px;">${esc(f.pair)}</div>
-                <h4 style="margin-bottom:6px;">${esc(f.name)}</h4>
-                <p style="font-size:12px;">${esc(f.tip)}</p>
+      ${featured.length ? `
+        <div class="sec-head">
+          <h3 class="sec-title">建议先试跑的 ${featured.length} 组高光镜头</h3>
+          <span class="sec-note">先测这 ${featured.length} 条看 AI 视频质感，满意再全量跑完 ${total} 镜</span>
+        </div>
+        <div class="grid-4" style="margin-bottom:26px;">
+          ${featured.map(f => {
+            const sh = proj.shots.find(x => x.num === f.num);
+            return `
+              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div>
+                  <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:6px;">${esc(f.pair)}</div>
+                  <h4 style="margin-bottom:6px;">${esc(f.name)}</h4>
+                  <p style="font-size:12px;">${esc(f.tip)}</p>
+                </div>
+                ${sh ? `<button class="btn-sm btn-accent" data-copy-prompt="${esc(sh.num)}">复制该镜 Prompt</button>` : ''}
               </div>
-              <button class="btn-sm btn-accent" data-copy-prompt="${sh.num}">复制该镜 Prompt</button>
-            </div>
-          `;
-        }).join('')}
-      </div>
+            `;
+          }).join('')}
+        </div>
+      ` : ''}
 
       <div class="sec-head">
-        <h3 class="sec-title">全 21 镜逐镜生成追踪表 · Shot Production Tracker</h3>
+        <h3 class="sec-title">全 ${total} 镜逐镜生成追踪表 · Shot Production Tracker</h3>
         <span class="sec-note">无字原画直接右键保存即可作为 AI 视频首帧</span>
       </div>
       <div class="prod-table">
-        ${filmData.shots.map((s, idx) => {
-          const st = shotStatus[s.num] || 'todo';
+        ${proj.shots.map((s, idx) => {
+          const st = stMap[s.num] || 'todo';
           return `
             <div class="prod-row">
               <img class="prod-thumb" src="${s.rawImg}" alt="镜 ${s.num}" data-open-shot="${idx}" loading="lazy">
@@ -1171,15 +1326,11 @@ function renderPhaseProd() {
 }
 
 function renderPhasePost() {
-  const checks = [
-    ['rough', '粗剪（Rough Cut）— 搭完 7 幕 21 镜基本顺序与时长'],
-    ['animatic', '动态预演验收（Animatic Lock）— 验证 99.8s 节奏与 2.8s 冰谷黑屏'],
-    ['sub', '极细宋体字幕与 SRT 母版定稿 — 每镜一句话点透隐喻'],
-    ['lock', '精剪锁画（Picture Lock）— 21 段 AI 流动镜头全部替换进时间线'],
-    ['color', '统一调色（Color Grading）— 校准 7 幕色彩弧线与胶片颗粒一致'],
-    ['foley', '环境拟音铺设（Foley）— 骤雨、关窗闷声、水滴“嗒”、园艺剪“咔嚓”'],
-    ['mix', '音乐与终混（Score & Final Mix）— 大提琴＋稀疏钢琴＋冰谷绝对静音'],
-  ];
+  const proj = getProj();
+  const p = proj.project;
+  const checks = proj.postChecklist || [];
+  const checksMap = getPostChecks();
+  const srts = proj.srtEntries || [];
 
   return `
     <section class="sec">
@@ -1191,7 +1342,7 @@ function renderPhasePost() {
         <table class="sound-table">
           <thead><tr><th>幕次</th><th>环境拟音（Foley）</th><th>配乐进出点（Score）</th><th>导演声音批注</th></tr></thead>
           <tbody>
-            ${filmData.soundCues.map(c => `
+            ${proj.soundCues.map(c => `
               <tr>
                 <td>${esc(c.act)}</td>
                 <td>${esc(c.foley)}</td>
@@ -1213,8 +1364,8 @@ function renderPhasePost() {
         <div style="display:flex;flex-direction:column;gap:8px;">
           ${checks.map(([k, txt]) => `
             <label class="check-item">
-              <input type="checkbox" data-post-chk="${k}" ${postChecks[k] ? 'checked' : ''}>
-              <span style="font-size:13px;line-height:1.7;color:${postChecks[k] ? 'var(--ink)' : 'var(--ink-soft)'};">${esc(txt)}</span>
+              <input type="checkbox" data-post-chk="${esc(k)}" ${checksMap[k] ? 'checked' : ''}>
+              <span style="font-size:13px;line-height:1.7;color:${checksMap[k] ? 'var(--ink)' : 'var(--ink-soft)'};">${esc(txt)}</span>
             </label>
           `).join('')}
         </div>
@@ -1222,16 +1373,16 @@ function renderPhasePost() {
 
       <section class="sec">
         <div class="sec-head">
-          <h3 class="sec-title">字幕时间轴母版 · SRT（${filmData.srtEntries.length} 条）</h3>
-          <a class="btn-sm btn-accent" href="${filmData.project.srtUrl}" download="一枝之年-字幕.srt">下载 .srt 文件</a>
+          <h3 class="sec-title">字幕时间轴母版 · SRT（${srts.length} 条）</h3>
+          <a class="btn-sm btn-accent" href="${esc(p.srtUrl)}" download="${esc(p.title)}-字幕.srt">下载 .srt 文件</a>
         </div>
         <div class="cue-list" style="max-height:390px;">
-          ${filmData.srtEntries.map(e => `
+          ${srts.length ? srts.map(e => `
             <div class="cue-row" style="cursor:default;">
               <span class="cue-tc" style="min-width:92px;">${esc(e.start.slice(3,8))} → ${esc(e.end.slice(3,8))}</span>
               <span class="cue-txt" style="white-space:pre-line;color:var(--ink);">${esc(e.text)}</span>
             </div>
-          `).join('')}
+          `).join('') : `<div style="padding:28px 18px;font-size:13px;color:var(--mute);text-align:center;">待 Animatic 渲染生成字幕母版后自动载入</div>`}
         </div>
       </section>
     </div>
@@ -1239,14 +1390,16 @@ function renderPhasePost() {
 }
 
 function renderPhaseDelivery() {
+  const proj = getProj();
+  const gridCls = proj.deliverables.length <= 2 ? 'grid-2' : 'grid-3';
   return `
     <section class="sec">
       <div class="sec-head">
         <h3 class="sec-title">母版与发行版本 · Deliverables & Masters</h3>
         <span class="sec-note">管理各渠道成片版本，并指定前台放映厅播放哪一版</span>
       </div>
-      <div class="grid-3">
-        ${filmData.deliverables.map(d => `
+      <div class="${gridCls}">
+        ${proj.deliverables.map(d => `
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;${d.status === 'live' ? 'border-color:rgba(207,168,110,.5);' : ''}">
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
@@ -1259,7 +1412,7 @@ function renderPhaseDelivery() {
               <p>${esc(d.desc)}</p>
             </div>
             <div>
-              ${d.action === 'screening' ? `<button class="btn-sm btn-accent" style="width:100%;" data-go-screen="1">前往前台放映厅观看 →</button>` : ''}
+              ${d.action === 'screening' ? `<button class="btn-sm btn-accent" style="width:100%;" data-go-screen="1">去放映厅看成片 →</button>` : ''}
               ${d.action === 'link' ? `<a class="btn-sm btn-accent" style="width:100%;display:block;text-align:center;" href="${esc(d.url)}" target="_blank" rel="noopener">打开公网分享页 →</a>` : ''}
               ${d.action === 'prod' ? `<button class="btn-sm" style="width:100%;" data-phase="prod">前往第四阶段生成镜头 →</button>` : ''}
               ${!d.action ? `<span style="font-size:12px;color:var(--mute);">等待完整母版定剪后派生</span>` : ''}
@@ -1271,11 +1424,11 @@ function renderPhaseDelivery() {
 
     <section class="sec">
       <div class="sec-head">
-        <h3 class="sec-title">一图看懂你学到的完整电影工业流程</h3>
-        <span class="sec-note">你原本提到的 3 步 ＋ 我替你补齐并纠偏的 3 步</span>
+        <h3 class="sec-title">《${esc(proj.project.title)}》六阶段工业制片全览</h3>
+        <span class="sec-note">从文学开发到成品母版的完整工业管线与阶段进度</span>
       </div>
       <div class="grid-3">
-        ${filmData.pipeline.map(st => `
+        ${proj.pipeline.map(st => `
           <div class="card">
             <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:6px;">${st.step} · ${st.en}</div>
             <h4>${esc(st.name)}</h4>
@@ -1289,8 +1442,9 @@ function renderPhaseDelivery() {
 }
 
 function renderStudio() {
+  const proj = getProj();
   renderStudioHeader();
-  const phaseObj = filmData.pipeline.find(p => p.id === ui.phase) || filmData.pipeline[0];
+  const phaseObj = proj.pipeline.find(p => p.id === ui.phase) || proj.pipeline[0];
   let body = '';
   if (ui.phase === 'dev') body = renderPhaseDev();
   else if (ui.phase === 'preprod') body = renderPhasePreprod();
@@ -1323,15 +1477,17 @@ function renderStudio() {
 
 // ══ 分镜高清灯箱 ══
 function openShotLightbox(idx) {
+  const proj = getProj();
+  const total = proj.shots.length;
   ui.lightboxIdx = idx;
-  const s = filmData.shots[idx];
+  const s = proj.shots[idx];
   if (!s) return;
   const img = ui.sbMode === 'sub' ? s.subImg : s.rawImg;
-  const act = filmData.acts.find(a => a.num === s.act);
+  const act = proj.acts.find(a => a.num === s.act);
   $('shotLightbox').innerHTML = `
     <div class="lb-head">
       <div style="display:flex;align-items:baseline;gap:12px;">
-        <span style="font-family:var(--mono);color:var(--accent);font-size:12px;">SHOT ${s.num} / 21</span>
+        <span style="font-family:var(--mono);color:var(--accent);font-size:12px;">SHOT ${s.num} / ${total}</span>
         <span style="font-size:15px;letter-spacing:.1em;">${esc(s.title)}</span>
         <span style="font-size:12px;color:var(--mute);">第 ${s.act} 幕 · ${esc(act ? act.title : '')}</span>
       </div>
@@ -1365,8 +1521,8 @@ function openShotLightbox(idx) {
   `;
   $('shotModal').hidden = false;
   $('lbClose').onclick = () => { $('shotModal').hidden = true; };
-  $('lbPrev').onclick = () => openShotLightbox((idx - 1 + filmData.shots.length) % filmData.shots.length);
-  $('lbNext').onclick = () => openShotLightbox((idx + 1) % filmData.shots.length);
+  $('lbPrev').onclick = () => openShotLightbox((idx - 1 + total) % total);
+  $('lbNext').onclick = () => openShotLightbox((idx + 1) % total);
   $('lbToggleImg').onclick = () => {
     ui.sbMode = ui.sbMode === 'sub' ? 'raw' : 'sub';
     openShotLightbox(idx);
@@ -1420,6 +1576,13 @@ $('studioPwdInput').addEventListener('input', e => {
 });
 
 document.addEventListener('click', e => {
+  const projBtn = e.target.closest('[data-select-project]');
+  if (projBtn) {
+    if (!ui.studioUnlocked) return;
+    selectProject(projBtn.dataset.selectProject);
+    return;
+  }
+
   const phaseTab = e.target.closest('[data-phase]');
   if (phaseTab) {
     if (!ui.studioUnlocked) return;
@@ -1455,7 +1618,7 @@ document.addEventListener('click', e => {
 
   const copyBtn = e.target.closest('[data-copy-prompt]');
   if (copyBtn) {
-    const sh = filmData.shots.find(x => x.num === copyBtn.dataset.copyPrompt);
+    const sh = getProj().shots.find(x => x.num === copyBtn.dataset.copyPrompt);
     if (sh) copyText(sh.prompt, `已复制镜 ${sh.num} 视频 Prompt`);
     return;
   }
@@ -1463,10 +1626,10 @@ document.addEventListener('click', e => {
   const stBtn = e.target.closest('[data-cycle-status]');
   if (stBtn) {
     const num = stBtn.dataset.cycleStatus;
-    const cur = shotStatus[num] || 'todo';
+    const stMap = getShotStatus();
+    const cur = stMap[num] || 'todo';
     const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(cur) + 1) % STATUS_CYCLE.length];
-    shotStatus[num] = next;
-    saveJSON(ST_KEY, shotStatus);
+    setShotStatus(num, next);
     renderStudio();
     toast(`镜 ${num} 状态：${STATUS_LABEL[next]}`);
     return;
@@ -1476,8 +1639,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const chk = e.target.closest('[data-post-chk]');
   if (chk) {
-    postChecks[chk.dataset.postChk] = chk.checked;
-    saveJSON(POST_KEY, postChecks);
+    setPostCheck(chk.dataset.postChk, chk.checked);
     renderStudio();
   }
 });
@@ -1492,8 +1654,9 @@ document.addEventListener('keydown', e => {
     $('shotModal').hidden = true;
     $('storyModalMask').hidden = true;
   } else if (!$('shotModal').hidden) {
-    if (e.key === 'ArrowLeft') openShotLightbox((ui.lightboxIdx - 1 + filmData.shots.length) % filmData.shots.length);
-    if (e.key === 'ArrowRight') openShotLightbox((ui.lightboxIdx + 1) % filmData.shots.length);
+    const total = getProj().shots.length;
+    if (e.key === 'ArrowLeft') openShotLightbox((ui.lightboxIdx - 1 + total) % total);
+    if (e.key === 'ArrowRight') openShotLightbox((ui.lightboxIdx + 1) % total);
   }
 });
 
